@@ -27,7 +27,6 @@ namespace local_custompage;
 
 use local_custompage\local\helpers\vancode;
 
-
 /**
  * Test cases for vancode helper class
  *

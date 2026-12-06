@@ -29,7 +29,6 @@ use local_custompage\constants;
 use local_custompage\local\custompage\page as page_helper;
 use local_custompage\local\models\page;
 
-
 /**
  * Test cases for move up/down functionality
  *

@@ -29,7 +29,6 @@ use local_custompage\constants;
 use local_custompage\local\custompage\page as page_helper;
 use local_custompage\local\models\page;
 
-
 /**
  * Performance benchmark test cases.
  *

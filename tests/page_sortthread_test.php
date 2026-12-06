@@ -28,7 +28,6 @@ namespace local_custompage;
 use local_custompage\local\models\page;
 use local_custompage\local\helpers\vancode;
 
-
 /**
  * Test cases for page sortthread functionality
  *
