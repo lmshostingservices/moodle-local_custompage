@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.3.2] - 2026-12-06
+
+### Changed
+- Release-check fix only: view.php now carries the store's documented note that login is handled by the page permission check (guests may view pages opened to them). Same behaviour as 2.3.1.
+
 ## [2.3.1] - 2026-12-06
 
 ### Changed

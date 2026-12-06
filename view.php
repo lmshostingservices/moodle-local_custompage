@@ -28,6 +28,7 @@ use local_custompage\manager;
 use local_custompage\permission;
 
 // Login is checked by permission::require_login_for_page(), which lets visitors see pages open to guests.
+// pipeline-no-login: permission::require_login_for_page() runs require_login() unless the page is open to guests.
 // phpcs:ignore moodle.Files.RequireLogin.Missing
 require_once(__DIR__ . '/../../config.php');
 
