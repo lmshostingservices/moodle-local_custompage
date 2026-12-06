@@ -425,6 +425,15 @@ class renderer extends plugin_renderer_base {
             $items[] = $row;
         }
 
+        // One table row per hub or page, each hub followed by its pages.
+        $rows = [];
+        foreach ($items as $row) {
+            $rows[] = $row;
+            foreach ($row['children'] as $child) {
+                $rows[] = $child + ['childcount' => 0];
+            }
+        }
+
         return $this->render_from_template('local_custompage/manage_list', [
             'createhuburl' => (new moodle_url('/local/custompage/wizard.php'))->out(false),
             'prompturl' => (new moodle_url('/local/custompage/prompt.php'))->out(false),
@@ -433,7 +442,7 @@ class renderer extends plugin_renderer_base {
             'homeurl' => (new moodle_url('/local/custompage/home.php'))->out(false),
             'confirmationsurl' => has_capability('local/custompage:viewconfirmations', \core\context\system::instance())
                 ? (new moodle_url('/local/custompage/confirmations.php'))->out(false) : null,
-            'items' => $items,
+            'rows' => $rows,
             'hasitems' => !empty($items),
         ]);
     }
