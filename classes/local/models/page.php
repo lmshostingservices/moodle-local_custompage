@@ -122,7 +122,7 @@ class page extends persistent {
                 'default' => null,
             ],
             'content' => [
-                'type' => PARAM_RAW, // pipeline-ignore: PARAM_RAW — editor HTML, always output through format_text().
+                'type' => PARAM_RAW, // Pipeline-ignore: PARAM_RAW — editor HTML, always output through format_text().
                 'null' => NULL_ALLOWED,
                 'default' => null,
             ],
@@ -135,7 +135,7 @@ class page extends persistent {
                 'default' => constants::AUDIENCE_INHERIT,
             ],
             'designcss' => [
-                'type' => PARAM_RAW, // pipeline-ignore: PARAM_RAW — CSS, only output after scoping by the SCSS compiler.
+                'type' => PARAM_RAW, // Pipeline-ignore: PARAM_RAW — CSS, only output after scoping by the SCSS compiler.
                 'null' => NULL_ALLOWED,
                 'default' => null,
             ],
@@ -163,7 +163,7 @@ class page extends persistent {
                 'default' => 1,
             ],
             'designcsscompiled' => [
-                'type' => PARAM_RAW, // pipeline-ignore: PARAM_RAW — compiled CSS printed inside a style tag.
+                'type' => PARAM_RAW, // Pipeline-ignore: PARAM_RAW — compiled CSS printed inside a style tag.
                 'null' => NULL_ALLOWED,
                 'default' => null,
             ],

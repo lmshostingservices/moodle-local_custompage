@@ -29,6 +29,7 @@ use local_custompage\local\helpers\hub;
 use local_custompage\local\models\page;
 
 require_once(__DIR__ . '/../../config.php');
+require_once(__DIR__ . '/lib.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 $id = optional_param('id', 0, PARAM_INT);
@@ -39,6 +40,7 @@ require_login();
 require_capability('local/custompage:manage', \core\context\system::instance());
 $pageurl = new moodle_url('/local/custompage/wizard.php', ['id' => $id, 'step' => $step]);
 admin_externalpage_setup('local_custompage_manage', '', null, $pageurl);
+local_custompage_require_unlocked();
 
 $hub = $id ? new page($id) : null;
 if ($hub && !$hub->is_container()) {

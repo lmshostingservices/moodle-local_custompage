@@ -23,11 +23,13 @@
  */
 
 require_once(__DIR__ . '/../../config.php');
+require_once(__DIR__ . '/lib.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 require_login();
 require_capability('local/custompage:manage', \core\context\system::instance());
 admin_externalpage_setup('local_custompage_manage');
+local_custompage_require_unlocked();
 
 $PAGE->set_heading(get_string('managecustompages', 'local_custompage'));
 

@@ -67,8 +67,12 @@ $renderer = $PAGE->get_renderer('local_custompage');
 
 echo $OUTPUT->header();
 if ($editing) {
-    // Editing buttons only appear while the page is in edit mode.
-    echo $renderer->page_actions($page);
+    // Editing buttons only appear while the page is in edit mode, and once the plugin is unlocked.
+    if (\local_custompage\unlock_verifier::is_unlocked()) {
+        echo $renderer->page_actions($page);
+    } else {
+        \local_custompage\unlock_verifier::show_unlock_notice();
+    }
 }
 if ($issection) {
     echo $renderer->section_body($page);

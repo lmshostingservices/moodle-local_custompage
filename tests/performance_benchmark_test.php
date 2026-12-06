@@ -33,7 +33,7 @@ use local_custompage\local\models\page;
 /**
  * Performance benchmark test cases.
  *
- * @coversDefaultClass \local_custompage\local\custompage\page
+ * @covers \local_custompage\local\custompage\page
  */
 final class performance_benchmark_test extends \advanced_testcase {
     protected function setUp(): void {

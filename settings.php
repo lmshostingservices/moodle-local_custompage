@@ -44,6 +44,30 @@ $ADMIN->add('local_custompage_category', new admin_externalpage(
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_custompage', new lang_string('intranetsettings', 'local_custompage'));
     if ($ADMIN->fulltree) {
+        // LMS Labs licence: say so on this settings page while the plugin is locked.
+        if (optional_param('section', '', PARAM_ALPHANUMEXT) === 'local_custompage') {
+            if (!\local_custompage\unlock_verifier::is_unlocked(true)) {
+                \local_custompage\unlock_verifier::show_unlock_notice();
+            }
+        }
+        $settings->add(new admin_setting_heading(
+            'local_custompage/apicredentials',
+            new lang_string('apicredentials', 'local_custompage'),
+            new lang_string('apicredentials_desc', 'local_custompage')
+        ));
+        $settings->add(new admin_setting_configtext(
+            'local_custompage/siteid',
+            new lang_string('siteid', 'local_custompage'),
+            new lang_string('siteid_desc', 'local_custompage'),
+            '',
+            PARAM_TEXT
+        ));
+        $settings->add(new admin_setting_configpasswordunmask(
+            'local_custompage/apikey',
+            new lang_string('apikey', 'local_custompage'),
+            new lang_string('apikey_desc', 'local_custompage'),
+            ''
+        ));
         $setting = new admin_setting_configtext(
             'local_custompage/homelabel',
             new lang_string('homelabel', 'local_custompage'),

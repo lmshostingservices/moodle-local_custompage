@@ -23,10 +23,14 @@
  */
 
 require_once(__DIR__ . '/../../config.php');
+require_once(__DIR__ . '/lib.php');
 require_once($CFG->libdir . '/filelib.php');
 
 require_login();
 require_capability('local/custompage:manage', context_system::instance());
+$PAGE->set_context(context_system::instance());
+$PAGE->set_url(new moodle_url('/local/custompage/prompt.php'));
+local_custompage_require_unlocked();
 
 $prompt = file_get_contents(__DIR__ . '/chatgpt-prompt.md');
 

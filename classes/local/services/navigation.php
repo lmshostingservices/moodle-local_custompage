@@ -72,7 +72,7 @@ class navigation {
      * Recursively build page tree from grouped pages by parent ID.
      *
      * @param stdClass $page
-     * @param array $pagesByParent
+     * @param array $pagesbyparent
      * @return array
      */
     public static function build_page_tree_recursive(stdClass $page, array $pagesbyparent): array {

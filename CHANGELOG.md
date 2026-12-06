@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.3.1] - 2026-12-06
+
+### Changed
+- **Licence check.** Custom Pages now needs a one-time unlock for your site (50 LMS Labs credits), like the other LMS Labs paid plugins. Sites that already bought it unlock automatically once the LMS Labs Site ID and API key are entered (in LMS Labs Central Config or in the plugin's settings). Until then creating and managing pages is locked; pages that already exist stay readable, so nobody meets a broken link, and the plugin's settings page explains how to unlock it.
+- New settings for the LMS Labs Site ID and API key (Site administration › Appearance › Custom pages › Intranet settings), used when LMS Labs Central Config is not installed.
+
 ## [2.3.0] - 2026-10-15
 
 ### Added

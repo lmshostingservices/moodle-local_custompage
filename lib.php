@@ -24,10 +24,32 @@
 
 declare(strict_types=1);
 
-defined('MOODLE_INTERNAL') || die();
-
 if (!defined('CONTEXT_CUSTOMPAGE')) {
     define('CONTEXT_CUSTOMPAGE', 75);
+}
+
+/**
+ * Stop here with the locked message unless the plugin is unlocked for this site (LMS Labs licence).
+ *
+ * Creating and managing pages needs the unlock. Pages that already exist stay readable, so links
+ * people have bookmarked keep working. Call this after the page URL and context are set.
+ */
+function local_custompage_require_unlocked(): void {
+    global $OUTPUT;
+    if (\local_custompage\unlock_verifier::is_unlocked(true)) {
+        return;
+    }
+    echo $OUTPUT->header();
+    echo $OUTPUT->notification(\local_custompage\unlock_verifier::locked_message(), 'warning');
+    if (has_capability('moodle/site:config', \core\context\system::instance())) {
+        echo $OUTPUT->single_button(
+            new moodle_url('/admin/settings.php', ['section' => 'local_custompage']),
+            get_string('apicredentials', 'local_custompage'),
+            'get'
+        );
+    }
+    echo $OUTPUT->footer();
+    exit;
 }
 
 /**

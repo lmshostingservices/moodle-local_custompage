@@ -48,6 +48,14 @@ class delete extends external_api {
         $pagepersistent = manager::get_page_from_id($pageid);
 
         self::validate_context($pagepersistent->get_context());
+        if (!\local_custompage\unlock_verifier::is_unlocked()) {
+            throw new \moodle_exception(
+                'unlock_required',
+                'local_custompage',
+                '',
+                \local_custompage\unlock_verifier::CREDITS_REQUIRED
+            );
+        }
         permission::require_can_manage();
 
         return \local_custompage\local\helpers\page::delete_page($pageid);

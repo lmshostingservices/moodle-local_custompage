@@ -119,7 +119,7 @@ class manager {
     /**
      * Setup page breadcrumb navigation
      *
-     * @param array $breadcrumbItems Array of page objects to build breadcrumb from
+     * @param array $breadcrumbitems Array of page objects to build breadcrumb from
      * @throws coding_exception If a breadcrumb item is not a page object
      * @throws moodle_exception If URL construction fails
      */

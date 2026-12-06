@@ -90,7 +90,7 @@ class hub_resource extends \moodleform {
             ['rows' => 8],
             page::content_editor_options($context)
         );
-        $mform->setType('content_editor', PARAM_RAW); // pipeline-ignore: PARAM_RAW — editor HTML, cleaned on save and output.
+        $mform->setType('content_editor', PARAM_RAW); // Pipeline-ignore: PARAM_RAW — editor HTML, cleaned on save and output.
         $mform->addHelpButton('content_editor', 'resourcetext', 'local_custompage');
 
         $mform->addElement(

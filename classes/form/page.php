@@ -308,7 +308,7 @@ class page extends dynamic_form {
             get_string('designcss', 'local_custompage'),
             ['rows' => 8, 'cols' => 60, 'class' => 'text-monospace', 'spellcheck' => 'false']
         );
-        $mform->setType('designcss', PARAM_RAW); // pipeline-ignore: PARAM_RAW — CSS, only used after scoping by the SCSS compiler.
+        $mform->setType('designcss', PARAM_RAW); // Pipeline-ignore: PARAM_RAW — CSS, only used after scoping by the SCSS compiler.
         $mform->addHelpButton('designcss', 'designcss', 'local_custompage');
 
         // Basics.
@@ -353,7 +353,7 @@ class page extends dynamic_form {
             ['rows' => 12],
             self::content_editor_options($context)
         );
-        $mform->setType('content_editor', PARAM_RAW); // pipeline-ignore: PARAM_RAW — editor HTML, cleaned on save and output.
+        $mform->setType('content_editor', PARAM_RAW); // Pipeline-ignore: PARAM_RAW — editor HTML, cleaned on save and output.
         $mform->addHelpButton('content_editor', $issection ? 'sectionintro' : 'pagecontent', 'local_custompage');
 
         if (!$issection) {
