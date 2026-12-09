@@ -63,7 +63,12 @@ class hub_look extends \moodleform {
         $mform->setDefault('look', 'classic');
 
         $prompturl = new \moodle_url('/local/lmslabspages/prompt.php');
-        $mform->addElement('static', 'customintro', '', get_string('look_custom_help', 'local_lmslabspages', $prompturl->out(false)));
+        $mform->addElement(
+            'static',
+            'customintro',
+            '',
+            get_string('look_custom_help', 'local_lmslabspages', $prompturl->out(false))
+        );
         $mform->addElement(
             'filepicker',
             'designfile',

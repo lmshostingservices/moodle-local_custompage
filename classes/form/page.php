@@ -344,7 +344,11 @@ class page extends dynamic_form {
         }
 
         // Content.
-        $mform->addElement('header', 'contentheader', get_string($issection ? 'sectionintro' : 'pagecontent', 'local_lmslabspages'));
+        $mform->addElement(
+            'header',
+            'contentheader',
+            get_string($issection ? 'sectionintro' : 'pagecontent', 'local_lmslabspages')
+        );
         $mform->setExpanded('contentheader', true);
         $mform->addElement(
             'editor',

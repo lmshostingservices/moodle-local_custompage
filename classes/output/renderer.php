@@ -52,7 +52,8 @@ class renderer extends plugin_renderer_base {
             'issection' => (bool) $hubid,
             'edithuburl' => $hubid ? (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hubid, 'step' => 1]))->out(false)
                 : null,
-            'addresourceurl' => $hubid ? (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hubid, 'step' => 2]))->out(false)
+            'addresourceurl' => $hubid
+                ? (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hubid, 'step' => 2]))->out(false)
                 : null,
             'manageurl' => (new moodle_url('/local/lmslabspages/index.php'))->out(false),
         ]);

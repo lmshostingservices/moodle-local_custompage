@@ -146,7 +146,8 @@ if ($step === 1) {
     }
 }
 
-$title = $hub ? get_string('edithub', 'local_lmslabspages', $hub->get_formatted_name()) : get_string('createhub', 'local_lmslabspages');
+$title = $hub ? get_string('edithub', 'local_lmslabspages', $hub->get_formatted_name())
+    : get_string('createhub', 'local_lmslabspages');
 $PAGE->set_title($title);
 $PAGE->set_heading(get_string('managepages', 'local_lmslabspages'));
 $renderer = $PAGE->get_renderer('local_lmslabspages');

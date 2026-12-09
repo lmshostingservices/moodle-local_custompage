@@ -91,8 +91,10 @@ function xmldb_local_lmslabspages_install() {
             $DB->import_record($new, $row);
         }
     }
-    foreach (['local_lmslabspages', 'local_lmslabspages_audience', 'local_lmslabspages_feedback',
-            'local_lmslabspages_ack', 'local_lmslabspages_standard'] as $table) {
+    foreach (
+        ['local_lmslabspages', 'local_lmslabspages_audience', 'local_lmslabspages_feedback',
+            'local_lmslabspages_ack', 'local_lmslabspages_standard'] as $table
+    ) {
         $DB->get_manager()->reset_sequence(new xmldb_table($table));
     }
 
@@ -101,8 +103,10 @@ function xmldb_local_lmslabspages_install() {
     $DB->set_field('role_context_levels', 'contextlevel', CONTEXT_LMSLABSPAGES, ['contextlevel' => 75]);
 
     // Blocks on page views.
-    foreach (['local-custompage-view' => 'local-lmslabspages-view', 'local-custompage-home' => 'local-lmslabspages-home',
-            'local-custompage-*' => 'local-lmslabspages-*'] as $old => $new) {
+    foreach (
+        ['local-custompage-view' => 'local-lmslabspages-view', 'local-custompage-home' => 'local-lmslabspages-home',
+            'local-custompage-*' => 'local-lmslabspages-*'] as $old => $new
+    ) {
         $DB->set_field('block_instances', 'pagetypepattern', $new, ['pagetypepattern' => $old]);
     }
 
@@ -115,19 +119,34 @@ function xmldb_local_lmslabspages_install() {
             $file->delete();
             continue;
         }
-        if (!$fs->file_exists($file->get_contextid(), 'local_lmslabspages', $file->get_filearea(), $file->get_itemid(),
-                $file->get_filepath(), $file->get_filename())) {
+        if (
+            !$fs->file_exists(
+                $file->get_contextid(),
+                'local_lmslabspages',
+                $file->get_filearea(),
+                $file->get_itemid(),
+                $file->get_filepath(),
+                $file->get_filename()
+            )
+        ) {
             $fs->create_file_from_storedfile(['component' => 'local_lmslabspages'], $file);
         }
         $file->delete();
     }
 
     // Role permissions and overrides.
-    foreach ($DB->get_records_select('role_capabilities', $DB->sql_like('capability', ':cap'),
-            ['cap' => 'local/custompage:%']) as $rc) {
+    foreach (
+        $DB->get_records_select(
+            'role_capabilities',
+            $DB->sql_like('capability', ':cap'),
+            ['cap' => 'local/custompage:%']
+        ) as $rc
+    ) {
         $newcap = str_replace('local/custompage:', 'local/lmslabspages:', $rc->capability);
-        if (!$DB->record_exists('role_capabilities', ['roleid' => $rc->roleid, 'contextid' => $rc->contextid,
-                'capability' => $newcap])) {
+        if (
+            !$DB->record_exists('role_capabilities', ['roleid' => $rc->roleid, 'contextid' => $rc->contextid,
+                'capability' => $newcap])
+        ) {
             unset($rc->id);
             $rc->capability = $newcap;
             $DB->insert_record('role_capabilities', $rc);
