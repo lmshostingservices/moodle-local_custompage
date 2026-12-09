@@ -16,15 +16,15 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\custompage\audience;
+namespace local_lmslabspages\lmslabspages\audience;
 
 use core_reportbuilder\local\helpers\database;
-use local_custompage\local\audiences\base;
+use local_lmslabspages\local\audiences\base;
 
 /**
  * Audience: every logged-in user (not the guest user).
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -47,6 +47,6 @@ class allusers extends base {
      * @return string
      */
     public function get_name(): string {
-        return get_string("audience_allusers", "local_custompage");
+        return get_string("audience_allusers", "local_lmslabspages");
     }
 }

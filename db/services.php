@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * External service definitions for local_custompage.
+ * External service definitions for local_lmslabspages.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,36 +25,36 @@
 defined('MOODLE_INTERNAL') || die;
 
 $functions = [
-    'local_custompage_page_delete' => [
-        'classname' => 'local_custompage\\external\\page\\delete',
+    'local_lmslabspages_page_delete' => [
+        'classname' => 'local_lmslabspages\\external\\page\\delete',
         'description' => 'Delete a custom page or section',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/custompage:manage',
+        'capabilities' => 'local/lmslabspages:manage',
     ],
-    'local_custompage_page_move_up' => [
-        'classname' => 'local_custompage\\external\\page\\move_up',
+    'local_lmslabspages_page_move_up' => [
+        'classname' => 'local_lmslabspages\\external\\page\\move_up',
         'description' => 'Move a custom page or section up',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/custompage:manage',
+        'capabilities' => 'local/lmslabspages:manage',
     ],
-    'local_custompage_page_move_down' => [
-        'classname' => 'local_custompage\\external\\page\\move_down',
+    'local_lmslabspages_page_move_down' => [
+        'classname' => 'local_lmslabspages\\external\\page\\move_down',
         'description' => 'Move a custom page or section down',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/custompage:manage',
+        'capabilities' => 'local/lmslabspages:manage',
     ],
-    'local_custompage_feedback_submit' => [
-        'classname' => 'local_custompage\\external\\feedback\\submit',
+    'local_lmslabspages_feedback_submit' => [
+        'classname' => 'local_lmslabspages\\external\\feedback\\submit',
         'description' => 'Save whether a custom page was helpful',
         'type' => 'write',
         'ajax' => true,
         'loginrequired' => true,
     ],
-    'local_custompage_ack_confirm' => [
-        'classname' => 'local_custompage\\external\\ack\\confirm',
+    'local_lmslabspages_ack_confirm' => [
+        'classname' => 'local_lmslabspages\\external\\ack\\confirm',
         'description' => 'Record that the current user has read a custom page',
         'type' => 'write',
         'ajax' => true,

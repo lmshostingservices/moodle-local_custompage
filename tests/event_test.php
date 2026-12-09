@@ -16,40 +16,40 @@
 
 declare(strict_types=1);
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
-use local_custompage\custom_context\context_custompage;
-use local_custompage\event\custompage_viewed;
+use local_lmslabspages\custom_context\context_lmslabspages;
+use local_lmslabspages\event\lmslabspages_viewed;
 use stdClass;
 
 /**
- * Event tests for local_custompage.
+ * Event tests for local_lmslabspages.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\event\custompage_viewed
- * @group      local_custompage
+ * @covers     \local_lmslabspages\event\lmslabspages_viewed
+ * @group      local_lmslabspages
  */
 final class event_test extends advanced_testcase {
     /**
      * Viewed event should snapshot the real custom pages table.
      */
-    public function test_custompage_viewed_uses_local_custompages_table(): void {
+    public function test_lmslabspages_viewed_uses_local_lmslabspages_table(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
 
         $pagedata = new stdClass();
         $pagedata->name = 'Viewed page';
         $pagedata->title = '';
-        $page = \local_custompage\local\helpers\page::create_page($pagedata);
-        $context = context_custompage::instance((int) $page->get('id'));
+        $page = \local_lmslabspages\local\helpers\page::create_page($pagedata);
+        $context = context_lmslabspages::instance((int) $page->get('id'));
 
-        $event = custompage_viewed::create_from_object($page->to_record(), $context);
+        $event = lmslabspages_viewed::create_from_object($page->to_record(), $context);
 
-        $this->assertSame('local_custompages', $event->objecttable);
-        $snapshot = $event->get_record_snapshot('local_custompages', (int) $page->get('id'));
+        $this->assertSame('local_lmslabspages', $event->objecttable);
+        $snapshot = $event->get_record_snapshot('local_lmslabspages', (int) $page->get('id'));
         $this->assertSame((int) $page->get('id'), (int) $snapshot->id);
         $this->assertSame('Viewed page', $snapshot->name);
     }

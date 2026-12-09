@@ -17,24 +17,24 @@
 /**
  * Unit tests for vancode helper class
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
-use local_custompage\local\helpers\vancode;
+use local_lmslabspages\local\helpers\vancode;
 
 /**
  * Test cases for vancode helper class
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_custompage\local\helpers\vancode
+ * @covers \local_lmslabspages\local\helpers\vancode
  */
 final class vancode_test extends \advanced_testcase {
     /**

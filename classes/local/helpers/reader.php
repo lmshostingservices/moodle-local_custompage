@@ -16,10 +16,10 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
-use local_custompage\local\models\page;
-use local_custompage\permission;
+use local_lmslabspages\local\models\page;
+use local_lmslabspages\permission;
 use moodle_url;
 
 /**
@@ -27,7 +27,7 @@ use moodle_url;
  *
  * Everything here is filtered to what the visitor may open.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -55,8 +55,8 @@ class reader {
      * @return string
      */
     public static function home_label(): string {
-        $label = trim((string) get_config('local_custompage', 'homelabel'));
-        return $label !== '' ? format_string($label) : get_string('home_defaultlabel', 'local_custompage');
+        $label = trim((string) get_config('local_lmslabspages', 'homelabel'));
+        return $label !== '' ? format_string($label) : get_string('home_defaultlabel', 'local_lmslabspages');
     }
 
     /**
@@ -93,7 +93,7 @@ class reader {
      * @return array[] Each with name, url (null for the current page)
      */
     public static function breadcrumb(page $page): array {
-        $trail = [['name' => self::home_label(), 'url' => (new moodle_url('/local/custompage/home.php'))->out(false)]];
+        $trail = [['name' => self::home_label(), 'url' => (new moodle_url('/local/lmslabspages/home.php'))->out(false)]];
         if ($hub = self::get_hub($page)) {
             $trail[] = ['name' => $hub->get_formatted_name(), 'url' => $hub->get_url()->out(false)];
         }
@@ -140,13 +140,13 @@ class reader {
         $now = $now ?? time();
         $days = (int) floor((usergetmidnight($now) - usergetmidnight($time)) / DAYSECS);
         if ($days <= 0) {
-            return get_string('when_today', 'local_custompage');
+            return get_string('when_today', 'local_lmslabspages');
         }
         if ($days === 1) {
-            return get_string('when_yesterday', 'local_custompage');
+            return get_string('when_yesterday', 'local_lmslabspages');
         }
         if ($days < 7) {
-            return get_string('when_daysago', 'local_custompage', $days);
+            return get_string('when_daysago', 'local_lmslabspages', $days);
         }
         return userdate($time, get_string('strftimedate', 'langconfig'));
     }
@@ -211,8 +211,8 @@ class reader {
         if (count($files) === 1) {
             $file = reset($files);
             $ext = strtoupper(pathinfo($file->get_filename(), PATHINFO_EXTENSION));
-            return $ext !== '' ? $ext : get_string('nfiles', 'local_custompage', 1);
+            return $ext !== '' ? $ext : get_string('nfiles', 'local_lmslabspages', 1);
         }
-        return get_string('nfiles', 'local_custompage', count($files));
+        return get_string('nfiles', 'local_lmslabspages', count($files));
     }
 }

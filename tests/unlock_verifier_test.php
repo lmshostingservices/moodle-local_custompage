@@ -17,17 +17,17 @@
 /**
  * Tests for the LMS Labs licence check.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 /**
  * Tests for the LMS Labs licence check.
  *
- * @covers \local_custompage\unlock_verifier
+ * @covers \local_lmslabspages\unlock_verifier
  */
 final class unlock_verifier_test extends \advanced_testcase {
     /**
@@ -45,7 +45,7 @@ final class unlock_verifier_test extends \advanced_testcase {
      */
     public function test_unlocked_once_confirmed(): void {
         $this->resetAfterTest();
-        set_config(unlock_verifier::PERM_KEY, '1', 'local_custompage');
+        set_config(unlock_verifier::PERM_KEY, '1', 'local_lmslabspages');
         $this->assertTrue(unlock_verifier::is_unlocked());
     }
 }

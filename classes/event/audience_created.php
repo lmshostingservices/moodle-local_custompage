@@ -16,17 +16,17 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\event;
+namespace local_lmslabspages\event;
 
 use coding_exception;
 use core\event\base;
-use local_custompage\local\models\audience;
+use local_lmslabspages\local\models\audience;
 use moodle_url;
 
 /**
  * Custom page audience created event class.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 David Matamoros <davidmc@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -72,7 +72,7 @@ class audience_created extends base {
      * @return string
      */
     public static function get_name() {
-        return get_string('audiencecreated', 'local_custompage');
+        return get_string('audiencecreated', 'local_lmslabspages');
     }
 
     /**
@@ -106,6 +106,6 @@ class audience_created extends base {
      * @return moodle_url
      */
     public function get_url(): moodle_url {
-        return new moodle_url('/local/custompage/edit.php', ['id' => $this->other['pageid']], 'audience');
+        return new moodle_url('/local/lmslabspages/edit.php', ['id' => $this->other['pageid']], 'audience');
     }
 }

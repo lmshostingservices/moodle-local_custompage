@@ -16,12 +16,12 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 /**
  * Card images: keep them light, because every card on a hub page downloads its image.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -47,7 +47,7 @@ class card_image {
             return;
         }
         $fs = get_file_storage();
-        foreach ($fs->get_area_files($contextid, 'local_custompage', 'cardimage', 0, 'id', false) as $file) {
+        foreach ($fs->get_area_files($contextid, 'local_lmslabspages', 'cardimage', 0, 'id', false) as $file) {
             $mimetype = $file->get_mimetype();
             if (!in_array($mimetype, ['image/png', 'image/jpeg'], true) || $file->get_filesize() < self::SMALL) {
                 continue;
@@ -91,7 +91,7 @@ class card_image {
                 : preg_replace('/\.[^.]+$/', '', $file->get_filename()) . '.jpg';
             $record = [
                 'contextid' => $file->get_contextid(),
-                'component' => 'local_custompage',
+                'component' => 'local_lmslabspages',
                 'filearea' => 'cardimage',
                 'itemid' => 0,
                 'filepath' => $file->get_filepath(),

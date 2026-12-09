@@ -16,22 +16,22 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\external\page;
+namespace local_lmslabspages\external\page;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_custompage\constants;
-use local_custompage\local\custompage\page as page_helper;
-use local_custompage\manager;
-use local_custompage\permission;
+use local_lmslabspages\constants;
+use local_lmslabspages\local\lmslabspages\page as page_helper;
+use local_lmslabspages\manager;
+use local_lmslabspages\permission;
 use moodle_exception;
 
 /**
  * External API for moving a page up in sort order
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -66,12 +66,12 @@ class move_up extends external_api {
         // Get the page and validate permissions.
         $page = manager::get_page_from_id($pageid);
         self::validate_context($page->get_context());
-        if (!\local_custompage\unlock_verifier::is_unlocked()) {
+        if (!\local_lmslabspages\unlock_verifier::is_unlocked()) {
             throw new \moodle_exception(
                 'unlock_required',
-                'local_custompage',
+                'local_lmslabspages',
                 '',
-                \local_custompage\unlock_verifier::CREDITS_REQUIRED
+                \local_lmslabspages\unlock_verifier::CREDITS_REQUIRED
             );
         }
         permission::require_can_manage();
@@ -83,12 +83,12 @@ class move_up extends external_api {
         if ($success) {
             return [
                 'success' => true,
-                'message' => get_string('movedsuccess', 'local_custompage'),
+                'message' => get_string('movedsuccess', 'local_lmslabspages'),
             ];
         } else {
             return [
                 'success' => false,
-                'message' => get_string('cannotmoveup', 'local_custompage'),
+                'message' => get_string('cannotmoveup', 'local_lmslabspages'),
             ];
         }
     }

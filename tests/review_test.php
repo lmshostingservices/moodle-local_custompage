@@ -14,33 +14,33 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
-use local_custompage\custom_context\context_custompage;
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\card_image;
-use local_custompage\local\helpers\design;
-use local_custompage\local\helpers\hub;
-use local_custompage\local\helpers\page as page_helper;
-use local_custompage\local\helpers\reader;
-use local_custompage\local\models\page;
+use local_lmslabspages\custom_context\context_lmslabspages;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\card_image;
+use local_lmslabspages\local\helpers\design;
+use local_lmslabspages\local\helpers\hub;
+use local_lmslabspages\local\helpers\page as page_helper;
+use local_lmslabspages\local\helpers\reader;
+use local_lmslabspages\local\models\page;
 
 /**
  * Fixes from the 2.2.4 review: ordering and permissions after hub changes, access after role changes, the hub wizard's
  * audience, design cleaning, privacy of chosen people and card image size.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\local\helpers\page
- * @covers     \local_custompage\local\models\page
- * @covers     \local_custompage\observer
- * @covers     \local_custompage\local\helpers\hub
- * @covers     \local_custompage\local\helpers\design
- * @covers     \local_custompage\local\helpers\card_image
- * @covers     \local_custompage\privacy\provider
+ * @covers     \local_lmslabspages\local\helpers\page
+ * @covers     \local_lmslabspages\local\models\page
+ * @covers     \local_lmslabspages\observer
+ * @covers     \local_lmslabspages\local\helpers\hub
+ * @covers     \local_lmslabspages\local\helpers\design
+ * @covers     \local_lmslabspages\local\helpers\card_image
+ * @covers     \local_lmslabspages\privacy\provider
  */
 final class review_test extends advanced_testcase {
     /**
@@ -75,7 +75,7 @@ final class review_test extends advanced_testcase {
         page_helper::delete_page((int) $old->get('id'));
         [$new, [$c]] = $this->make_hub('New', ['C']);
 
-        $codes = $DB->get_records_menu('local_custompages', null, '', 'name, sortthread');
+        $codes = $DB->get_records_menu('local_lmslabspages', null, '', 'name, sortthread');
         $this->assertStringNotContainsString('.', $codes['A']);
         $this->assertStringNotContainsString('.', $codes['B']);
         $this->assertCount(4, array_unique($codes), 'Every page has its own sort code');
@@ -83,7 +83,7 @@ final class review_test extends advanced_testcase {
 
         $system = \core\context\system::instance();
         foreach ([$a, $b] as $page) {
-            $context = context_custompage::instance((int) $page->get('id'));
+            $context = context_lmslabspages::instance((int) $page->get('id'));
             $this->assertEquals($system->id, $context->get_parent_context()->id);
             $this->assertEquals($system->path . '/' . $context->id, $context->path);
         }
@@ -101,8 +101,8 @@ final class review_test extends advanced_testcase {
         $page->set('parent', $two->get('id'));
         $page->update();
 
-        $context = context_custompage::instance((int) $page->get('id'));
-        $twocontext = context_custompage::instance((int) $two->get('id'));
+        $context = context_lmslabspages::instance((int) $page->get('id'));
+        $twocontext = context_lmslabspages::instance((int) $two->get('id'));
         $this->assertEquals($twocontext->id, $context->get_parent_context()->id);
         $this->assertStringStartsWith($twocontext->path . '/', $context->path);
     }
@@ -206,17 +206,17 @@ final class review_test extends advanced_testcase {
             (object) ['name' => 'Named', 'audience' => 'people', 'users' => [$chosen->id, $other->id]],
             null
         );
-        $context = context_custompage::instance((int) $hub->get('id'));
+        $context = context_lmslabspages::instance((int) $hub->get('id'));
 
         $contexts = privacy\provider::get_contexts_for_userid((int) $chosen->id);
         $this->assertContains((int) $context->id, array_map('intval', $contexts->get_contextids()));
-        $userlist = new \core_privacy\local\request\userlist($context, 'local_custompage');
+        $userlist = new \core_privacy\local\request\userlist($context, 'local_lmslabspages');
         privacy\provider::get_users_in_context($userlist);
         $this->assertContains((int) $chosen->id, array_map('intval', $userlist->get_userids()));
 
         privacy\provider::delete_data_for_user(new \core_privacy\local\request\approved_contextlist(
             $chosen,
-            'local_custompage',
+            'local_lmslabspages',
             [$context->id]
         ));
         $this->assertEquals([(int) $other->id], array_map('intval', audience::get_selection((int) $hub->get('id'))->users));
@@ -239,11 +239,11 @@ final class review_test extends advanced_testcase {
         imagepng($image, null, 0);
         $png = ob_get_clean();
         $fs = get_file_storage();
-        $fs->create_file_from_string(['contextid' => $contextid, 'component' => 'local_custompage', 'filearea' => 'cardimage',
+        $fs->create_file_from_string(['contextid' => $contextid, 'component' => 'local_lmslabspages', 'filearea' => 'cardimage',
             'itemid' => 0, 'filepath' => '/', 'filename' => 'hero.png'], $png);
 
         card_image::shrink($contextid);
-        $files = $fs->get_area_files($contextid, 'local_custompage', 'cardimage', 0, 'id', false);
+        $files = $fs->get_area_files($contextid, 'local_lmslabspages', 'cardimage', 0, 'id', false);
         $this->assertCount(1, $files);
         $file = reset($files);
         $this->assertEquals('hero.jpg', $file->get_filename());

@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Capability definitions for local_custompage.
+ * Capability definitions for local_lmslabspages.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
     // Create, edit, reorder and delete custom pages, and see every page regardless of its audience.
-    'local/custompage:manage' => [
+    'local/lmslabspages:manage' => [
         'captype' => 'write',
         'riskbitmask' => RISK_SPAM | RISK_XSS | RISK_DATALOSS,
         'contextlevel' => CONTEXT_SYSTEM,
@@ -35,7 +35,7 @@ $capabilities = [
         ],
     ],
     // See the read confirmations report and export it (for example for compliance staff or an auditor's account).
-    'local/custompage:viewconfirmations' => [
+    'local/lmslabspages:viewconfirmations' => [
         'captype' => 'read',
         'riskbitmask' => RISK_PERSONAL,
         'contextlevel' => CONTEXT_SYSTEM,

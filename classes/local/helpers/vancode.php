@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 /**
  * Vancode helper class for hierarchical sortthread management
@@ -31,7 +31,7 @@ namespace local_custompage\local\helpers;
  *  - It is relatively compact, meaning the db field doesn't need to be too big
  *  - It supports unlimited hierarchical depth and items per level
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -16,17 +16,18 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\event;
+namespace local_lmslabspages\event;
 
 use coding_exception;
 use core\event\base;
-use local_custompage\local\models\page;
 use moodle_url;
+use stdClass;
+use core\context;
 
 /**
- * Custom page created event class.
+ * Custom page viewed event class.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 David Matamoros <davidmc@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -34,37 +35,39 @@ use moodle_url;
  * @property-read array $other {
  *      Extra information about the event.
  *
- *      - string    name:      The name of the page
- *      - string    title:     The title of the page
+ *      - string    name:      The name of the custom page
  * }
  */
-class custompage_created extends base {
+class lmslabspages_viewed extends base {
+    /** @var string Event object table name. */
+    public const TABLE = 'local_lmslabspages';
+
     /**
      * Initialise the event data.
      */
     protected function init() {
-        $this->data['objecttable'] = page::TABLE;
-        $this->data['crud'] = 'c';
+        $this->data['objecttable'] = self::TABLE;
+        $this->data['crud'] = 'r';
         $this->data['edulevel'] = self::LEVEL_OTHER;
     }
 
     /**
-     * Creates an instance from a page object
+     * Creates an instance from a custom page object.
      *
-     * @param page $page The page that was created
-     * @return self Event instance
+     * @param stdClass $lmslabspages The custom page object from the database.
+     * @param \core\context $context The context.
+     * @return self
      */
-    public static function create_from_object(page $page): self {
+    public static function create_from_object(stdClass $lmslabspages, \core\context $context): self {
         $eventparams = [
-            'context'  => $page->get_context(),
-            'objectid' => $page->get('id'),
+            'context'  => $context,
+            'objectid' => $lmslabspages->id,
             'other' => [
-                'name'     => $page->get('name'),
-                'title'   => $page->get('title'),
+                'name'     => $lmslabspages->name,
             ],
         ];
         $event = self::create($eventparams);
-        $event->add_record_snapshot($event->objecttable, $page->to_record());
+        $event->add_record_snapshot(self::TABLE, $lmslabspages);
         return $event;
     }
 
@@ -74,7 +77,7 @@ class custompage_created extends base {
      * @return string
      */
     public static function get_name() {
-        return get_string('pagecreated', 'local_custompage');
+        return get_string('eventlmslabspagesviewed', 'local_lmslabspages');
     }
 
     /**
@@ -83,7 +86,7 @@ class custompage_created extends base {
      * @return string
      */
     public function get_description() {
-        return "The user with id '$this->userid' created the custom page with id '$this->objectid'.";
+        return "The user with id '$this->userid' viewed the custom page with id '$this->objectid'.";
     }
 
     /**
@@ -104,6 +107,6 @@ class custompage_created extends base {
      * @return moodle_url
      */
     public function get_url(): moodle_url {
-        return new moodle_url('/local/custompage/view.php', ['id' => $this->objectid]);
+        return new moodle_url('/local/lmslabspages/view.php', ['id' => $this->objectid]);
     }
 }

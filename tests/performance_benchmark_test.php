@@ -17,22 +17,22 @@
 /**
  * Performance benchmark tests for sortthread operations.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @category    test
  * @copyright   2024
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
-use local_custompage\constants;
-use local_custompage\local\custompage\page as page_helper;
-use local_custompage\local\models\page;
+use local_lmslabspages\constants;
+use local_lmslabspages\local\lmslabspages\page as page_helper;
+use local_lmslabspages\local\models\page;
 
 /**
  * Performance benchmark test cases.
  *
- * @covers \local_custompage\local\custompage\page
+ * @covers \local_lmslabspages\local\lmslabspages\page
  */
 final class performance_benchmark_test extends \advanced_testcase {
     protected function setUp(): void {

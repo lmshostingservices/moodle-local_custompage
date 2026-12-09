@@ -16,20 +16,20 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 use stdClass;
 
 /**
  * Standards a page addresses, for example "RTO Standards 2025, 1.11, Student management".
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class standards {
     /** @var string Table of standards. */
-    public const TABLE = 'local_custompage_standard';
+    public const TABLE = 'local_lmslabspages_standard';
 
     /** @var int Empty rows shown in the form when a page has no standards yet. */
     public const FORM_ROWS = 1;
@@ -42,31 +42,31 @@ class standards {
      * @param int $existing How many standards the page has
      */
     public static function add_form_fields(\moodleform $form, \MoodleQuickForm $mform, int $existing): void {
-        $mform->addElement('header', 'standardshdr', get_string('standards', 'local_custompage'));
-        $mform->addElement('static', 'standardsintro', '', get_string('standards_intro', 'local_custompage'));
+        $mform->addElement('header', 'standardshdr', get_string('standards', 'local_lmslabspages'));
+        $mform->addElement('static', 'standardsintro', '', get_string('standards_intro', 'local_lmslabspages'));
         $group = [
             $mform->createElement(
                 'text',
                 'std_framework',
-                get_string('standard_framework', 'local_custompage'),
-                ['size' => 22, 'maxlength' => 255, 'placeholder' => get_string('standard_framework_eg', 'local_custompage'),
+                get_string('standard_framework', 'local_lmslabspages'),
+                ['size' => 22, 'maxlength' => 255, 'placeholder' => get_string('standard_framework_eg', 'local_lmslabspages'),
                 'list' => 'lcp-frameworks']
             ),
             $mform->createElement(
                 'text',
                 'std_code',
-                get_string('standard_code', 'local_custompage'),
-                ['size' => 6, 'maxlength' => 100, 'placeholder' => get_string('standard_code_eg', 'local_custompage')]
+                get_string('standard_code', 'local_lmslabspages'),
+                ['size' => 6, 'maxlength' => 100, 'placeholder' => get_string('standard_code_eg', 'local_lmslabspages')]
             ),
             $mform->createElement(
                 'text',
                 'std_name',
-                get_string('standard_name', 'local_custompage'),
-                ['size' => 26, 'maxlength' => 255, 'placeholder' => get_string('standard_name_eg', 'local_custompage')]
+                get_string('standard_name', 'local_lmslabspages'),
+                ['size' => 26, 'maxlength' => 255, 'placeholder' => get_string('standard_name_eg', 'local_lmslabspages')]
             ),
         ];
         $repeat = [
-            $mform->createElement('group', 'std_group', get_string('standard', 'local_custompage'), $group, ' ', false),
+            $mform->createElement('group', 'std_group', get_string('standard', 'local_lmslabspages'), $group, ' ', false),
         ];
         $form->repeat_elements(
             $repeat,
@@ -79,7 +79,7 @@ class standards {
             'std_repeats',
             'std_add',
             1,
-            get_string('standard_add', 'local_custompage'),
+            get_string('standard_add', 'local_lmslabspages'),
             true
         );
         // Frameworks already used on the site, offered as suggestions while typing.

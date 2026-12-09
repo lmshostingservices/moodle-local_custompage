@@ -16,20 +16,20 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\external\feedback;
+namespace local_lmslabspages\external\feedback;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_custompage\local\helpers\feedback;
-use local_custompage\local\models\page;
-use local_custompage\permission;
+use local_lmslabspages\local\helpers\feedback;
+use local_lmslabspages\local\models\page;
+use local_lmslabspages\permission;
 
 /**
  * Save a person's "Was this page helpful?" answer.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -63,7 +63,7 @@ class submit extends external_api {
         );
         $page = page::get_record(['id' => $params['pageid']]);
         if (!$page) {
-            throw new \moodle_exception('pagenotfound', 'local_custompage');
+            throw new \moodle_exception('pagenotfound', 'local_lmslabspages');
         }
         self::validate_context($page->get_context());
         if (!isloggedin() || isguestuser()) {

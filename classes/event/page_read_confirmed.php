@@ -16,14 +16,14 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\event;
+namespace local_lmslabspages\event;
 
 use moodle_url;
 
 /**
  * Someone confirmed they have read a custom page.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
@@ -37,7 +37,7 @@ class page_read_confirmed extends \core\event\base {
      * Initialise the event data.
      */
     protected function init() {
-        $this->data['objecttable'] = 'local_custompage_ack';
+        $this->data['objecttable'] = 'local_lmslabspages_ack';
         $this->data['crud'] = 'c';
         $this->data['edulevel'] = self::LEVEL_OTHER;
     }
@@ -48,7 +48,7 @@ class page_read_confirmed extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('eventpagereadconfirmed', 'local_custompage');
+        return get_string('eventpagereadconfirmed', 'local_lmslabspages');
     }
 
     /**
@@ -67,7 +67,7 @@ class page_read_confirmed extends \core\event\base {
      * @return moodle_url
      */
     public function get_url(): moodle_url {
-        return new moodle_url('/local/custompage/view.php', ['id' => $this->other['pageid']]);
+        return new moodle_url('/local/lmslabspages/view.php', ['id' => $this->other['pageid']]);
     }
 
     /**
@@ -86,7 +86,7 @@ class page_read_confirmed extends \core\event\base {
      * @return array
      */
     public static function get_objectid_mapping() {
-        return ['db' => 'local_custompage_ack', 'restore' => \core\event\base::NOT_MAPPED];
+        return ['db' => 'local_lmslabspages_ack', 'restore' => \core\event\base::NOT_MAPPED];
     }
 
     /**

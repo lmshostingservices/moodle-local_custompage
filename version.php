@@ -17,16 +17,16 @@
 /**
  * Plugin version and other meta-data are defined here.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'local_custompage';
-$plugin->release   = '2.3.2';
-$plugin->version   = 2026120601;
+$plugin->component = 'local_lmslabspages';
+$plugin->release   = '3.0.0';
+$plugin->version   = 2026120900;
 $plugin->requires = 2024042200;     // Moodle 4.4+.
 $plugin->supported = [404, 503];  // Tested on Moodle 4.4 to 5.3.
 $plugin->maturity = MATURITY_STABLE;

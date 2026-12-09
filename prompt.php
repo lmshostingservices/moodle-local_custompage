@@ -17,7 +17,7 @@
 /**
  * Download the AI prompt for designing a page that can be uploaded as a design.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,19 +27,19 @@ require_once(__DIR__ . '/lib.php');
 require_once($CFG->libdir . '/filelib.php');
 
 require_login();
-require_capability('local/custompage:manage', context_system::instance());
+require_capability('local/lmslabspages:manage', context_system::instance());
 $PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/custompage/prompt.php'));
-local_custompage_require_unlocked();
+$PAGE->set_url(new moodle_url('/local/lmslabspages/prompt.php'));
+local_lmslabspages_require_unlocked();
 
 $prompt = file_get_contents(__DIR__ . '/chatgpt-prompt.md');
 
 // List this site's pages so an index page can link to them.
 $lines = [];
-foreach ($DB->get_records('local_custompages', null, 'sortthread') as $record) {
-    $page = new \local_custompage\local\models\page(0, $record);
+foreach ($DB->get_records('local_lmslabspages', null, 'sortthread') as $record) {
+    $page = new \local_lmslabspages\local\models\page(0, $record);
     $lines[] = '- ' . html_to_text($page->get_formatted_name(), 0, false) . ': ' . $page->get_url()->out(false)
-        . ' (' . \local_custompage\local\helpers\audience::describe($page) . ')';
+        . ' (' . \local_lmslabspages\local\helpers\audience::describe($page) . ')';
 }
 $pagelist = $lines ? implode("\n", $lines) : '- (no pages yet)';
 $prompt = str_replace('[[PAGELIST]]', $pagelist, $prompt);

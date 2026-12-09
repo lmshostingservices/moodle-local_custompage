@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_custompage/home
+    @template local_lmslabspages/home
 
     Intranet home: hubs (each with a glimpse of its pages), single pages, and what changed recently.
 
@@ -36,29 +36,29 @@
     </header>
     {{#hastodo}}
         <section class="lcp-todo" aria-labelledby="{{uniqid}}-todo">
-            <h2 id="{{uniqid}}-todo">{{#str}}ack_home_title, local_custompage{{/str}}</h2>
+            <h2 id="{{uniqid}}-todo">{{#str}}ack_home_title, local_lmslabspages{{/str}}</h2>
             <ul>{{#todo}}<li><a href="{{url}}">{{{name}}}</a>{{#hub}} <span class="text-muted">· {{{hub}}}</span>{{/hub}}</li>{{/todo}}</ul>
         </section>
     {{/hastodo}}
     {{#isempty}}
         <div class="lcp-home-empty">
-            {{#canmanage}}<p>{{#str}}home_empty_manager, local_custompage{{/str}}</p>
-                <a class="btn btn-primary" href="{{manageurl}}">{{#str}}managecustompages, local_custompage{{/str}}</a>{{/canmanage}}
-            {{^canmanage}}<p>{{#str}}home_empty, local_custompage{{/str}}</p>{{/canmanage}}
+            {{#canmanage}}<p>{{#str}}home_empty_manager, local_lmslabspages{{/str}}</p>
+                <a class="btn btn-primary" href="{{manageurl}}">{{#str}}managepages, local_lmslabspages{{/str}}</a>{{/canmanage}}
+            {{^canmanage}}<p>{{#str}}home_empty, local_lmslabspages{{/str}}</p>{{/canmanage}}
         </div>
     {{/isempty}}
     {{^isempty}}
         {{#showfilter}}
             <div class="lcp-hubsearch">
-                <label class="sr-only visually-hidden" for="{{uniqid}}-filter">{{#str}}searchintranet, local_custompage{{/str}}</label>
+                <label class="sr-only visually-hidden" for="{{uniqid}}-filter">{{#str}}searchintranet, local_lmslabspages{{/str}}</label>
                 <input type="search" class="lcp-filter form-control" id="{{uniqid}}-filter" autocomplete="off"
-                    placeholder="{{#str}}searchintranet, local_custompage{{/str}}" data-lcp-filter="#{{uniqid}}-all">
+                    placeholder="{{#str}}searchintranet, local_lmslabspages{{/str}}" data-lcp-filter="#{{uniqid}}-all">
             </div>
         {{/showfilter}}
         <div id="{{uniqid}}-all">
             {{#hashubs}}
                 <section class="lcp-home-section" aria-labelledby="{{uniqid}}-hubs">
-                    <h2 class="lcp-home-heading" id="{{uniqid}}-hubs">{{#str}}home_hubs, local_custompage{{/str}}</h2>
+                    <h2 class="lcp-home-heading" id="{{uniqid}}-hubs">{{#str}}home_hubs, local_lmslabspages{{/str}}</h2>
                     <ul class="lcp-hubtiles">
                         {{#hubs}}
                             <li class="lcp-hubtile lcp-look-{{look}}" data-filter-text="{{filtertext}}">
@@ -67,9 +67,9 @@
                                     {{#summary}}<span class="lcp-hubtile-summary">{{{summary}}}</span>{{/summary}}
                                     <span class="lcp-hubtile-spine" aria-hidden="true">
                                         {{#preview}}<span class="lcp-hubtile-page">{{{name}}}</span>{{/preview}}
-                                        {{#more}}<span class="lcp-hubtile-more">{{#str}}andmore, local_custompage, {{more}}{{/str}}</span>{{/more}}
+                                        {{#more}}<span class="lcp-hubtile-more">{{#str}}andmore, local_lmslabspages, {{more}}{{/str}}</span>{{/more}}
                                     </span>
-                                    <span class="lcp-hubtile-count">{{#str}}npages, local_custompage, {{count}}{{/str}}</span>
+                                    <span class="lcp-hubtile-count">{{#str}}npages, local_lmslabspages, {{count}}{{/str}}</span>
                                 </a>
                             </li>
                         {{/hubs}}
@@ -79,7 +79,7 @@
             <div class="lcp-home-columns">
                 {{#haspages}}
                     <section class="lcp-home-section" aria-labelledby="{{uniqid}}-pages">
-                        <h2 class="lcp-home-heading" id="{{uniqid}}-pages">{{#str}}home_pages, local_custompage{{/str}}</h2>
+                        <h2 class="lcp-home-heading" id="{{uniqid}}-pages">{{#str}}home_pages, local_lmslabspages{{/str}}</h2>
                         <ul class="lcp-linklist">
                             {{#pages}}
                                 <li data-filter-text="{{filtertext}}"><a href="{{url}}">{{{name}}}</a>
@@ -90,11 +90,11 @@
                 {{/haspages}}
                 {{#hasrecent}}
                     <section class="lcp-home-section" aria-labelledby="{{uniqid}}-recent">
-                        <h2 class="lcp-home-heading" id="{{uniqid}}-recent">{{#str}}home_recent, local_custompage{{/str}}</h2>
+                        <h2 class="lcp-home-heading" id="{{uniqid}}-recent">{{#str}}home_recent, local_lmslabspages{{/str}}</h2>
                         <ul class="lcp-linklist">
                             {{#recent}}
                                 <li data-filter-text="{{filtertext}}"><a href="{{url}}">{{{name}}}</a>
-                                    {{#badge}}<span class="lcp-badge lcp-badge-new">{{#str}}badge_new, local_custompage{{/str}}</span>{{/badge}}
+                                    {{#badge}}<span class="lcp-badge lcp-badge-new">{{#str}}badge_new, local_lmslabspages{{/str}}</span>{{/badge}}
                                     <span class="lcp-linklist-note">{{#hub}}{{{hub}}}, {{/hub}}{{updated}}</span></li>
                             {{/recent}}
                         </ul>
@@ -102,11 +102,11 @@
                 {{/hasrecent}}
             </div>
         </div>
-        <p class="lcp-filter-empty" hidden>{{#str}}nomatchingpages, local_custompage{{/str}}</p>
+        <p class="lcp-filter-empty" hidden>{{#str}}nomatchingpages, local_lmslabspages{{/str}}</p>
     {{/isempty}}
 </div>
 {{#js}}
-    require(['local_custompage/reader'], function(reader) {
+    require(['local_lmslabspages/reader'], function(reader) {
         reader.init('#{{uniqid}}');
     });
 {{/js}}

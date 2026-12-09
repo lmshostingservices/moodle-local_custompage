@@ -16,22 +16,22 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 use context_helper;
 use invalid_parameter_exception;
-use local_custompage\custom_context\context_custompage;
-use local_custompage\constants;
-use local_custompage\local\helpers\audience as audience_helper;
-use local_custompage\local\models\audience;
-use local_custompage\local\models\page as page_model;
-use local_custompage\manager;
+use local_lmslabspages\custom_context\context_lmslabspages;
+use local_lmslabspages\constants;
+use local_lmslabspages\local\helpers\audience as audience_helper;
+use local_lmslabspages\local\models\audience;
+use local_lmslabspages\local\models\page as page_model;
+use local_lmslabspages\manager;
 use stdClass;
 
 /**
  * Helper class for manipulating custom pages and their elements
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 Paul Holden <paulh@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -58,7 +58,7 @@ class page {
             'cardsummary' => $issection ? null : trim((string) ($data->cardsummary ?? '')),
             'audiencemode' => ($parent && (int) ($data->audiencemode ?? 0) === constants::AUDIENCE_INHERIT)
                 ? constants::AUDIENCE_INHERIT : constants::AUDIENCE_OWN,
-        ] + \local_custompage\form\page::ownership_from_data($data);
+        ] + \local_lmslabspages\form\page::ownership_from_data($data);
 
         $transaction = $DB->start_delegated_transaction();
         if ($page) {
@@ -70,13 +70,13 @@ class page {
         $context = $page->get_context();
 
         // Body (or section intro) with its embedded files.
-        $editoroptions = \local_custompage\form\page::content_editor_options($context);
-        $data = file_postupdate_standard_editor($data, 'content', $editoroptions, $context, 'local_custompage', 'content', 0);
+        $editoroptions = \local_lmslabspages\form\page::content_editor_options($context);
+        $data = file_postupdate_standard_editor($data, 'content', $editoroptions, $context, 'local_lmslabspages', 'content', 0);
         $content = $data->content;
         $css = (string) ($data->designcss ?? '');
 
         // An uploaded design file replaces the page's CSS and its content.
-        if (!empty($data->designfile) && ($file = \local_custompage\form\page::get_draft_file((int) $data->designfile))) {
+        if (!empty($data->designfile) && ($file = \local_lmslabspages\form\page::get_draft_file((int) $data->designfile))) {
             [$css, $content] = design::import_html($file->get_content());
             $data->contentformat = FORMAT_HTML;
         }
@@ -93,20 +93,20 @@ class page {
                 file_save_draft_area_files(
                     $data->documents,
                     $context->id,
-                    'local_custompage',
+                    'local_lmslabspages',
                     'documents',
                     0,
-                    \local_custompage\form\page::documents_options()
+                    \local_lmslabspages\form\page::documents_options()
                 );
             }
             if (isset($data->cardimage)) {
                 file_save_draft_area_files(
                     $data->cardimage,
                     $context->id,
-                    'local_custompage',
+                    'local_lmslabspages',
                     'cardimage',
                     0,
-                    \local_custompage\form\page::card_image_options()
+                    \local_lmslabspages\form\page::card_image_options()
                 );
                 card_image::shrink((int) $context->id);
             }
@@ -146,7 +146,7 @@ class page {
         $data->parent = $data->iscontainer ? null : ((int) ($data->parent ?? 0) ?: null);
 
         $pagepersistent = manager::create_page_persistent($data);
-        $context = context_custompage::instance((int) $pagepersistent->get('id'));
+        $context = context_lmslabspages::instance((int) $pagepersistent->get('id'));
         $pagepersistent->set('contextid', $context->id);
         if (!$pagepersistent->get('ownerid')) {
             // Whoever creates a page looks after it until someone else is named.
@@ -206,9 +206,9 @@ class page {
         $transaction = $DB->start_delegated_transaction();
 
         $sectionselection = audience_helper::get_selection($pageid);
-        foreach ($DB->get_records('local_custompages', ['parent' => $pageid]) as $child) {
+        foreach ($DB->get_records('local_lmslabspages', ['parent' => $pageid]) as $child) {
             $inherited = (int) $child->audiencemode === constants::AUDIENCE_INHERIT;
-            $DB->update_record('local_custompages', (object) [
+            $DB->update_record('local_lmslabspages', (object) [
                 'id' => $child->id,
                 'parent' => null,
                 'audiencemode' => constants::AUDIENCE_OWN,
@@ -227,10 +227,10 @@ class page {
         foreach (audience::get_records(['pageid' => $pageid]) as $record) {
             $record->delete();
         }
-        $DB->delete_records('local_custompage_feedback', ['pageid' => $pageid]);
+        $DB->delete_records('local_lmslabspages_feedback', ['pageid' => $pageid]);
         // Read confirmations stay as audit history (they keep the page's name); its standards go.
         standards::delete_for_page($pageid);
-        context_helper::delete_instance(CONTEXT_CUSTOMPAGE, $pageid);
+        context_helper::delete_instance(CONTEXT_LMSLABSPAGES, $pageid);
         $result = $page->delete();
 
         $transaction->allow_commit();

@@ -17,20 +17,20 @@
 /**
  * Intranet home: every hub and page the visitor can open, and what changed recently.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\reader;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\reader;
 
 // Login is required below, unless the visitor is not logged in and some pages are open to guests.
 // phpcs:ignore moodle.Files.RequireLogin.Missing
 require_once(__DIR__ . '/../../config.php');
 
 $PAGE->set_context(\core\context\system::instance());
-$PAGE->set_url(new moodle_url('/local/custompage/home.php'));
+$PAGE->set_url(new moodle_url('/local/lmslabspages/home.php'));
 
 // Visitors who are not logged in may see the home page when some pages are open to guests (unless login is forced).
 if (isloggedin() || !empty($CFG->forcelogin) || !audience::get_allowed_pages((int) guest_user()->id)) {
@@ -39,13 +39,13 @@ if (isloggedin() || !empty($CFG->forcelogin) || !audience::get_allowed_pages((in
 
 $label = reader::home_label();
 $PAGE->set_pagelayout('standard');
-$PAGE->set_pagetype('local-custompage-home');
+$PAGE->set_pagetype('local-lmslabspages-home');
 $PAGE->set_title($label);
 $PAGE->set_heading($label);
-$PAGE->add_body_class('local-custompage-reader');
+$PAGE->add_body_class('local-lmslabspages-reader');
 $PAGE->navbar->add($label);
 
-$renderer = $PAGE->get_renderer('local_custompage');
+$renderer = $PAGE->get_renderer('local_lmslabspages');
 echo $OUTPUT->header();
 echo $renderer->home();
 echo $OUTPUT->footer();

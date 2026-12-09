@@ -16,7 +16,7 @@
 /**
  * Page form: a page outside any section always chooses its own audience.
  *
- * @module      local_custompage/pageform
+ * @module      local_lmslabspages/pageform
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

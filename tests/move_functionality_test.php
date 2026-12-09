@@ -17,26 +17,26 @@
 /**
  * Unit tests for move up/down functionality
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
-use local_custompage\constants;
-use local_custompage\local\custompage\page as page_helper;
-use local_custompage\local\models\page;
+use local_lmslabspages\constants;
+use local_lmslabspages\local\lmslabspages\page as page_helper;
+use local_lmslabspages\local\models\page;
 
 /**
  * Test cases for move up/down functionality
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_custompage\local\custompage\page
+ * @covers \local_lmslabspages\local\lmslabspages\page
  */
 final class move_functionality_test extends \advanced_testcase {
     /**
@@ -251,14 +251,14 @@ final class move_functionality_test extends \advanced_testcase {
         $pagehelper->reorder_page($page2->get('id'), constants::PAGE_UP);
 
         // Check database directly.
-        $dbpage1 = $DB->get_record('local_custompages', ['id' => $page1->get('id')]);
-        $dbpage2 = $DB->get_record('local_custompages', ['id' => $page2->get('id')]);
+        $dbpage1 = $DB->get_record('local_lmslabspages', ['id' => $page1->get('id')]);
+        $dbpage2 = $DB->get_record('local_lmslabspages', ['id' => $page2->get('id')]);
 
         $this->assertEquals('02', $dbpage1->sortthread);
         $this->assertEquals('01', $dbpage2->sortthread);
 
         // Verify ordering query works correctly.
-        $pages = $DB->get_records('local_custompages', null, 'sortthread ASC');
+        $pages = $DB->get_records('local_lmslabspages', null, 'sortthread ASC');
         $pageids = array_keys($pages);
 
         $this->assertEquals($page2->get('id'), $pageids[0]);
@@ -370,12 +370,12 @@ final class move_functionality_test extends \advanced_testcase {
         $this->assertStringStartsWith($parentsortthread . '.', $child->get('sortthread'));
 
         // Verify the child appears in a query ordering by sortthread.
-        $children = $DB->get_records('local_custompages', ['parent' => $parentid], 'sortthread ASC');
+        $children = $DB->get_records('local_lmslabspages', ['parent' => $parentid], 'sortthread ASC');
         $this->assertCount(1, $children);
         $this->assertEquals($childid, reset($children)->id);
 
         // Also verify by fetching all pages sorted by sortthread and checking order.
-        $allpages = $DB->get_records('local_custompages', null, 'sortthread ASC');
+        $allpages = $DB->get_records('local_lmslabspages', null, 'sortthread ASC');
         $pageids = array_keys($allpages);
 
         // Parent should come before child.

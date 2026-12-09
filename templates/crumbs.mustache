@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_custompage/crumbs
+    @template local_lmslabspages/crumbs
 
     Breadcrumb trail: where this page sits in the intranet. The last item is the current page and is not a link.
 
@@ -24,7 +24,7 @@
         "crumbs": [{"name": "Intranet", "url": "#"}, {"name": "Trainer procedures", "url": null}]
     }
 }}
-<nav class="lcp-crumbs" aria-label="{{#str}}breadcrumb, local_custompage{{/str}}">
+<nav class="lcp-crumbs" aria-label="{{#str}}breadcrumb, local_lmslabspages{{/str}}">
     <ol>
         {{#crumbs}}
             <li>{{#url}}<a href="{{url}}">{{{name}}}</a>{{/url}}{{^url}}<span aria-current="page">{{{name}}}</span>{{/url}}</li>

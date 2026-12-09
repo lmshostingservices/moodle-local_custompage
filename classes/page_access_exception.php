@@ -16,14 +16,14 @@
 
 declare(strict_types=1);
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use moodle_exception;
 
 /**
  * Exception thrown when a user cannot access a custom page
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 Paul Holden <paulh@moodle.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -34,6 +34,6 @@ class page_access_exception extends moodle_exception {
      * @param string $errorcode The language string identifier for the error message
      */
     public function __construct(string $errorcode = 'errorpageview') {
-        parent::__construct($errorcode, 'local_custompage');
+        parent::__construct($errorcode, 'local_lmslabspages');
     }
 }

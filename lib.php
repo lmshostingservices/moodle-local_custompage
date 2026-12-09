@@ -15,17 +15,17 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Library functions for local_custompage plugin.
+ * Library functions for local_lmslabspages plugin.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 declare(strict_types=1);
 
-if (!defined('CONTEXT_CUSTOMPAGE')) {
-    define('CONTEXT_CUSTOMPAGE', 75);
+if (!defined('CONTEXT_LMSLABSPAGES')) {
+    define('CONTEXT_LMSLABSPAGES', 76);
 }
 
 /**
@@ -34,17 +34,17 @@ if (!defined('CONTEXT_CUSTOMPAGE')) {
  * Creating and managing pages needs the unlock. Pages that already exist stay readable, so links
  * people have bookmarked keep working. Call this after the page URL and context are set.
  */
-function local_custompage_require_unlocked(): void {
+function local_lmslabspages_require_unlocked(): void {
     global $OUTPUT;
-    if (\local_custompage\unlock_verifier::is_unlocked(true)) {
+    if (\local_lmslabspages\unlock_verifier::is_unlocked(true)) {
         return;
     }
     echo $OUTPUT->header();
-    echo $OUTPUT->notification(\local_custompage\unlock_verifier::locked_message(), 'warning');
+    echo $OUTPUT->notification(\local_lmslabspages\unlock_verifier::locked_message(), 'warning');
     if (has_capability('moodle/site:config', \core\context\system::instance())) {
         echo $OUTPUT->single_button(
-            new moodle_url('/admin/settings.php', ['section' => 'local_custompage']),
-            get_string('apicredentials', 'local_custompage'),
+            new moodle_url('/admin/settings.php', ['section' => 'local_lmslabspages']),
+            get_string('apicredentials', 'local_lmslabspages'),
             'get'
         );
     }
@@ -56,8 +56,8 @@ function local_custompage_require_unlocked(): void {
  * Legacy after_config callback (Moodle 4.4). On 4.5+ the \core\hook\after_config hook is used instead
  * and core skips this function because a hook callback is registered.
  */
-function local_custompage_after_config(): void {
-    \local_custompage\hook_callbacks::register_context_level();
+function local_lmslabspages_after_config(): void {
+    \local_lmslabspages\hook_callbacks::register_context_level();
 }
 
 /**
@@ -72,7 +72,7 @@ function local_custompage_after_config(): void {
  * @param array $options
  * @return bool false if the file is not found or not visible; otherwise the file is sent and the script ends.
  */
-function local_custompage_pluginfile(
+function local_lmslabspages_pluginfile(
     $course,
     $cm,
     $context,
@@ -81,22 +81,22 @@ function local_custompage_pluginfile(
     bool $forcedownload,
     array $options = []
 ): bool {
-    if (!in_array($filearea, ['content', 'documents', 'cardimage'], true) || $context->contextlevel != CONTEXT_CUSTOMPAGE) {
+    if (!in_array($filearea, ['content', 'documents', 'cardimage'], true) || $context->contextlevel != CONTEXT_LMSLABSPAGES) {
         return false;
     }
 
-    $page = \local_custompage\local\models\page::get_record(['id' => $context->instanceid]);
+    $page = \local_lmslabspages\local\models\page::get_record(['id' => $context->instanceid]);
     if (!$page) {
         return false;
     }
-    \local_custompage\permission::require_login_for_page($page);
-    if (!\local_custompage\permission::can_view_page($page)) {
+    \local_lmslabspages\permission::require_login_for_page($page);
+    if (!\local_lmslabspages\permission::can_view_page($page)) {
         return false;
     }
 
     $filename = array_pop($args);
     $filepath = $args ? '/' . implode('/', $args) . '/' : '/';
-    $file = get_file_storage()->get_file($context->id, 'local_custompage', $filearea, 0, $filepath, $filename);
+    $file = get_file_storage()->get_file($context->id, 'local_lmslabspages', $filearea, 0, $filepath, $filename);
     if (!$file || $file->is_directory()) {
         return false;
     }

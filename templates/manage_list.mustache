@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_custompage/manage_list
+    @template local_lmslabspages/manage_list
 
     Management list of sections and pages.
 
@@ -31,69 +31,69 @@
         ]
     }
 }}
-<div class="local-custompage-manage">
+<div class="local-lmslabspages-manage">
     <div class="d-flex flex-wrap mb-3">
         <a class="btn btn-primary mr-2 me-2 mb-2" href="{{createhuburl}}" data-action-link="create-hub">
-            {{#str}}createhub, local_custompage{{/str}}
+            {{#str}}createhub, local_lmslabspages{{/str}}
         </a>
-        <button type="button" class="btn btn-secondary mr-2 me-2 mb-2" data-action="local_custompage-new-page" data-parent="0">
-            {{#str}}createsinglepage, local_custompage{{/str}}
+        <button type="button" class="btn btn-secondary mr-2 me-2 mb-2" data-action="local_lmslabspages-new-page" data-parent="0">
+            {{#str}}createsinglepage, local_lmslabspages{{/str}}
         </button>
         <a class="btn btn-outline-secondary mr-2 me-2 mb-2" href="{{prompturl}}">
-            {{#str}}downloadprompt, local_custompage{{/str}}
+            {{#str}}downloadprompt, local_lmslabspages{{/str}}
         </a>
-        <a class="btn btn-outline-secondary mr-2 me-2 mb-2" href="{{homeurl}}">{{#str}}viewintranethome, local_custompage{{/str}}</a>
+        <a class="btn btn-outline-secondary mr-2 me-2 mb-2" href="{{homeurl}}">{{#str}}viewintranethome, local_lmslabspages{{/str}}</a>
         {{#confirmationsurl}}
-            <a class="btn btn-outline-secondary mr-2 me-2 mb-2" href="{{confirmationsurl}}">{{#str}}ackr_title, local_custompage{{/str}}</a>
+            <a class="btn btn-outline-secondary mr-2 me-2 mb-2" href="{{confirmationsurl}}">{{#str}}ackr_title, local_lmslabspages{{/str}}</a>
         {{/confirmationsurl}}
         {{#settingsurl}}
-            <a class="btn btn-outline-secondary mb-2" href="{{settingsurl}}">{{#str}}intranetsettings, local_custompage{{/str}}</a>
+            <a class="btn btn-outline-secondary mb-2" href="{{settingsurl}}">{{#str}}intranetsettings, local_lmslabspages{{/str}}</a>
         {{/settingsurl}}
     </div>
-    <p class="text-muted">{{#str}}managehelp, local_custompage{{/str}}</p>
+    <p class="text-muted">{{#str}}managehelp, local_lmslabspages{{/str}}</p>
     {{#hasitems}}
         <div class="table-responsive">
-        <table class="table generaltable local-custompage-manage-table">
+        <table class="table generaltable local-lmslabspages-manage-table">
             <thead>
                 <tr>
-                    <th scope="col">{{#str}}pagename, local_custompage{{/str}}</th>
-                    <th scope="col">{{#str}}whocansee, local_custompage{{/str}}</th>
-                    <th scope="col">{{#str}}upkeep, local_custompage{{/str}}</th>
-                    <th scope="col">{{#str}}inmenu, local_custompage{{/str}}</th>
+                    <th scope="col">{{#str}}pagename, local_lmslabspages{{/str}}</th>
+                    <th scope="col">{{#str}}whocansee, local_lmslabspages{{/str}}</th>
+                    <th scope="col">{{#str}}upkeep, local_lmslabspages{{/str}}</th>
+                    <th scope="col">{{#str}}inmenu, local_lmslabspages{{/str}}</th>
                     <th scope="col"><span class="sr-only visually-hidden">{{#str}}actions{{/str}}</span></th>
                 </tr>
             </thead>
             <tbody>
                 {{#rows}}
-                <tr data-page-id="{{id}}" class="{{#issection}}local-custompage-section-row{{/issection}}{{^issection}}local-custompage-page-row{{/issection}}">
+                <tr data-page-id="{{id}}" class="{{#issection}}local-lmslabspages-section-row{{/issection}}{{^issection}}local-lmslabspages-page-row{{/issection}}">
                     <td>
                         {{#issection}}
-                            <span class="badge badge-secondary text-bg-secondary mr-2 me-2">{{#str}}hub, local_custompage{{/str}}</span>
+                            <span class="badge badge-secondary text-bg-secondary mr-2 me-2">{{#str}}hub, local_lmslabspages{{/str}}</span>
                             <a class="font-weight-bold fw-bold" href="{{url}}">{{{name}}}</a>
                         {{/issection}}
                         {{^issection}}
-                            <a class="local-custompage-page-link" href="{{url}}">{{{name}}}</a>
+                            <a class="local-lmslabspages-page-link" href="{{url}}">{{{name}}}</a>
                         {{/issection}}
                     </td>
                     <td class="small">{{audience}}</td>
                     <td class="small">
                         {{#owner}}<div>{{owner}}</div>{{/owner}}
-                        {{#overdue}}<div><span class="lcp-chip lcp-chip-warn">{{#str}}reviewoverdue, local_custompage, {{reviewdate}}{{/str}}</span></div>{{/overdue}}
-                        {{^overdue}}{{#reviewdate}}<div class="text-muted">{{#str}}reviewon, local_custompage, {{reviewdate}}{{/str}}</div>{{/reviewdate}}{{/overdue}}
+                        {{#overdue}}<div><span class="lcp-chip lcp-chip-warn">{{#str}}reviewoverdue, local_lmslabspages, {{reviewdate}}{{/str}}</span></div>{{/overdue}}
+                        {{^overdue}}{{#reviewdate}}<div class="text-muted">{{#str}}reviewon, local_lmslabspages, {{reviewdate}}{{/str}}</div>{{/reviewdate}}{{/overdue}}
                         {{#feedbackurl}}<div><a href="{{feedbackurl}}">{{feedback}}</a></div>{{/feedbackurl}}
                         {{#ackurl}}<div><a href="{{ackurl}}">{{acktext}}</a></div>{{/ackurl}}
-                        {{#ackhub}}<div class="text-muted">{{#str}}ack_manage_hub, local_custompage{{/str}}</div>{{/ackhub}}
+                        {{#ackhub}}<div class="text-muted">{{#str}}ack_manage_hub, local_lmslabspages{{/str}}</div>{{/ackhub}}
                     </td>
                     <td>{{#inmenu}}{{#pix}}i/checked, core, {{#str}}yes{{/str}}{{/pix}}{{/inmenu}}</td>
                     <td class="text-right text-end text-nowrap">
                         {{#editurl}}<a class="btn btn-sm btn-outline-primary" href="{{editurl}}">{{#str}}edit{{/str}}</a>{{/editurl}}
-                        {{^editurl}}<button type="button" class="btn btn-sm btn-outline-primary" data-action="local_custompage-edit" data-id="{{id}}">{{#str}}edit{{/str}}</button>{{/editurl}}
-                        {{#addurl}}<a class="btn btn-sm btn-outline-secondary" href="{{addurl}}">{{#str}}addaresource, local_custompage{{/str}}</a>{{/addurl}}
-                        <button type="button" class="btn btn-sm btn-link" data-action="local_custompage-move" data-direction="up" data-id="{{id}}" {{^canmoveup}}disabled{{/canmoveup}}
+                        {{^editurl}}<button type="button" class="btn btn-sm btn-outline-primary" data-action="local_lmslabspages-edit" data-id="{{id}}">{{#str}}edit{{/str}}</button>{{/editurl}}
+                        {{#addurl}}<a class="btn btn-sm btn-outline-secondary" href="{{addurl}}">{{#str}}addaresource, local_lmslabspages{{/str}}</a>{{/addurl}}
+                        <button type="button" class="btn btn-sm btn-link" data-action="local_lmslabspages-move" data-direction="up" data-id="{{id}}" {{^canmoveup}}disabled{{/canmoveup}}
                             title="{{#str}}moveup{{/str}}">{{#pix}}t/up, core, {{#str}}moveup{{/str}}{{/pix}}</button>
-                        <button type="button" class="btn btn-sm btn-link" data-action="local_custompage-move" data-direction="down" data-id="{{id}}" {{^canmovedown}}disabled{{/canmovedown}}
+                        <button type="button" class="btn btn-sm btn-link" data-action="local_lmslabspages-move" data-direction="down" data-id="{{id}}" {{^canmovedown}}disabled{{/canmovedown}}
                             title="{{#str}}movedown{{/str}}">{{#pix}}t/down, core, {{#str}}movedown{{/str}}{{/pix}}</button>
-                        <button type="button" class="btn btn-sm btn-link text-danger" data-action="local_custompage-delete" data-id="{{id}}"
+                        <button type="button" class="btn btn-sm btn-link text-danger" data-action="local_lmslabspages-delete" data-id="{{id}}"
                             data-name="{{plainname}}" data-issection="{{#issection}}1{{/issection}}{{^issection}}0{{/issection}}" data-childcount="{{childcount}}"
                             title="{{#str}}delete{{/str}}">{{#pix}}t/delete, core, {{#str}}delete{{/str}}{{/pix}}</button>
                     </td>
@@ -104,11 +104,11 @@
         </div>
     {{/hasitems}}
     {{^hasitems}}
-        <div class="alert alert-info">{{#str}}nopages, local_custompage{{/str}}</div>
+        <div class="alert alert-info">{{#str}}nopages, local_lmslabspages{{/str}}</div>
     {{/hasitems}}
 </div>
 {{#js}}
-    require(['local_custompage/manage'], function(manage) {
+    require(['local_lmslabspages/manage'], function(manage) {
         manage.init();
     });
 {{/js}}

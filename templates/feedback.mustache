@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_custompage/feedback
+    @template local_lmslabspages/feedback
 
     "Was this page helpful?" with an optional comment for the page owner.
 
@@ -26,7 +26,7 @@
 }}
 <section class="lcp-feedback" data-region="lcp-feedback" data-pageid="{{pageid}}"
     data-answered="{{#answered}}1{{/answered}}{{^answered}}0{{/answered}}" data-helpful="{{#helpful}}1{{/helpful}}{{^helpful}}0{{/helpful}}">
-    <h2 class="lcp-feedback-question" id="lcp-feedback-q-{{pageid}}">{{#str}}feedback_question, local_custompage{{/str}}</h2>
+    <h2 class="lcp-feedback-question" id="lcp-feedback-q-{{pageid}}">{{#str}}feedback_question, local_lmslabspages{{/str}}</h2>
     <div class="lcp-feedback-buttons" role="group" aria-labelledby="lcp-feedback-q-{{pageid}}">
         <button type="button" class="lcp-feedback-button" data-helpful="1"
             aria-pressed="{{#answered}}{{#helpful}}true{{/helpful}}{{^helpful}}false{{/helpful}}{{/answered}}{{^answered}}false{{/answered}}">{{#str}}yes{{/str}}</button>
@@ -34,9 +34,9 @@
             aria-pressed="{{#answered}}{{^helpful}}true{{/helpful}}{{#helpful}}false{{/helpful}}{{/answered}}{{^answered}}false{{/answered}}">{{#str}}no{{/str}}</button>
     </div>
     <form class="lcp-feedback-more" hidden>
-        <label for="lcp-feedback-comment-{{pageid}}">{{#str}}feedback_commentlabel, local_custompage{{/str}}</label>
+        <label for="lcp-feedback-comment-{{pageid}}">{{#str}}feedback_commentlabel, local_lmslabspages{{/str}}</label>
         <textarea class="form-control" id="lcp-feedback-comment-{{pageid}}" rows="3" maxlength="2000">{{comment}}</textarea>
-        <button type="submit" class="btn btn-secondary">{{#str}}feedback_send, local_custompage{{/str}}</button>
+        <button type="submit" class="btn btn-secondary">{{#str}}feedback_send, local_lmslabspages{{/str}}</button>
     </form>
-    <p class="lcp-feedback-status" role="status" aria-live="polite">{{#answered}}{{#str}}feedback_thanks, local_custompage{{/str}}{{/answered}}</p>
+    <p class="lcp-feedback-status" role="status" aria-live="polite">{{#answered}}{{#str}}feedback_thanks, local_lmslabspages{{/str}}{{/answered}}</p>
 </section>

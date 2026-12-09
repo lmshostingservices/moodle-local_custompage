@@ -8,9 +8,23 @@
 
 ---
 
-# Custom Pages (local_custompage)
+# LMS Labs Intranet Pages (local_lmslabspages)
 
-Build site-level pages outside courses — a Help Centre, a Trainer Resources library, a Privacy Notice — and decide exactly who sees each one.
+## Summary
+
+Site-level intranet pages and resource hubs outside courses, each shown only to the people you choose, with read confirmations for audits.
+
+## Description
+
+LMS Labs Intranet Pages builds pages that live outside courses, such as a Help Centre, a Trainer Resources library or a Privacy Notice, and decides exactly who sees each one: all users, guests, holders of a site role or hand-picked people. Resource hubs show their pages as cards, pages appear in the main menu for the people allowed to open them, and staff can be asked to confirm they have read a document, with a report and CSV, Excel or PDF export for audits.
+
+## Credit
+
+This plugin builds on [Custom pages (local_custompage)](https://moodle.org/plugins/local_custompage) by BitAscii Solutions, a free plugin released under the GNU GPL. Their copyright notices are kept in the source. LMS Labs added resource hubs, the intranet home, read confirmations and their report, standards, page feedback, review dates, the design-file workflow and more.
+
+## Moving from local_custompage
+
+Before version 3.0.0 the LMS Labs edition used the same component name as the original plugin, local_custompage. It is now local_lmslabspages so both can be listed on the Moodle Marketplace. Install it on a site that has the LMS Labs local_custompage and every page and hub moves across with the same ids, together with its blocks, documents, audiences, feedback, read confirmations, settings and permissions. Page addresses change from /local/custompage/ to /local/lmslabspages/. Then uninstall the old plugin from *Site administration > Plugins > Plugins overview*.
 
 ## What it does
 
@@ -24,7 +38,7 @@ Every page reads like a modern intranet:
 - **Always know where you are.** A breadcrumb (Intranet > hub > page) on every page, and beside each page the hub's contents with the current page marked and "Page 3 of 8". On phones, and on pages with their own design, the list folds into a bar above the page.
 - **Move through a hub in order.** Previous and Next at the foot of each page; the last page leads back to the hub.
 - **Long pages get an outline.** "On this page" lists the page's headings and follows you as you scroll (when the theme leaves room for it).
-- **Intranet home.** One page listing every hub and page the person can open, with search and what changed recently. Name it and add it to the main menu in **Intranet settings**: the button on the Custom pages screen, or *Site administration > Plugins > Local plugins > Custom pages*.
+- **Intranet home.** One page listing every hub and page the person can open, with search and what changed recently. Name it and add it to the main menu in **Intranet settings**: the button on the Custom pages screen, or *Site administration > Plugins > Local plugins > LMS Labs Intranet Pages*.
 - **Search.** Hubs with six or more pages, and hub lists with eight or more, get an instant filter.
 - **Fresh and owned.** Each page shows when it was last updated, how long it takes to read and who looks after it. New and Updated badges mark recent changes. Set a *Review by* date and managers see when a review is overdue, on the page and in the list.
 - **Was this page helpful?** People answer Yes or No and can add a comment. Totals appear in the Custom pages list, with every comment one click away.
@@ -51,10 +65,10 @@ Also:
 
 ## Installation
 
-1. Upload the ZIP at *Site administration > Plugins > Install plugins*, or copy the `custompage` folder to `local/custompage`.
+1. Upload the ZIP at *Site administration > Plugins > Install plugins*, or copy the `lmslabspages` folder to `local/lmslabspages`.
 2. Visit *Site administration > Notifications* (or run `php admin/cli/upgrade.php`).
 
-Upgrading from 1.x or 2.0 keeps every page, block, document and audience. Sections from earlier versions become resource hubs.
+Installing on a site with local_custompage moves everything across (see above).
 
 ## Quick start: a Trainer Resources hub
 
@@ -80,8 +94,8 @@ Resources in a hub follow the hub's choice. A single page can use the same choic
 
 | Capability | Default | Allows |
 |---|---|---|
-| `local/custompage:manage` | Manager role (and site admins) | Create, edit, reorder and delete hubs and pages, download the ChatGPT prompt, and see every page |
-| `local/custompage:viewconfirmations` | Manager role (and site admins) | See and export the Read confirmations report (give it to compliance staff or an auditor's account) |
+| `local/lmslabspages:manage` | Manager role (and site admins) | Create, edit, reorder and delete hubs and pages, download the ChatGPT prompt, and see every page |
+| `local/lmslabspages:viewconfirmations` | Manager role (and site admins) | See and export the Read confirmations report (give it to compliance staff or an auditor's account) |
 
 ## Notes
 
@@ -119,7 +133,7 @@ LMS Labs is the plugin division of LMS Hosting Services, Australia's Moodle™ C
 
 ## License
 
-2024 BitAscii Solutions <bitascii.dev@gmail.com>
+2024 BitAscii Solutions <bitascii.dev@gmail.com>, 2026 LMS Labs
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software

@@ -16,12 +16,12 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
-use local_custompage\constants;
+use local_lmslabspages\constants;
 use core_reportbuilder\local\helpers\database;
-use local_custompage\local\models\audience as audience_model;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\models\audience as audience_model;
+use local_lmslabspages\local\models\page;
 use stdClass;
 
 /**
@@ -30,13 +30,13 @@ use stdClass;
  * A page needs confirming when it asks for it, or when its hub asks for every resource. Confirmations are kept per
  * version: asking everyone to confirm again raises the page's version, and earlier confirmations stay as history.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class acknowledge {
     /** @var string Table of confirmations. */
-    public const TABLE = 'local_custompage_ack';
+    public const TABLE = 'local_lmslabspages_ack';
 
     /** @var string Confirmed the current version. */
     public const CURRENT = 'current';
@@ -62,7 +62,7 @@ class acknowledge {
             return true;
         }
         $parent = (int) $page->get('parent');
-        return $parent && (bool) $DB->get_field('local_custompages', 'requireack', ['id' => $parent]);
+        return $parent && (bool) $DB->get_field('local_lmslabspages', 'requireack', ['id' => $parent]);
     }
 
     /**
@@ -85,8 +85,8 @@ class acknowledge {
         return $DB->get_records_sql(
             "SELECT p.id, p.name, p.parent, p.audiencemode, p.ackversion, p.timemodified, p.timecreated, p.contextid,
                     p.sortthread, h.name AS hubname
-               FROM {local_custompages} p
-          LEFT JOIN {local_custompages} h ON h.id = p.parent
+               FROM {local_lmslabspages} p
+          LEFT JOIN {local_lmslabspages} h ON h.id = p.parent
               WHERE {$where}
            ORDER BY p.sortthread ASC, p.id ASC",
             $params
@@ -164,7 +164,7 @@ class acknowledge {
             'timecreated' => time(),
         ]);
         $record->id = $DB->insert_record(self::TABLE, $record);
-        \local_custompage\event\page_read_confirmed::create([
+        \local_lmslabspages\event\page_read_confirmed::create([
             'context' => $page->get_context(),
             'objectid' => $record->id,
             'relateduserid' => $userid,
@@ -185,7 +185,7 @@ class acknowledge {
         if ($existed && !empty($data->askagain)) {
             $version = (int) $page->get('ackversion') + 1;
             // Saved straight to the table: the page was saved already, and this must not change its "updated" date again.
-            $DB->set_field('local_custompages', 'ackversion', $version, ['id' => $page->get('id')]);
+            $DB->set_field('local_lmslabspages', 'ackversion', $version, ['id' => $page->get('id')]);
             $page->from_record((object) ['ackversion' => $version]);
         }
     }
@@ -371,8 +371,8 @@ class acknowledge {
                     h.name AS hubname, u.id AS userid, u.email, u.department, u.idnumber, {$namefields}
                FROM {" . self::TABLE . "} a
                JOIN {user} u ON u.id = a.userid
-          LEFT JOIN {local_custompages} p ON p.id = a.pageid
-          LEFT JOIN {local_custompages} h ON h.id = p.parent
+          LEFT JOIN {local_lmslabspages} p ON p.id = a.pageid
+          LEFT JOIN {local_lmslabspages} h ON h.id = p.parent
               WHERE " . implode(' AND ', $where) . "
            ORDER BY a.timecreated DESC, a.id DESC",
             $params

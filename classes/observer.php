@@ -16,14 +16,14 @@
 
 declare(strict_types=1);
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
-use local_custompage\local\helpers\audience;
+use local_lmslabspages\local\helpers\audience;
 
 /**
  * Keeps page access up to date when a person's roles or account change.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

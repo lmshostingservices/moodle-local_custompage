@@ -16,17 +16,17 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
-use local_custompage\constants;
-use local_custompage\form\page as page_form;
-use local_custompage\local\models\page as page_model;
+use local_lmslabspages\constants;
+use local_lmslabspages\form\page as page_form;
+use local_lmslabspages\local\models\page as page_model;
 use stdClass;
 
 /**
  * Resource hubs: a page that shows a card for each of its resources (a "section" in the data model).
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -130,7 +130,7 @@ class hub {
             'content',
             page_form::content_editor_options($context),
             $context,
-            'local_custompage',
+            'local_lmslabspages',
             'content',
             0
         );
@@ -152,7 +152,7 @@ class hub {
         file_save_draft_area_files(
             $data->documents,
             $context->id,
-            'local_custompage',
+            'local_lmslabspages',
             'documents',
             0,
             page_form::documents_options()
@@ -160,7 +160,7 @@ class hub {
         file_save_draft_area_files(
             $data->cardimage,
             $context->id,
-            'local_custompage',
+            'local_lmslabspages',
             'cardimage',
             0,
             page_form::card_image_options()
@@ -194,7 +194,7 @@ class hub {
                     'designcsscompiled' => trim($css) === '' ? null : design::scope_css($css, (int) $hub->get('id')),
                 ]);
             }
-        } else if (!in_array($look, \local_custompage\form\hub_look::LOOKS, true)) {
+        } else if (!in_array($look, \local_lmslabspages\form\hub_look::LOOKS, true)) {
             $look = 'classic';
         } else if ($hub->get('look') === 'custom') {
             $hub->set_many(['content' => null, 'designcss' => null, 'designcsscompiled' => null]);

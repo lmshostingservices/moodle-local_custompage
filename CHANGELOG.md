@@ -1,5 +1,12 @@
 # Changelog
 
+## [v3.0.0] - 2026-12-09
+
+### Changed
+- Renamed from local_custompage to local_lmslabspages ("LMS Labs Intranet Pages"), because the original free plugin by BitAscii Solutions already uses that name on the Moodle Marketplace. Installing it on a site that has local_custompage moves every page and hub across with the same ids, plus blocks, documents, audiences, feedback, read confirmations, settings and role permissions. Page addresses move to /local/lmslabspages/.
+- Page contexts use context level 76, so the two plugins never claim the same level.
+- README credits the original plugin.
+
 ## [2.3.2] - 2026-12-06
 
 ### Changed

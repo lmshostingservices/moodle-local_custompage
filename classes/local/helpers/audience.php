@@ -16,17 +16,17 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 use cache;
 use core_reportbuilder\local\helpers\database;
-use local_custompage\constants;
-use local_custompage\custompage\audience\allusers;
-use local_custompage\custompage\audience\guests;
-use local_custompage\custompage\audience\manual;
-use local_custompage\custompage\audience\systemrole;
-use local_custompage\local\audiences\base;
-use local_custompage\local\models\audience as audience_model;
+use local_lmslabspages\constants;
+use local_lmslabspages\lmslabspages\audience\allusers;
+use local_lmslabspages\lmslabspages\audience\guests;
+use local_lmslabspages\lmslabspages\audience\manual;
+use local_lmslabspages\lmslabspages\audience\systemrole;
+use local_lmslabspages\local\audiences\base;
+use local_lmslabspages\local\models\audience as audience_model;
 use stdClass;
 
 /**
@@ -38,7 +38,7 @@ use stdClass;
  * - A section is also visible to anyone who can see at least one of its pages (they only see those pages in it).
  * - With no audiences, only page managers can see it.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -58,7 +58,7 @@ class audience {
     }
 
     /**
-     * IDs of the pages the user can see through audiences (page managers are handled in {@see \local_custompage\permission}).
+     * IDs of the pages the user can see through audiences (page managers are handled in {@see \local_lmslabspages\permission}).
      *
      * Cached per user; the cache is purged whenever a page or an audience changes.
      *
@@ -68,7 +68,7 @@ class audience {
     public static function get_allowed_pages(int $userid): array {
         global $DB;
 
-        $cache = cache::make('local_custompage', 'custompage_allowed_pages');
+        $cache = cache::make('local_lmslabspages', 'lmslabspages_allowed_pages');
         $cached = $cache->get($userid);
         if ($cached !== false) {
             return $cached;
@@ -104,7 +104,7 @@ class audience {
         }
 
         // Apply inheritance, then make sections visible through their visible pages.
-        $pages = $DB->get_records('local_custompages', null, '', 'id, parent, iscontainer, audiencemode');
+        $pages = $DB->get_records('local_lmslabspages', null, '', 'id, parent, iscontainer, audiencemode');
         $allowed = [];
         foreach ($pages as $page) {
             $inherits = !$page->iscontainer && !empty($page->parent)
@@ -130,7 +130,7 @@ class audience {
      * Purge the cache of pages each user can see.
      */
     public static function purge_caches(): void {
-        cache::make('local_custompage', 'custompage_allowed_pages')->purge();
+        cache::make('local_lmslabspages', 'lmslabspages_allowed_pages')->purge();
     }
 
     /**
@@ -140,7 +140,7 @@ class audience {
      */
     public static function purge_user_cache(int $userid): void {
         if ($userid > 0) {
-            cache::make('local_custompage', 'custompage_allowed_pages')->delete($userid);
+            cache::make('local_lmslabspages', 'lmslabspages_allowed_pages')->delete($userid);
         }
     }
 
@@ -252,32 +252,32 @@ class audience {
     /**
      * Plain-English description of who can see a page, for the management list.
      *
-     * @param \local_custompage\local\models\page $page
+     * @param \local_lmslabspages\local\models\page $page
      * @return string
      */
-    public static function describe(\local_custompage\local\models\page $page): string {
+    public static function describe(\local_lmslabspages\local\models\page $page): string {
         if ($page->inherits_audience()) {
-            return get_string('audience_sameassection', 'local_custompage');
+            return get_string('audience_sameassection', 'local_lmslabspages');
         }
         $selection = self::get_selection((int) $page->get('id'));
         $parts = [];
         if ($selection->allusers) {
-            $parts[] = get_string('audience_allusers', 'local_custompage');
+            $parts[] = get_string('audience_allusers', 'local_lmslabspages');
         }
         if ($selection->guests) {
-            $parts[] = get_string('audience_guests', 'local_custompage');
+            $parts[] = get_string('audience_guests', 'local_lmslabspages');
         }
         if ($selection->roles) {
             $names = role_fix_names(get_all_roles(), \core\context\system::instance(), ROLENAME_ALIAS, true);
             $rolenames = array_intersect_key($names, array_flip($selection->roles));
             if ($rolenames) {
-                $parts[] = get_string('audience_roles', 'local_custompage', implode(', ', $rolenames));
+                $parts[] = get_string('audience_roles', 'local_lmslabspages', implode(', ', $rolenames));
             }
         }
         if ($selection->users) {
             $n = count($selection->users);
-            $parts[] = get_string($n === 1 ? 'audience_user' : 'audience_users', 'local_custompage', $n);
+            $parts[] = get_string($n === 1 ? 'audience_user' : 'audience_users', 'local_lmslabspages', $n);
         }
-        return $parts ? implode('; ', $parts) : get_string('audience_managersonly', 'local_custompage');
+        return $parts ? implode('; ', $parts) : get_string('audience_managersonly', 'local_lmslabspages');
     }
 }

@@ -17,13 +17,13 @@
 /**
  * What people said about a page ("Was this page helpful?").
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_custompage\local\helpers\feedback;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\helpers\feedback;
+use local_lmslabspages\local\models\page;
 
 require_once(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
@@ -31,44 +31,44 @@ require_once($CFG->libdir . '/adminlib.php');
 
 $pageid = required_param('id', PARAM_INT);
 require_login();
-require_capability('local/custompage:manage', \core\context\system::instance());
-$pageurl = new moodle_url('/local/custompage/feedback.php', ['id' => $pageid]);
-admin_externalpage_setup('local_custompage_manage', '', null, $pageurl);
-local_custompage_require_unlocked();
+require_capability('local/lmslabspages:manage', \core\context\system::instance());
+$pageurl = new moodle_url('/local/lmslabspages/feedback.php', ['id' => $pageid]);
+admin_externalpage_setup('local_lmslabspages_manage', '', null, $pageurl);
+local_lmslabspages_require_unlocked();
 
 $page = page::get_record(['id' => $pageid]);
 if (!$page) {
-    throw new moodle_exception('pagenotfound', 'local_custompage');
+    throw new moodle_exception('pagenotfound', 'local_lmslabspages');
 }
 $name = $page->get_formatted_name();
-$PAGE->set_title(get_string('feedback_for', 'local_custompage', $name));
+$PAGE->set_title(get_string('feedback_for', 'local_lmslabspages', $name));
 $PAGE->navbar->add($name, $page->get_url());
 
 $entries = feedback::get_entries($pageid);
 $summary = feedback::summaries()[$pageid] ?? null;
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('feedback_for', 'local_custompage', $name));
-$links = html_writer::link($page->get_url(), get_string('viewpage', 'local_custompage')) . ' &nbsp; '
-    . html_writer::link(new moodle_url('/local/custompage/index.php'), get_string('managecustompages', 'local_custompage'));
+echo $OUTPUT->heading(get_string('feedback_for', 'local_lmslabspages', $name));
+$links = html_writer::link($page->get_url(), get_string('viewpage', 'local_lmslabspages')) . ' &nbsp; '
+    . html_writer::link(new moodle_url('/local/lmslabspages/index.php'), get_string('managepages', 'local_lmslabspages'));
 echo html_writer::tag('p', $links);
 
 if (!$entries) {
-    echo $OUTPUT->notification(get_string('feedback_none', 'local_custompage'), 'info', false);
+    echo $OUTPUT->notification(get_string('feedback_none', 'local_lmslabspages'), 'info', false);
 } else {
-    echo html_writer::tag('p', get_string('feedback_summary', 'local_custompage', $summary), ['class' => 'lead']);
+    echo html_writer::tag('p', get_string('feedback_summary', 'local_lmslabspages', $summary), ['class' => 'lead']);
     $table = new html_table();
     $table->head = [
         get_string('user'),
-        get_string('feedback_answer', 'local_custompage'),
-        get_string('comment', 'local_custompage'),
+        get_string('feedback_answer', 'local_lmslabspages'),
+        get_string('comment', 'local_lmslabspages'),
         get_string('date'),
     ];
-    $table->attributes['class'] = 'generaltable local-custompage-feedback-table';
+    $table->attributes['class'] = 'generaltable local-lmslabspages-feedback-table';
     foreach ($entries as $entry) {
         $table->data[] = [
             fullname($entry),
-            get_string($entry->helpful ? 'feedback_helpful' : 'feedback_nothelpful', 'local_custompage'),
+            get_string($entry->helpful ? 'feedback_helpful' : 'feedback_nothelpful', 'local_lmslabspages'),
             $entry->comment !== null ? nl2br(s($entry->comment)) : '',
             userdate($entry->timemodified, get_string('strftimedatetimeshort', 'langconfig')),
         ];

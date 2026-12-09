@@ -17,7 +17,7 @@
 /**
  * Plugin strings are defined here.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   string
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -127,7 +127,7 @@ $string['backtohub'] = 'Back to';
 $string['badge_new'] = 'New';
 $string['badge_updated'] = 'Updated';
 $string['breadcrumb'] = 'Breadcrumb';
-$string['cachedef_custompage_allowed_pages'] = 'Custom pages each user can see';
+$string['cachedef_lmslabspages_allowed_pages'] = 'Custom pages each user can see';
 $string['cannotbeselfparent'] = 'A page cannot be inside itself.';
 $string['cannotmovedown'] = 'This item is already last.';
 $string['cannotmoveup'] = 'This item is already first.';
@@ -148,9 +148,9 @@ $string['containerhaschildren'] = 'This section still has pages in it.';
 $string['containermustberoot'] = 'A section cannot be inside another section.';
 $string['createhub'] = 'Create a resource hub';
 $string['createsinglepage'] = 'Create a single page';
-$string['custompage'] = 'Custom page';
-$string['custompage:manage'] = 'Manage custom pages';
-$string['custompage:viewconfirmations'] = 'See and export the read confirmations report';
+$string['lmslabspages'] = 'Custom page';
+$string['lmslabspages:manage'] = 'Manage custom pages';
+$string['lmslabspages:viewconfirmations'] = 'See and export the read confirmations report';
 $string['deleteconfirm'] = 'Delete "{$a->name}"? Its content, documents and blocks will be deleted.';
 $string['deletepage'] = 'Delete page';
 $string['deletesection'] = 'Delete hub';
@@ -177,7 +177,7 @@ $string['emptysection'] = 'There is nothing here for you yet.';
 $string['emptysection_manager'] = 'This hub has no resources yet. Use "Add a resource".';
 $string['errormanage'] = 'You do not have permission to manage custom pages.';
 $string['errorpageview'] = 'You cannot view this page.';
-$string['eventcustompageviewed'] = 'Custom page viewed';
+$string['eventlmslabspagesviewed'] = 'Custom page viewed';
 $string['eventpagereadconfirmed'] = 'Custom page read confirmed';
 $string['feedback_answer'] = 'Answer';
 $string['feedback_commentlabel'] = 'Anything the page owner should know? (optional)';
@@ -233,7 +233,7 @@ $string['look_studio'] = 'Studio';
 $string['look_studio_desc'] = 'Violet banner and rounded cards.';
 $string['look_trainerspace'] = 'TrainerSpace';
 $string['look_trainerspace_desc'] = 'Blue banner and clean white cards.';
-$string['managecustompages'] = 'Custom pages';
+$string['managepages'] = 'Custom pages';
 $string['managehelp'] = 'A resource hub is a page that shows a card for each resource in it, and can appear in the main menu as a dropdown. A single page stands on its own. People who manage custom pages always see everything.';
 $string['maxdepthreached'] = 'Pages can only be one level deep: a section, then its pages.';
 $string['menulabel'] = 'Menu label';
@@ -269,7 +269,7 @@ $string['pagesettings'] = 'Settings';
 $string['pageupdated'] = 'Custom page updated';
 $string['parentmustbecontainer'] = 'A page can only be placed in a section.';
 $string['plugin_unlocked'] = 'Unlocked';
-$string['pluginname'] = 'Custom pages';
+$string['pluginname'] = 'LMS Labs Intranet Pages';
 $string['privacy:metadata:ack'] = 'Confirmations that a person has read a custom page';
 $string['privacy:metadata:ack:pagename'] = 'The page\'s name when it was confirmed';
 $string['privacy:metadata:ack:timecreated'] = 'When the person confirmed';
