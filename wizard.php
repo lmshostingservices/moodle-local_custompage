@@ -17,16 +17,16 @@
 /**
  * Create or edit a resource hub in three steps: details, resources, look.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_custompage\form\hub_look;
-use local_custompage\form\hub_resource;
-use local_custompage\form\hub_settings;
-use local_custompage\local\helpers\hub;
-use local_custompage\local\models\page;
+use local_lmslabspages\form\hub_look;
+use local_lmslabspages\form\hub_resource;
+use local_lmslabspages\form\hub_settings;
+use local_lmslabspages\local\helpers\hub;
+use local_lmslabspages\local\models\page;
 
 require_once(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
@@ -37,10 +37,10 @@ $step = optional_param('step', 1, PARAM_INT);
 $resourceid = optional_param('resource', 0, PARAM_INT);
 
 require_login();
-require_capability('local/custompage:manage', \core\context\system::instance());
-$pageurl = new moodle_url('/local/custompage/wizard.php', ['id' => $id, 'step' => $step]);
-admin_externalpage_setup('local_custompage_manage', '', null, $pageurl);
-local_custompage_require_unlocked();
+require_capability('local/lmslabspages:manage', \core\context\system::instance());
+$pageurl = new moodle_url('/local/lmslabspages/wizard.php', ['id' => $id, 'step' => $step]);
+admin_externalpage_setup('local_lmslabspages_manage', '', null, $pageurl);
+local_lmslabspages_require_unlocked();
 
 $hub = $id ? new page($id) : null;
 if ($hub && !$hub->is_container()) {
@@ -51,12 +51,12 @@ if (!$hub) {
 }
 $step = max(1, min(3, $step));
 $hubid = $hub ? (int) $hub->get('id') : 0;
-$self = fn(int $s, array $extra = []) => new moodle_url('/local/custompage/wizard.php', ['id' => $hubid, 'step' => $s] + $extra);
-$manageurl = new moodle_url('/local/custompage/index.php');
+$self = fn(int $s, array $extra = []) => new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hubid, 'step' => $s] + $extra);
+$manageurl = new moodle_url('/local/lmslabspages/index.php');
 
 if ($step === 1) {
     [$choice, $roles, $users] = $hub ? hub::get_audience_choice((int) $hub->get('id')) : ['all', [], []];
-    $keep = $choice === 'keep' ? \local_custompage\local\helpers\audience::describe($hub) : '';
+    $keep = $choice === 'keep' ? \local_lmslabspages\local\helpers\audience::describe($hub) : '';
     $form = new hub_settings($self(1), ['keep' => $keep]);
     if ($hub) {
         $form->set_data([
@@ -79,7 +79,7 @@ if ($step === 1) {
         redirect($hub ? $hub->get_url() : $manageurl);
     } else if ($data = $form->get_data()) {
         $hub = hub::save_settings($data, $hub);
-        redirect(new moodle_url('/local/custompage/wizard.php', ['id' => $hub->get('id'), 'step' => 2]));
+        redirect(new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hub->get('id'), 'step' => 2]));
     }
 } else if ($step === 2) {
     $resource = $resourceid ? new page($resourceid) : null;
@@ -93,7 +93,7 @@ if ($step === 1) {
             'hasdesign' => $resource && trim((string) $resource->get('designcss')) !== '',
             'hubrequires' => (bool) $hub->get('requireack'),
             'standards' => $resource
-                ? count(\local_custompage\local\helpers\standards::get_for_page((int) $resource->get('id'))) : 0]
+                ? count(\local_lmslabspages\local\helpers\standards::get_for_page((int) $resource->get('id'))) : 0]
     );
     $defaults = (object) ['id' => $hub->get('id'), 'step' => 2, 'resource' => $resource ? $resource->get('id') : 0,
         'content' => '', 'contentformat' => FORMAT_HTML, 'ownerid' => $USER->id];
@@ -107,24 +107,24 @@ if ($step === 1) {
         $defaults->requireack = $resource->get('requireack');
         $defaults = (object) array_merge(
             (array) $defaults,
-            \local_custompage\local\helpers\standards::form_data((int) $resource->get('id'))
+            \local_lmslabspages\local\helpers\standards::form_data((int) $resource->get('id'))
         );
     }
     $defaults = file_prepare_standard_editor(
         $defaults,
         'content',
-        \local_custompage\form\page::content_editor_options($context),
+        \local_lmslabspages\form\page::content_editor_options($context),
         $context,
-        'local_custompage',
+        'local_lmslabspages',
         'content',
         0
     );
     foreach (
-        ['documents' => \local_custompage\form\page::documents_options(),
-            'cardimage' => \local_custompage\form\page::card_image_options()] as $area => $options
+        ['documents' => \local_lmslabspages\form\page::documents_options(),
+            'cardimage' => \local_lmslabspages\form\page::card_image_options()] as $area => $options
     ) {
         $draftid = file_get_submitted_draft_itemid($area);
-        file_prepare_draft_area($draftid, $resource ? $context->id : null, 'local_custompage', $area, 0, $options);
+        file_prepare_draft_area($draftid, $resource ? $context->id : null, 'local_lmslabspages', $area, 0, $options);
         $defaults->$area = $draftid;
     }
     $form->set_data($defaults);
@@ -132,7 +132,7 @@ if ($step === 1) {
         redirect($self(2));
     } else if ($data = $form->get_data()) {
         $saved = hub::save_resource($hub, $data, $resource);
-        $message = get_string($resource ? 'resourceupdated' : 'resourceadded', 'local_custompage', $saved->get_formatted_name());
+        $message = get_string($resource ? 'resourceupdated' : 'resourceadded', 'local_lmslabspages', $saved->get_formatted_name());
         redirect($self(2), $message, null, \core\output\notification::NOTIFY_SUCCESS);
     }
 } else {
@@ -142,28 +142,29 @@ if ($step === 1) {
         redirect($self(2));
     } else if ($data = $form->get_data()) {
         hub::save_look($hub, $data);
-        redirect($hub->get_url(), get_string('hubready', 'local_custompage'), null, \core\output\notification::NOTIFY_SUCCESS);
+        redirect($hub->get_url(), get_string('hubready', 'local_lmslabspages'), null, \core\output\notification::NOTIFY_SUCCESS);
     }
 }
 
-$title = $hub ? get_string('edithub', 'local_custompage', $hub->get_formatted_name()) : get_string('createhub', 'local_custompage');
+$title = $hub ? get_string('edithub', 'local_lmslabspages', $hub->get_formatted_name())
+    : get_string('createhub', 'local_lmslabspages');
 $PAGE->set_title($title);
-$PAGE->set_heading(get_string('managecustompages', 'local_custompage'));
-$renderer = $PAGE->get_renderer('local_custompage');
+$PAGE->set_heading(get_string('managepages', 'local_lmslabspages'));
+$renderer = $PAGE->get_renderer('local_lmslabspages');
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading($title, 2);
 echo $renderer->wizard_steps($hub, $step);
 if ($step === 2) {
     echo $renderer->hub_resources($hub, $resourceid);
-    echo $OUTPUT->heading(get_string($resourceid ? 'editresource' : 'addaresource', 'local_custompage'), 3, 'mt-4');
+    echo $OUTPUT->heading(get_string($resourceid ? 'editresource' : 'addaresource', 'local_lmslabspages'), 3, 'mt-4');
 }
 $form->display();
 if ($step === 2) {
     echo html_writer::div(
         html_writer::link($self(1), '← ' . get_string('back'), ['class' => 'btn btn-secondary mr-2 me-2']) .
-        html_writer::link($self(3), get_string('nextchooselook', 'local_custompage') . ' →', ['class' => 'btn btn-primary']),
-        'local-custompage-wizard-nav d-flex justify-content-end border-top pt-3 mt-4'
+        html_writer::link($self(3), get_string('nextchooselook', 'local_lmslabspages') . ' →', ['class' => 'btn btn-primary']),
+        'local-lmslabspages-wizard-nav d-flex justify-content-end border-top pt-3 mt-4'
     );
 }
 echo $OUTPUT->footer();

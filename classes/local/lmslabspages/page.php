@@ -20,16 +20,16 @@
  * This class wraps the page persistent model and provides additional
  * functionality for rendering and managing pages.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_custompage\local\custompage;
+namespace local_lmslabspages\local\lmslabspages;
 
-use local_custompage\constants;
-use local_custompage\local\helpers\page as page_helper;
-use local_custompage\local\models\page as page_persistent;
+use local_lmslabspages\constants;
+use local_lmslabspages\local\helpers\page as page_helper;
+use local_lmslabspages\local\models\page as page_persistent;
 use stdClass;
 
 /**
@@ -38,7 +38,7 @@ use stdClass;
  * Provides high-level operations on custom pages including rendering,
  * deletion, and reordering.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -147,7 +147,7 @@ class page {
         }
 
         $sql = "SELECT id
-                  FROM {local_custompages} page
+                  FROM {local_lmslabspages} page
                  WHERE page.depth = :depth
                    AND {$parentsql}
                    AND page.sortthread {$sqlop} :sortthread

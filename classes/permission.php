@@ -16,19 +16,19 @@
 
 declare(strict_types=1);
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
-use local_custompage\local\helpers\audience;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\models\page;
 
 /**
  * Who can manage and who can see custom pages.
  *
  * Two rules only:
- * - People with local/custompage:manage (site admins, and the Manager role by default) can manage and see every page.
+ * - People with local/lmslabspages:manage (site admins, and the Manager role by default) can manage and see every page.
  * - Everyone else sees a page when they are in its audience (see {@see audience::get_allowed_pages()}).
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -40,7 +40,7 @@ class permission {
      * @return bool
      */
     public static function can_manage(?int $userid = null): bool {
-        return has_capability('local/custompage:manage', \core\context\system::instance(), $userid);
+        return has_capability('local/lmslabspages:manage', \core\context\system::instance(), $userid);
     }
 
     /**
@@ -122,7 +122,7 @@ class permission {
     public static function visible_page_ids(?int $userid = null): array {
         global $DB, $CFG;
         if (self::can_manage($userid)) {
-            return array_map('intval', $DB->get_fieldset_select('local_custompages', 'id', '1 = 1'));
+            return array_map('intval', $DB->get_fieldset_select('local_lmslabspages', 'id', '1 = 1'));
         }
         if (!$userid && !isloggedin() && !empty($CFG->forcelogin)) {
             // The site makes visitors log in first, so there is nothing to offer them yet.

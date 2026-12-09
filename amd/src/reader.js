@@ -17,7 +17,7 @@
  * Reading custom pages: filter a hub's pages, outline long pages, collapse the hub list on phones,
  * and answer "Was this page helpful?".
  *
- * @module      local_custompage/reader
+ * @module      local_lmslabspages/reader
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -186,7 +186,7 @@ const initFeedback = root => {
     let helpful = box.dataset.helpful === '1';
 
     const send = comment => Ajax.call([{
-        methodname: 'local_custompage_feedback_submit',
+        methodname: 'local_lmslabspages_feedback_submit',
         args: comment === undefined ? {pageid, helpful} : {pageid, helpful, comment},
     }])[0];
 
@@ -204,7 +204,7 @@ const initFeedback = root => {
             await send();
             buttons.forEach(b => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
             box.dataset.answered = '1';
-            status.textContent = await getString(helpful ? 'feedback_thanks' : 'feedback_sorry', 'local_custompage');
+            status.textContent = await getString(helpful ? 'feedback_thanks' : 'feedback_sorry', 'local_lmslabspages');
             form.hidden = false;
             textarea.focus();
         } catch (e) {
@@ -223,7 +223,7 @@ const initFeedback = root => {
         try {
             await send(textarea.value);
             form.hidden = true;
-            status.textContent = await getString('feedback_sent', 'local_custompage');
+            status.textContent = await getString('feedback_sent', 'local_lmslabspages');
         } catch (err) {
             Notification.exception(err);
         }
@@ -255,7 +255,7 @@ const initAck = root => {
         button.disabled = true;
         try {
             const result = await Ajax.call([{
-                methodname: 'local_custompage_ack_confirm',
+                methodname: 'local_lmslabspages_ack_confirm',
                 args: {pageid: parseInt(box.dataset.pageid, 10)},
             }])[0];
             form.remove();

@@ -16,20 +16,20 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\external\ack;
+namespace local_lmslabspages\external\ack;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_custompage\local\helpers\acknowledge;
-use local_custompage\local\models\page;
-use local_custompage\permission;
+use local_lmslabspages\local\helpers\acknowledge;
+use local_lmslabspages\local\models\page;
+use local_lmslabspages\permission;
 
 /**
  * Record that the current user has read a page ("I have read and understood this").
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -56,7 +56,7 @@ class confirm extends external_api {
         $params = self::validate_parameters(self::execute_parameters(), ['pageid' => $pageid]);
         $page = page::get_record(['id' => $params['pageid']]);
         if (!$page) {
-            throw new \moodle_exception('pagenotfound', 'local_custompage');
+            throw new \moodle_exception('pagenotfound', 'local_lmslabspages');
         }
         self::validate_context($page->get_context());
         if (!isloggedin() || isguestuser()) {
@@ -64,14 +64,14 @@ class confirm extends external_api {
         }
         permission::require_can_view_page($page);
         if (!acknowledge::is_required($page)) {
-            throw new \moodle_exception('acknotrequired', 'local_custompage');
+            throw new \moodle_exception('acknotrequired', 'local_lmslabspages');
         }
         $record = acknowledge::confirm($page, (int) $USER->id);
         return [
             'timeconfirmed' => (int) $record->timecreated,
             'message' => get_string(
                 'ack_done',
-                'local_custompage',
+                'local_lmslabspages',
                 userdate((int) $record->timecreated, get_string('strftimedatetime', 'langconfig'))
             ),
         ];

@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
-use local_custompage\local\helpers\design;
+use local_lmslabspages\local\helpers\design;
 
 /**
  * Page designs: CSS scoping, importing an HTML file, and removing anything that could run code.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\local\helpers\design
+ * @covers     \local_lmslabspages\local\helpers\design
  */
 final class design_test extends advanced_testcase {
     /**
@@ -36,7 +36,7 @@ final class design_test extends advanced_testcase {
         $css = ":root{--accent:#2563eb}\nbody{margin:0;font-family:Inter}\nhtml body .hero{padding:2rem}\n"
             . ".card h3{color:var(--accent)}\n@media (max-width:600px){.grid{display:block}}";
         $out = design::scope_css($css, 7);
-        $scope = '.local-custompage-design-7';
+        $scope = '.local-lmslabspages-design-7';
 
         $this->assertStringContainsString("$scope {", $out);
         $this->assertStringContainsString('--accent:#2563eb', $out);
@@ -61,7 +61,7 @@ final class design_test extends advanced_testcase {
      */
     public function test_scope_css_missing_semicolon(): void {
         $out = design::scope_css(':root{--a:#fff;--b:#000} .x{color:red}', 1);
-        $this->assertStringContainsString('.local-custompage-design-1 .x', $out);
+        $this->assertStringContainsString('.local-lmslabspages-design-1 .x', $out);
         $this->assertStringContainsString('color: red', $out);
     }
 

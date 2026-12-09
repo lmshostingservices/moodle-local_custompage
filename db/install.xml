@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/custompage/db" VERSION="20261015" COMMENT="XMLDB file for Moodle local/custompage"
+<XMLDB PATH="local/lmslabspages/db" VERSION="20261015" COMMENT="XMLDB file for Moodle local/lmslabspages"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="local_custompages" COMMENT="Table to keep track and their details of custom pages">
+    <TABLE NAME="local_lmslabspages" COMMENT="Table to keep track and their details of custom pages">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="name" TYPE="text" NOTNULL="true" SEQUENCE="false"/>
@@ -36,14 +36,14 @@
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
       </KEYS>
       <INDEXES>
-        <INDEX NAME="custompage_par_ix" UNIQUE="false" FIELDS="parent"/>
+        <INDEX NAME="lmslabspages_par_ix" UNIQUE="false" FIELDS="parent"/>
         <INDEX NAME="cuspage_use_ix" UNIQUE="false" FIELDS="usercreated"/>
         <INDEX NAME="cuspage_use2_ix" UNIQUE="false" FIELDS="usermodified"/>
         <INDEX NAME="cuspage_con_ix" UNIQUE="false" FIELDS="contextid"/>
         <INDEX NAME="cuspage_own_ix" UNIQUE="false" FIELDS="ownerid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_custompage_audience" COMMENT="Who can see each custom page">
+    <TABLE NAME="local_lmslabspages_audience" COMMENT="Who can see each custom page">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="19" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="pageid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -64,7 +64,7 @@
         <INDEX NAME="cuspageaudi_use2_ix" UNIQUE="false" FIELDS="usermodified"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_custompage_feedback" COMMENT="Was this page helpful? One answer per person per page">
+    <TABLE NAME="local_lmslabspages_feedback" COMMENT="Was this page helpful? One answer per person per page">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="pageid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -76,14 +76,14 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="pageid" TYPE="foreign" FIELDS="pageid" REFTABLE="local_custompages" REFFIELDS="id"/>
+        <KEY NAME="pageid" TYPE="foreign" FIELDS="pageid" REFTABLE="local_lmslabspages" REFFIELDS="id"/>
         <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="pageuser" UNIQUE="true" FIELDS="pageid, userid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_custompage_ack" COMMENT="Confirmations that a person has read a page (one row per page version confirmed)">
+    <TABLE NAME="local_lmslabspages_ack" COMMENT="Confirmations that a person has read a page (one row per page version confirmed)">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="pageid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -94,14 +94,14 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="pageid" TYPE="foreign" FIELDS="pageid" REFTABLE="local_custompages" REFFIELDS="id"/>
+        <KEY NAME="pageid" TYPE="foreign" FIELDS="pageid" REFTABLE="local_lmslabspages" REFFIELDS="id"/>
         <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="pageuserversion" UNIQUE="true" FIELDS="pageid, userid, version"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_custompage_standard" COMMENT="Standards a page addresses, for example RTO Standards 2025, 1.11, Student management">
+    <TABLE NAME="local_lmslabspages_standard" COMMENT="Standards a page addresses, for example RTO Standards 2025, 1.11, Student management">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="pageid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -112,7 +112,7 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="pageid" TYPE="foreign" FIELDS="pageid" REFTABLE="local_custompages" REFFIELDS="id"/>
+        <KEY NAME="pageid" TYPE="foreign" FIELDS="pageid" REFTABLE="local_lmslabspages" REFFIELDS="id"/>
       </KEYS>
     </TABLE>
   </TABLES>

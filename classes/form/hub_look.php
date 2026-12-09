@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\form;
+namespace local_lmslabspages\form;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -26,7 +26,7 @@ require_once($CFG->libdir . '/formslib.php');
 /**
  * Resource hub wizard, step 3: choose a look.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -46,28 +46,33 @@ class hub_look extends \moodleform {
 
         $radios = [];
         foreach (array_merge(self::LOOKS, ['custom']) as $look) {
-            $label = '<span class="local-custompage-swatch local-custompage-swatch-' . $look . '" aria-hidden="true"></span>'
-                . '<strong>' . get_string('look_' . $look, 'local_custompage') . '</strong>'
-                . '<span class="local-custompage-lookdesc text-muted">'
-                . get_string('look_' . $look . '_desc', 'local_custompage') . '</span>';
+            $label = '<span class="local-lmslabspages-swatch local-lmslabspages-swatch-' . $look . '" aria-hidden="true"></span>'
+                . '<strong>' . get_string('look_' . $look, 'local_lmslabspages') . '</strong>'
+                . '<span class="local-lmslabspages-lookdesc text-muted">'
+                . get_string('look_' . $look . '_desc', 'local_lmslabspages') . '</span>';
             $radios[] = $mform->createElement('radio', 'look', '', $label, $look);
         }
         $mform->addGroup(
             $radios,
             'lookgroup',
-            get_string('chooselook', 'local_custompage'),
+            get_string('chooselook', 'local_lmslabspages'),
             '',
             false,
-            ['class' => 'local-custompage-looks']
+            ['class' => 'local-lmslabspages-looks']
         );
         $mform->setDefault('look', 'classic');
 
-        $prompturl = new \moodle_url('/local/custompage/prompt.php');
-        $mform->addElement('static', 'customintro', '', get_string('look_custom_help', 'local_custompage', $prompturl->out(false)));
+        $prompturl = new \moodle_url('/local/lmslabspages/prompt.php');
+        $mform->addElement(
+            'static',
+            'customintro',
+            '',
+            get_string('look_custom_help', 'local_lmslabspages', $prompturl->out(false))
+        );
         $mform->addElement(
             'filepicker',
             'designfile',
-            get_string('designfile', 'local_custompage'),
+            get_string('designfile', 'local_lmslabspages'),
             null,
             page::design_file_options()
         );
@@ -75,7 +80,7 @@ class hub_look extends \moodleform {
             $mform->hideIf($element, 'look', 'neq', 'custom');
         }
 
-        $this->add_action_buttons(true, get_string('finishhub', 'local_custompage'));
+        $this->add_action_buttons(true, get_string('finishhub', 'local_lmslabspages'));
     }
 
     /**
@@ -91,12 +96,12 @@ class hub_look extends \moodleform {
             ($data['look'] ?? '') === 'custom' && empty($this->_customdata['hascustom'])
                 && !page::get_draft_file((int) ($data['designfile'] ?? 0))
         ) {
-            $errors['designfile'] = get_string('choosedesignfile', 'local_custompage');
+            $errors['designfile'] = get_string('choosedesignfile', 'local_lmslabspages');
         }
         if (($data['look'] ?? '') === 'custom' && ($file = page::get_draft_file((int) ($data['designfile'] ?? 0)))) {
-            [$css] = \local_custompage\local\helpers\design::import_html($file->get_content());
+            [$css] = \local_lmslabspages\local\helpers\design::import_html($file->get_content());
             try {
-                \local_custompage\local\helpers\design::scope_css($css, 0);
+                \local_lmslabspages\local\helpers\design::scope_css($css, 0);
             } catch (\moodle_exception $e) {
                 $errors['designfile'] = $e->getMessage();
             }

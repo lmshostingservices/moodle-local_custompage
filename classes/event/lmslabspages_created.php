@@ -16,19 +16,17 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\event;
+namespace local_lmslabspages\event;
 
 use coding_exception;
-use core\context;
-use core\context\system;
 use core\event\base;
-use Exception;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\models\page;
+use moodle_url;
 
 /**
- * Custom page deleted event class.
+ * Custom page created event class.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 David Matamoros <davidmc@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -36,36 +34,29 @@ use local_custompage\local\models\page;
  * @property-read array $other {
  *      Extra information about the event.
  *
- *      - string    name:      The name of the report
- *      - string    source:    The report source class
+ *      - string    name:      The name of the page
+ *      - string    title:     The title of the page
  * }
  */
-class custompage_deleted extends base {
+class lmslabspages_created extends base {
     /**
      * Initialise the event data.
      */
     protected function init() {
         $this->data['objecttable'] = page::TABLE;
-        $this->data['crud'] = 'd';
+        $this->data['crud'] = 'c';
         $this->data['edulevel'] = self::LEVEL_OTHER;
     }
 
     /**
-     * Creates an instance from a report object
+     * Creates an instance from a page object
      *
-     * @param page $page
-     * @return self
+     * @param page $page The page that was created
+     * @return self Event instance
      */
     public static function create_from_object(page $page): self {
-
-        try {
-            $context = $page->get_context();
-        } catch (Exception $e) {
-            // When page is being deleted this will be handled.
-            $context = \core\context\system::instance();
-        }
         $eventparams = [
-            'context'  => $context,
+            'context'  => $page->get_context(),
             'objectid' => $page->get('id'),
             'other' => [
                 'name'     => $page->get('name'),
@@ -83,7 +74,7 @@ class custompage_deleted extends base {
      * @return string
      */
     public static function get_name() {
-        return get_string('pagedeleted', 'local_custompage');
+        return get_string('pagecreated', 'local_lmslabspages');
     }
 
     /**
@@ -92,7 +83,7 @@ class custompage_deleted extends base {
      * @return string
      */
     public function get_description() {
-        return "The user with id '$this->userid' deleted the custom page with id '$this->objectid'.";
+        return "The user with id '$this->userid' created the custom page with id '$this->objectid'.";
     }
 
     /**
@@ -105,5 +96,14 @@ class custompage_deleted extends base {
         if (!isset($this->objectid)) {
             throw new coding_exception('The \'objectid\' must be set.');
         }
+    }
+
+    /**
+     * Returns relevant URL.
+     *
+     * @return moodle_url
+     */
+    public function get_url(): moodle_url {
+        return new moodle_url('/local/lmslabspages/view.php', ['id' => $this->objectid]);
     }
 }

@@ -17,7 +17,7 @@
 /**
  * Old 1.x editor address: pages are now edited from the page itself.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,6 +25,6 @@
 require_once(__DIR__ . '/../../config.php');
 
 require_login();
-require_capability('local/custompage:manage', \core\context\system::instance());
+require_capability('local/lmslabspages:manage', \core\context\system::instance());
 
-redirect(new moodle_url('/local/custompage/view.php', ['id' => required_param('id', PARAM_INT)]));
+redirect(new moodle_url('/local/lmslabspages/view.php', ['id' => required_param('id', PARAM_INT)]));

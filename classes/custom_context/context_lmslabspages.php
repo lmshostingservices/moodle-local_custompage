@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage\custom_context;
+namespace local_lmslabspages\custom_context;
 
 use coding_exception;
 use core\context;
@@ -23,20 +23,20 @@ use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
 
-// Defines CONTEXT_CUSTOMPAGE. Declare $CFG global: this file may be loaded by the class autoloader inside a function.
+// Defines CONTEXT_LMSLABSPAGES. Declare $CFG global: this file may be loaded by the class autoloader inside a function.
 global $CFG;
-require_once($CFG->dirroot . '/local/custompage/lib.php');
+require_once($CFG->dirroot . '/local/lmslabspages/lib.php');
 
 /**
  * Custom page context implementation.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class context_custompage extends context {
+class context_lmslabspages extends context {
     /**
-     * Please use context_custompage::instance($pageid) if you need the instance of context.
+     * Please use context_lmslabspages::instance($pageid) if you need the instance of context.
      * Alternatively if you know only the context id use context::instance_by_id($contextid)
      *
      * @param stdClass $record
@@ -44,8 +44,8 @@ class context_custompage extends context {
      */
     protected function __construct(stdClass $record) {
         parent::__construct($record);
-        if ($record->contextlevel != \CONTEXT_CUSTOMPAGE) {
-            throw new coding_exception('Invalid $record->contextlevel in context_custompage constructor.');
+        if ($record->contextlevel != \CONTEXT_LMSLABSPAGES) {
+            throw new coding_exception('Invalid $record->contextlevel in context_lmslabspages constructor.');
         }
     }
 
@@ -55,7 +55,7 @@ class context_custompage extends context {
      * @return string the human readable context level name.
      */
     public static function get_level_name() {
-        return get_string('custompage', 'local_custompage');
+        return get_string('lmslabspages', 'local_lmslabspages');
     }
 
     /**
@@ -70,11 +70,11 @@ class context_custompage extends context {
         global $DB;
 
         $name = '';
-        if ($custompage = $DB->get_record('local_custompages', ['id' => $this->_instanceid])) {
+        if ($lmslabspages = $DB->get_record('local_lmslabspages', ['id' => $this->_instanceid])) {
             if ($withprefix) {
-                $name = get_string('custompage', 'local_custompage') . ': ';
+                $name = get_string('lmslabspages', 'local_lmslabspages') . ': ';
             }
-            $name .= format_string($custompage->name, true, ['context' => $this]);
+            $name .= format_string($lmslabspages->name, true, ['context' => $this]);
         }
         return $name;
     }
@@ -85,7 +85,7 @@ class context_custompage extends context {
      * @return moodle_url
      */
     public function get_url() {
-        return new moodle_url('/local/custompage/view.php', ['id' => $this->_instanceid]);
+        return new moodle_url('/local/lmslabspages/view.php', ['id' => $this->_instanceid]);
     }
 
     /**
@@ -98,38 +98,38 @@ class context_custompage extends context {
         global $DB;
 
         return $DB->get_records_list('capabilities', 'contextlevel', [
-        \CONTEXT_CUSTOMPAGE,
+        \CONTEXT_LMSLABSPAGES,
         CONTEXT_BLOCK,
         ], $sort);
     }
 
     /**
-     * Returns custompage context instance.
+     * Returns lmslabspages context instance.
      *
-     * @param int $pageid id from {custompages} table
+     * @param int $pageid id from {local_lmslabspages} table
      * @param int $strictness
-     * @return context_custompage context instance
+     * @return context_lmslabspages context instance
      */
     public static function instance($pageid, $strictness = MUST_EXIST) {
         global $DB;
 
-        if ($context = context::cache_get(\CONTEXT_CUSTOMPAGE, $pageid)) {
+        if ($context = context::cache_get(\CONTEXT_LMSLABSPAGES, $pageid)) {
             return $context;
         }
 
-        if (!$record = $DB->get_record('context', ['contextlevel' => \CONTEXT_CUSTOMPAGE, 'instanceid' => $pageid])) {
-            if ($custompage = $DB->get_record('local_custompages', ['id' => $pageid], 'id,parent', $strictness)) {
-                if ($custompage->parent) {
-                    $parentcontext = self::instance($custompage->parent);
-                    $record = context::insert_context_record(\CONTEXT_CUSTOMPAGE, $custompage->id, $parentcontext->path);
+        if (!$record = $DB->get_record('context', ['contextlevel' => \CONTEXT_LMSLABSPAGES, 'instanceid' => $pageid])) {
+            if ($lmslabspages = $DB->get_record('local_lmslabspages', ['id' => $pageid], 'id,parent', $strictness)) {
+                if ($lmslabspages->parent) {
+                    $parentcontext = self::instance($lmslabspages->parent);
+                    $record = context::insert_context_record(\CONTEXT_LMSLABSPAGES, $lmslabspages->id, $parentcontext->path);
                 } else {
-                    $record = context::insert_context_record(\CONTEXT_CUSTOMPAGE, $custompage->id, '/' . \SYSCONTEXTID, 0);
+                    $record = context::insert_context_record(\CONTEXT_LMSLABSPAGES, $lmslabspages->id, '/' . \SYSCONTEXTID, 0);
                 }
             }
         }
 
         if ($record) {
-            $context = new context_custompage($record);
+            $context = new context_lmslabspages($record);
             context::cache_add($context);
             return $context;
         }
@@ -154,7 +154,7 @@ class context_custompage extends context {
         $sql = "SELECT ctx.*
                   FROM {context} ctx
                  WHERE ctx.path LIKE ? AND (ctx.depth = ? OR ctx.contextlevel = ?)";
-        $params = [$this->_path . '/%', $this->depth + 1, \CONTEXT_CUSTOMPAGE];
+        $params = [$this->_path . '/%', $this->depth + 1, \CONTEXT_LMSLABSPAGES];
         $records = $DB->get_records_sql($sql, $params);
 
         $result = [];
@@ -171,14 +171,14 @@ class context_custompage extends context {
     protected static function create_level_instances() {
         global $DB;
 
-        $sql = "SELECT " . \CONTEXT_CUSTOMPAGE . ", sp.id
-                  FROM {local_custompages} sp
+        $sql = "SELECT " . \CONTEXT_LMSLABSPAGES . ", sp.id
+                  FROM {local_lmslabspages} sp
                  WHERE NOT EXISTS (SELECT 'x'
                                      FROM {context} cx
-                                    WHERE sp.id = cx.instanceid AND cx.contextlevel=" . \CONTEXT_CUSTOMPAGE . ")";
+                                    WHERE sp.id = cx.instanceid AND cx.contextlevel=" . \CONTEXT_LMSLABSPAGES . ")";
         $contextdata = $DB->get_recordset_sql($sql);
         foreach ($contextdata as $context) {
-            context::insert_context_record(\CONTEXT_CUSTOMPAGE, $context->id, null);
+            context::insert_context_record(\CONTEXT_LMSLABSPAGES, $context->id, null);
         }
         $contextdata->close();
     }
@@ -192,15 +192,15 @@ class context_custompage extends context {
         $sql = "
                   SELECT c.*
                     FROM {context} c
-         LEFT OUTER JOIN {local_custompages} sp ON c.instanceid = sp.id
-                   WHERE sp.id IS NULL AND c.contextlevel = " . \CONTEXT_CUSTOMPAGE . "
+         LEFT OUTER JOIN {local_lmslabspages} sp ON c.instanceid = sp.id
+                   WHERE sp.id IS NULL AND c.contextlevel = " . \CONTEXT_LMSLABSPAGES . "
                ";
 
         return $sql;
     }
 
     /**
-     * Rebuild context paths and depths at custompage context level.
+     * Rebuild context paths and depths at lmslabspages context level.
      *
      * @param bool $force
      */
@@ -212,7 +212,7 @@ class context_custompage extends context {
         if (
             $force || $DB->record_exists_select(
                 'context',
-                "contextlevel = " . \CONTEXT_CUSTOMPAGE . " AND (depth = 0 OR path IS NULL)"
+                "contextlevel = " . \CONTEXT_LMSLABSPAGES . " AND (depth = 0 OR path IS NULL)"
             )
         ) {
             if ($force) {
@@ -228,24 +228,24 @@ class context_custompage extends context {
             $sql = "UPDATE {context}
                        SET depth=2,
                            path=" . $DB->sql_concat("'$base/'", 'id') . "
-                     WHERE contextlevel=" . \CONTEXT_CUSTOMPAGE . "
+                     WHERE contextlevel=" . \CONTEXT_LMSLABSPAGES . "
                            AND EXISTS (SELECT 'x'
-                                         FROM {local_custompages} sp
+                                         FROM {local_lmslabspages} sp
                                         WHERE sp.id = {context}.instanceid AND sp.depth=1)
                            $emptyclause";
             $DB->execute($sql);
 
             // Deeper pages - one query per depthlevel.
-            $maxdepth = $DB->get_field_sql("SELECT MAX(depth) FROM {local_custompages}");
+            $maxdepth = $DB->get_field_sql("SELECT MAX(depth) FROM {local_lmslabspages}");
             for ($n = 2; $n <= $maxdepth; $n++) {
                 $sql = "INSERT INTO {context_temp} (id, path, depth, locked)
                         SELECT ctx.id, " . $DB->sql_concat('pctx.path', "'/'", 'ctx.id') . ",
                                pctx.depth+1, ctx.locked
                           FROM {context} ctx
-                          JOIN {local_custompages} sp
-                            ON (sp.id = ctx.instanceid AND ctx.contextlevel = " . \CONTEXT_CUSTOMPAGE . " AND sp.depth = $n)
+                          JOIN {local_lmslabspages} sp
+                            ON (sp.id = ctx.instanceid AND ctx.contextlevel = " . \CONTEXT_LMSLABSPAGES . " AND sp.depth = $n)
                           JOIN {context} pctx
-                            ON (pctx.instanceid = sp.parent AND pctx.contextlevel = " . \CONTEXT_CUSTOMPAGE . ")
+                            ON (pctx.instanceid = sp.parent AND pctx.contextlevel = " . \CONTEXT_LMSLABSPAGES . ")
                          WHERE pctx.path IS NOT NULL AND pctx.depth > 0
                                $ctxemptyclause";
                 $trans = $DB->start_delegated_transaction();

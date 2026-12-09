@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 use DOMDocument;
 use DOMElement;
@@ -25,7 +25,7 @@ use DOMXPath;
 /**
  * Page designs: import an HTML file (for example one made with ChatGPT), keep its CSS to one page, and make its HTML safe.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,7 +44,7 @@ class design {
      * @return string
      */
     public static function scope_class(int $pageid): string {
-        return 'local-custompage-design-' . $pageid;
+        return 'local-lmslabspages-design-' . $pageid;
     }
 
     /**
@@ -68,7 +68,7 @@ class design {
         $imports = [];
         // Sass directives that write rules outside the page's wrapper, or load other files, are not allowed.
         if (preg_match('~@(at-root|use|forward)\b~i', $css)) {
-            throw new \moodle_exception('designcsserror', 'local_custompage', '', '@at-root, @use and @forward');
+            throw new \moodle_exception('designcsserror', 'local_lmslabspages', '', '@at-root, @use and @forward');
         }
         $css = preg_replace_callback('~@import\b[^;]*;~i', static function (array $m) use (&$imports): string {
             if (preg_match('~(https://(?:fonts\.googleapis\.com|fonts\.bunny\.net)/[^"\')\s;]+)~i', $m[0], $url)) {
@@ -101,7 +101,7 @@ class design {
             // The compiler's message can include server paths: show only the line it stopped at.
             $where = preg_match('~line:? (\d+)~i', $e->getMessage(), $line)
                 ? 'check near line ' . max(1, (int) $line[1] - 2) : 'check for a missing } or ;';
-            throw new \moodle_exception('designcsserror', 'local_custompage', '', $where);
+            throw new \moodle_exception('designcsserror', 'local_lmslabspages', '', $where);
         }
         // Never let the stylesheet close the style tag it is printed in.
         return str_ireplace('</', '<\/', implode("\n", $imports) . "\n" . $compiled);

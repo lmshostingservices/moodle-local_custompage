@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_custompage/hub_resources
+    @template local_lmslabspages/hub_resources
 
     Resources in a hub, shown in wizard step 2.
 
@@ -23,8 +23,8 @@
     {"hasrows": true, "rows": [{"id": 5, "name": "Marking guide", "summary": "How to mark", "files": "1 file",
       "viewurl": "#", "editurl": "#", "editing": false, "canmoveup": false, "canmovedown": false, "audience": ""}]}
 }}
-<div class="local-custompage-hub-resources">
-    <h3>{{#str}}resourcesinhub, local_custompage{{/str}}</h3>
+<div class="local-lmslabspages-hub-resources">
+    <h3>{{#str}}resourcesinhub, local_lmslabspages{{/str}}</h3>
     {{#hasrows}}
         <ul class="list-group mb-3">
             {{#rows}}
@@ -37,11 +37,11 @@
                     </div>
                     <div class="text-nowrap">
                         <a class="btn btn-sm btn-outline-primary" href="{{editurl}}">{{#str}}edit{{/str}}</a>
-                        <button type="button" class="btn btn-sm btn-link" data-action="local_custompage-move" data-direction="up" data-id="{{id}}" {{^canmoveup}}disabled{{/canmoveup}}
+                        <button type="button" class="btn btn-sm btn-link" data-action="local_lmslabspages-move" data-direction="up" data-id="{{id}}" {{^canmoveup}}disabled{{/canmoveup}}
                             title="{{#str}}moveup{{/str}}">{{#pix}}t/up, core, {{#str}}moveup{{/str}}{{/pix}}</button>
-                        <button type="button" class="btn btn-sm btn-link" data-action="local_custompage-move" data-direction="down" data-id="{{id}}" {{^canmovedown}}disabled{{/canmovedown}}
+                        <button type="button" class="btn btn-sm btn-link" data-action="local_lmslabspages-move" data-direction="down" data-id="{{id}}" {{^canmovedown}}disabled{{/canmovedown}}
                             title="{{#str}}movedown{{/str}}">{{#pix}}t/down, core, {{#str}}movedown{{/str}}{{/pix}}</button>
-                        <button type="button" class="btn btn-sm btn-link text-danger" data-action="local_custompage-delete" data-id="{{id}}" data-name="{{plainname}}" data-issection="0" data-childcount="0"
+                        <button type="button" class="btn btn-sm btn-link text-danger" data-action="local_lmslabspages-delete" data-id="{{id}}" data-name="{{plainname}}" data-issection="0" data-childcount="0"
                             title="{{#str}}delete{{/str}}">{{#pix}}t/delete, core, {{#str}}delete{{/str}}{{/pix}}</button>
                     </div>
                 </li>
@@ -49,11 +49,11 @@
         </ul>
     {{/hasrows}}
     {{^hasrows}}
-        <div class="alert alert-info">{{#str}}noresourcesyet, local_custompage{{/str}}</div>
+        <div class="alert alert-info">{{#str}}noresourcesyet, local_lmslabspages{{/str}}</div>
     {{/hasrows}}
 </div>
 {{#js}}
-    require(['local_custompage/manage'], function(manage) {
+    require(['local_lmslabspages/manage'], function(manage) {
         manage.init();
     });
 {{/js}}

@@ -17,7 +17,7 @@
 /**
  * Manage custom pages: sections and pages, who can see them, and their order.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,12 +27,12 @@ require_once(__DIR__ . '/lib.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 require_login();
-require_capability('local/custompage:manage', \core\context\system::instance());
-admin_externalpage_setup('local_custompage_manage');
-local_custompage_require_unlocked();
+require_capability('local/lmslabspages:manage', \core\context\system::instance());
+admin_externalpage_setup('local_lmslabspages_manage');
+local_lmslabspages_require_unlocked();
 
-$PAGE->set_heading(get_string('managecustompages', 'local_custompage'));
+$PAGE->set_heading(get_string('managepages', 'local_lmslabspages'));
 
 echo $OUTPUT->header();
-echo $PAGE->get_renderer('local_custompage')->manage_list();
+echo $PAGE->get_renderer('local_lmslabspages')->manage_list();
 echo $OUTPUT->footer();

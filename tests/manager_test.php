@@ -16,22 +16,22 @@
 
 declare(strict_types=1);
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
 use coding_exception;
 use dml_missing_record_exception;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\models\page;
 use stdClass;
 
 /**
  * Unit tests for manager class.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\manager
- * @group      local_custompage
+ * @covers     \local_lmslabspages\manager
+ * @group      local_lmslabspages
  */
 final class manager_test extends advanced_testcase {
     /**

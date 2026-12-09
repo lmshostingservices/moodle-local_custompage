@@ -14,29 +14,29 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
-use local_custompage\custom_context\context_custompage;
-use local_custompage\local\helpers\ack_export;
-use local_custompage\local\helpers\acknowledge;
-use local_custompage\local\helpers\hub;
-use local_custompage\local\helpers\page as page_helper;
-use local_custompage\local\helpers\standards;
-use local_custompage\local\models\page;
+use local_lmslabspages\custom_context\context_lmslabspages;
+use local_lmslabspages\local\helpers\ack_export;
+use local_lmslabspages\local\helpers\acknowledge;
+use local_lmslabspages\local\helpers\hub;
+use local_lmslabspages\local\helpers\page as page_helper;
+use local_lmslabspages\local\helpers\standards;
+use local_lmslabspages\local\models\page;
 
 /**
  * Read confirmations, standards and the audit report.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\local\helpers\acknowledge
- * @covers     \local_custompage\local\helpers\standards
- * @covers     \local_custompage\local\helpers\ack_export
- * @covers     \local_custompage\external\ack\confirm
- * @covers     \local_custompage\privacy\provider
+ * @covers     \local_lmslabspages\local\helpers\acknowledge
+ * @covers     \local_lmslabspages\local\helpers\standards
+ * @covers     \local_lmslabspages\local\helpers\ack_export
+ * @covers     \local_lmslabspages\external\ack\confirm
+ * @covers     \local_lmslabspages\privacy\provider
  */
 final class acknowledge_test extends advanced_testcase {
     /**
@@ -268,21 +268,21 @@ final class acknowledge_test extends advanced_testcase {
         acknowledge::confirm($one, (int) $user->id);
         acknowledge::confirm($two, (int) $user->id);
         acknowledge::confirm($one, (int) $other->id);
-        $onecontext = context_custompage::instance((int) $one->get('id'));
+        $onecontext = context_lmslabspages::instance((int) $one->get('id'));
         page_helper::delete_page((int) $two->get('id'));
 
         $contexts = array_map('intval', privacy\provider::get_contexts_for_userid((int) $user->id)->get_contextids());
         $this->assertContains((int) $onecontext->id, $contexts);
         $this->assertContains((int) \core\context\system::instance()->id, $contexts, 'Deleted page: site context');
 
-        $userlist = new \core_privacy\local\request\userlist($onecontext, 'local_custompage');
+        $userlist = new \core_privacy\local\request\userlist($onecontext, 'local_lmslabspages');
         privacy\provider::get_users_in_context($userlist);
         $this->assertEqualsCanonicalizing([(int) $user->id, (int) $other->id], array_map('intval', array_intersect(
             $userlist->get_userids(),
             [$user->id, $other->id]
         )));
 
-        $approved = new \core_privacy\local\request\approved_contextlist($user, 'local_custompage', $contexts);
+        $approved = new \core_privacy\local\request\approved_contextlist($user, 'local_lmslabspages', $contexts);
         privacy\provider::export_user_data($approved);
         $writer = \core_privacy\local\request\writer::with_context($onecontext);
         $this->assertTrue($writer->has_any_data());

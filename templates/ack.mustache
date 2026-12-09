@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_custompage/ack
+    @template local_lmslabspages/ack
 
     "I have read and understood this" for pages that ask readers to confirm.
 
@@ -27,19 +27,19 @@
     }
 }}
 <section class="lcp-ack{{#iscurrent}} is-done{{/iscurrent}}" data-region="lcp-ack" data-pageid="{{pageid}}" aria-labelledby="lcp-ack-h-{{pageid}}">
-    <h2 class="lcp-ack-title" id="lcp-ack-h-{{pageid}}">{{#str}}ack_title, local_custompage{{/str}}</h2>
+    <h2 class="lcp-ack-title" id="lcp-ack-h-{{pageid}}">{{#str}}ack_title, local_lmslabspages{{/str}}</h2>
     {{#iscurrent}}
         <p class="lcp-ack-done" role="status">{{#pix}}i/checkedcircle, core{{/pix}} {{confirmedtext}}</p>
     {{/iscurrent}}
     {{^iscurrent}}
         {{#isoutdated}}<p class="lcp-ack-note">{{outdatedtext}}</p>{{/isoutdated}}
-        {{#isnone}}<p class="lcp-ack-note">{{#str}}ack_intro, local_custompage{{/str}}</p>{{/isnone}}
+        {{#isnone}}<p class="lcp-ack-note">{{#str}}ack_intro, local_lmslabspages{{/str}}</p>{{/isnone}}
         <form class="lcp-ack-form">
             <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="lcp-ack-check-{{pageid}}" data-region="lcp-ack-check">
-                <label class="form-check-label" for="lcp-ack-check-{{pageid}}">{{#str}}ack_statement, local_custompage{{/str}}</label>
+                <label class="form-check-label" for="lcp-ack-check-{{pageid}}">{{#str}}ack_statement, local_lmslabspages{{/str}}</label>
             </div>
-            <button type="submit" class="btn btn-primary" disabled>{{#str}}ack_confirm, local_custompage{{/str}}</button>
+            <button type="submit" class="btn btn-primary" disabled>{{#str}}ack_confirm, local_lmslabspages{{/str}}</button>
         </form>
         <p class="lcp-ack-done" role="status" aria-live="polite" hidden></p>
     {{/iscurrent}}

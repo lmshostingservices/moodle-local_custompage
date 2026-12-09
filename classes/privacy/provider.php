@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\privacy;
+namespace local_lmslabspages\privacy;
 
 use core\context;
 use stdClass;
@@ -28,15 +28,15 @@ use core_privacy\local\request\core_userlist_provider;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
-use local_custompage\local\models\audience;
-use local_custompage\local\helpers\acknowledge;
-use local_custompage\local\helpers\feedback;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\models\audience;
+use local_lmslabspages\local\helpers\acknowledge;
+use local_lmslabspages\local\helpers\feedback;
+use local_lmslabspages\local\models\page;
 
 /**
- * Privacy Subsystem for local_custompage
+ * Privacy Subsystem for local_lmslabspages
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -101,7 +101,7 @@ class provider implements
             clean_filename($page->get_formatted_name()),
         ]);
 
-        return [get_string('custompage', 'local_custompage'), $pagenode];
+        return [get_string('lmslabspages', 'local_lmslabspages'), $pagenode];
     }
 
     /**
@@ -165,7 +165,7 @@ class provider implements
      * @return audience[][] page id => audiences
      */
     protected static function chosen_in_audiences(?int $userid, ?int $pageid = null): array {
-        $conditions = ['classname' => \local_custompage\custompage\audience\manual::class];
+        $conditions = ['classname' => \local_lmslabspages\lmslabspages\audience\manual::class];
         if ($pageid) {
             $conditions['pageid'] = $pageid;
         }
@@ -199,7 +199,7 @@ class provider implements
                 }
             }
         }
-        \local_custompage\local\helpers\audience::purge_caches();
+        \local_lmslabspages\local\helpers\audience::purge_caches();
     }
 
     /**
@@ -250,7 +250,7 @@ class provider implements
             $userlist->add_from_sql('userid', 'SELECT k.userid FROM {' . acknowledge::TABLE . '} k
                 LEFT JOIN {' . page::TABLE . '} p ON p.id = k.pageid WHERE p.id IS NULL', []);
         }
-        if ($context->contextlevel == CONTEXT_CUSTOMPAGE) {
+        if ($context->contextlevel == CONTEXT_LMSLABSPAGES) {
             foreach (self::chosen_in_audiences(null, (int) $context->instanceid) as $records) {
                 foreach ($records as $record) {
                     $userlist->add_users(array_map(
@@ -345,7 +345,7 @@ class provider implements
                 LEFT JOIN {' . page::TABLE . '} p ON p.id = k.pageid WHERE k.userid = ? AND p.id IS NULL', [$user->id]);
             if ($orphans) {
                 writer::with_context(\core\context\system::instance())->export_related_data(
-                    [get_string('custompage', 'local_custompage')],
+                    [get_string('lmslabspages', 'local_lmslabspages')],
                     'confirmations',
                     (object) ['confirmations' => array_values(array_map([self::class, 'confirmation_data'], $orphans))]
                 );
@@ -365,7 +365,7 @@ class provider implements
             $DB->execute('DELETE FROM {' . acknowledge::TABLE . '} WHERE pageid NOT IN (SELECT id FROM {' . page::TABLE . '})');
             return;
         }
-        if ($context->contextlevel != CONTEXT_CUSTOMPAGE) {
+        if ($context->contextlevel != CONTEXT_LMSLABSPAGES) {
             return;
         }
         $DB->delete_records(feedback::TABLE, ['pageid' => $context->instanceid]);
@@ -379,7 +379,7 @@ class provider implements
                 $record->update();
             }
         }
-        \local_custompage\local\helpers\audience::purge_caches();
+        \local_lmslabspages\local\helpers\audience::purge_caches();
     }
 
     /**
@@ -396,7 +396,7 @@ class provider implements
                     . page::TABLE . '})', [$userid]);
                 continue;
             }
-            if ($context->contextlevel != CONTEXT_CUSTOMPAGE) {
+            if ($context->contextlevel != CONTEXT_LMSLABSPAGES) {
                 continue;
             }
             $DB->delete_records(feedback::TABLE, ['pageid' => $context->instanceid, 'userid' => $userid]);
@@ -423,7 +423,7 @@ class provider implements
                 . page::TABLE . '})', $params);
             return;
         }
-        if ($context->contextlevel != CONTEXT_CUSTOMPAGE) {
+        if ($context->contextlevel != CONTEXT_LMSLABSPAGES) {
             return;
         }
         $params['pageid'] = $context->instanceid;

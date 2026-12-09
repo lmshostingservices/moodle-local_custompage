@@ -16,39 +16,29 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\custompage\audience;
+namespace local_lmslabspages\lmslabspages\audience;
 
 use core_reportbuilder\local\helpers\database;
-use local_custompage\local\audiences\base;
+use local_lmslabspages\local\audiences\base;
 
 /**
- * Audience: individually chosen users.
+ * Audience: the guest user, which is also used for visitors who are not logged in.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class manual extends base {
+class guests extends base {
     /**
-     * Whether any user is chosen.
-     *
-     * @return bool
-     */
-    public function is_configured(): bool {
-        return !empty($this->get_configdata()["users"]);
-    }
-
-    /**
-     * SQL selecting the chosen users.
+     * SQL selecting the guest user.
      *
      * @param string $usertablealias
      * @return array
      */
     public function get_sql(string $usertablealias): array {
-        global $DB;
-        $users = array_map("intval", $this->get_configdata()["users"] ?? []);
-        [$insql, $params] = $DB->get_in_or_equal($users, SQL_PARAMS_NAMED, database::generate_param_name() . "_");
-        return ["", "{$usertablealias}.id {$insql}", $params];
+        global $CFG;
+        $guest = database::generate_param_name();
+        return ["", "{$usertablealias}.id = :{$guest}", [$guest => (int) $CFG->siteguest]];
     }
 
     /**
@@ -57,6 +47,6 @@ class manual extends base {
      * @return string
      */
     public function get_name(): string {
-        return get_string("audience_usersname", "local_custompage");
+        return get_string("audience_guests", "local_lmslabspages");
     }
 }

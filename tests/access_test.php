@@ -14,23 +14,23 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\page as pagehelper;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\page as pagehelper;
+use local_lmslabspages\local\models\page;
 
 /**
  * Who can see which page: audiences, inheritance from the section, managers, guests.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\permission
- * @covers     \local_custompage\local\helpers\audience
- * @covers     \local_custompage\local\helpers\page
+ * @covers     \local_lmslabspages\permission
+ * @covers     \local_lmslabspages\local\helpers\audience
+ * @covers     \local_lmslabspages\local\helpers\page
  */
 final class access_test extends advanced_testcase {
     /**
@@ -180,11 +180,11 @@ final class access_test extends advanced_testcase {
 
         pagehelper::delete_page((int) $section->get('id'));
 
-        $record = $DB->get_record('local_custompages', ['id' => $child->get('id')]);
+        $record = $DB->get_record('local_lmslabspages', ['id' => $child->get('id')]);
         $this->assertEmpty($record->parent);
         $this->assertEquals(constants::AUDIENCE_OWN, (int) $record->audiencemode);
         $this->assertTrue(permission::can_view_page(new page((int) $child->get('id')), (int) $student->id));
-        $this->assertFalse($DB->record_exists('local_custompages', ['id' => $section->get('id')]));
+        $this->assertFalse($DB->record_exists('local_lmslabspages', ['id' => $section->get('id')]));
     }
 
     /**
@@ -209,7 +209,7 @@ final class access_test extends advanced_testcase {
         $this->assertEquals('<p>Hello</p>', $page->get('content'));
         $this->assertEquals(0, (int) $page->get('showinprimarynav'), 'Pages in a section are not added to the menu directly');
         $this->assertTrue($page->inherits_audience());
-        $this->assertFalse($DB->record_exists('local_custompage_audience', ['pageid' => $page->get('id')]));
+        $this->assertFalse($DB->record_exists('local_lmslabspages_audience', ['pageid' => $page->get('id')]));
         $this->assertStringContainsString('Hello', $page->get_formatted_content());
 
         // A page outside a section always has its own audience.
@@ -229,11 +229,11 @@ final class access_test extends advanced_testcase {
         $this->setAdminUser();
         $student = $this->getDataGenerator()->create_user();
         $section = $this->make('Help', ['section' => true, 'allusers' => true]);
-        $DB->set_field('local_custompages', 'showinprimarynav', 1, ['id' => $section->get('id')]);
+        $DB->set_field('local_lmslabspages', 'showinprimarynav', 1, ['id' => $section->get('id')]);
         $this->make('Start', ['parent' => $section->get('id'), 'mode' => constants::AUDIENCE_INHERIT]);
         $this->make('Admin notes', ['parent' => $section->get('id')]);
         $empty = $this->make('Empty section', ['section' => true, 'allusers' => true]);
-        $DB->set_field('local_custompages', 'showinprimarynav', 1, ['id' => $empty->get('id')]);
+        $DB->set_field('local_lmslabspages', 'showinprimarynav', 1, ['id' => $empty->get('id')]);
 
         $this->setUser($student);
         $PAGE->set_url('/');
@@ -244,9 +244,9 @@ final class access_test extends advanced_testcase {
             local\services\navigation::build_page_hierarchy($ids)
         );
 
-        $node = $primary->get('local_custompage_' . $section->get('id'));
+        $node = $primary->get('local_lmslabspages_' . $section->get('id'));
         $this->assertNotEmpty($node);
         $this->assertEquals(['Overview', 'Start'], array_values(array_map(fn($n) => $n->text, iterator_to_array($node->children))));
-        $this->assertEmpty($primary->get('local_custompage_' . $empty->get('id')), 'Sections with no visible pages are left out');
+        $this->assertEmpty($primary->get('local_lmslabspages_' . $empty->get('id')), 'Sections with no visible pages are left out');
     }
 }

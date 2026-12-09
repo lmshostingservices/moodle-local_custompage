@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Cache definitions for local_custompage.
+ * Cache definitions for local_lmslabspages.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $definitions = [
-  'custompage_allowed_pages' => [
+  'lmslabspages_allowed_pages' => [
     'mode' => cache_store::MODE_APPLICATION,
     'simplekeys' => true,
     'simpledata' => true,

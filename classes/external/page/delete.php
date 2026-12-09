@@ -16,18 +16,18 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\external\page;
+namespace local_lmslabspages\external\page;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_value;
-use local_custompage\manager;
-use local_custompage\permission;
+use local_lmslabspages\manager;
+use local_lmslabspages\permission;
 
 /**
  * External method for deleting a custom page.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,17 +48,17 @@ class delete extends external_api {
         $pagepersistent = manager::get_page_from_id($pageid);
 
         self::validate_context($pagepersistent->get_context());
-        if (!\local_custompage\unlock_verifier::is_unlocked()) {
+        if (!\local_lmslabspages\unlock_verifier::is_unlocked()) {
             throw new \moodle_exception(
                 'unlock_required',
-                'local_custompage',
+                'local_lmslabspages',
                 '',
-                \local_custompage\unlock_verifier::CREDITS_REQUIRED
+                \local_lmslabspages\unlock_verifier::CREDITS_REQUIRED
             );
         }
         permission::require_can_manage();
 
-        return \local_custompage\local\helpers\page::delete_page($pageid);
+        return \local_lmslabspages\local\helpers\page::delete_page($pageid);
     }
 
     /**

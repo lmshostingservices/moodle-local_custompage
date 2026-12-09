@@ -16,14 +16,14 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 use stdClass;
 
 /**
  * The read confirmations report as table data, CSV / Excel, or a PDF an auditor can file.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -38,9 +38,9 @@ class ack_export {
      * @return string[]
      */
     public static function columns(string $view): array {
-        $s = static fn(string $key) => get_string($key, 'local_custompage');
+        $s = static fn(string $key) => get_string($key, 'local_lmslabspages');
         $tz = \core_date::get_user_timezone();
-        $confirmed = get_string('ackr_confirmedon', 'local_custompage') . ' (' . $tz . ')';
+        $confirmed = get_string('ackr_confirmedon', 'local_lmslabspages') . ' (' . $tz . ')';
         if ($view === 'history') {
             return [$confirmed, $s('ackr_staff'), get_string('email'), get_string('department'), $s('ackr_roles'),
                 $s('ackr_document'), $s('ackr_hub'), $s('standards'), $s('ackr_versionconfirmed'), $s('ackr_stillcurrent')];
@@ -76,7 +76,7 @@ class ack_export {
      * @return string
      */
     public static function state_label(string $state): string {
-        return get_string('ack_state_' . $state, 'local_custompage');
+        return get_string('ack_state_' . $state, 'local_lmslabspages');
     }
 
     /**
@@ -87,7 +87,7 @@ class ack_export {
      * @param string $view
      */
     public static function download_data(string $format, array $rows, string $view): void {
-        $filename = clean_filename(get_string('ackr_filename', 'local_custompage') . '_' . userdate(time(), '%Y-%m-%d_%H%M'));
+        $filename = clean_filename(get_string('ackr_filename', 'local_lmslabspages') . '_' . userdate(time(), '%Y-%m-%d_%H%M'));
         $values = array_map(static fn($row) => self::values($row, $view), $rows);
         \core\dataformat::download_data($filename, $format, self::columns($view), new \ArrayIterator($values));
     }
@@ -105,7 +105,7 @@ class ack_export {
         raise_memory_limit(MEMORY_EXTRA);
         \core_php_time_limit::raise(300);
 
-        $title = get_string($view === 'history' ? 'ackr_historytitle' : 'ackr_title', 'local_custompage');
+        $title = get_string($view === 'history' ? 'ackr_historytitle' : 'ackr_title', 'local_lmslabspages');
         $pdf = new \pdf('L', 'mm', 'A4', true, 'UTF-8');
         $pdf->SetTitle($title);
         $pdf->SetCreator(format_string($SITE->fullname));
@@ -121,24 +121,24 @@ class ack_export {
         $e = static fn($v) => s((string) $v);
         $html = '<h1 style="font-size:16pt;color:#1f2733;">' . $e($title) . '</h1>'
             . '<p style="font-size:9pt;color:#444;">' . $e(format_string($SITE->fullname)) . '<br>'
-            . $e(get_string('ackr_generated', 'local_custompage', (object) [
+            . $e(get_string('ackr_generated', 'local_lmslabspages', (object) [
                 'date' => userdate(time(), get_string('strftimedatetime', 'langconfig')),
                 'name' => fullname($USER),
                 'timezone' => \core_date::get_user_timezone(),
             ])) . '<br>'
-            . $e(get_string('ackr_filters', 'local_custompage') . ': '
-                . ($filterlabels ? implode('; ', $filterlabels) : get_string('ackr_nofilters', 'local_custompage')))
+            . $e(get_string('ackr_filters', 'local_lmslabspages') . ': '
+                . ($filterlabels ? implode('; ', $filterlabels) : get_string('ackr_nofilters', 'local_lmslabspages')))
             . '</p>';
 
         if ($view !== 'history') {
             $summary = acknowledge::summary($rows);
-            $html .= '<h2 style="font-size:11pt;">' . $e(get_string('ackr_summary', 'local_custompage')) . '</h2>'
+            $html .= '<h2 style="font-size:11pt;">' . $e(get_string('ackr_summary', 'local_lmslabspages')) . '</h2>'
                 . '<table cellpadding="3" border="0.3" style="font-size:8pt;"><thead>'
                 . '<tr style="background-color:#eef1f6;font-weight:bold;">'
-                . '<th width="31%">' . $e(get_string('ackr_document', 'local_custompage')) . '</th>'
-                . '<th width="25%">' . $e(get_string('standards', 'local_custompage')) . '</th>'
-                . '<th width="7%" align="center">' . $e(get_string('ackr_version', 'local_custompage')) . '</th>'
-                . '<th width="8%" align="center">' . $e(get_string('ackr_staffcount', 'local_custompage')) . '</th>'
+                . '<th width="31%">' . $e(get_string('ackr_document', 'local_lmslabspages')) . '</th>'
+                . '<th width="25%">' . $e(get_string('standards', 'local_lmslabspages')) . '</th>'
+                . '<th width="7%" align="center">' . $e(get_string('ackr_version', 'local_lmslabspages')) . '</th>'
+                . '<th width="8%" align="center">' . $e(get_string('ackr_staffcount', 'local_lmslabspages')) . '</th>'
                 . '<th width="9%" align="center">' . $e(self::state_label(acknowledge::CURRENT)) . '</th>'
                 . '<th width="9%" align="center">' . $e(self::state_label(acknowledge::OUTDATED)) . '</th>'
                 . '<th width="11%" align="center">' . $e(self::state_label(acknowledge::NONE)) . '</th></tr></thead><tbody>';
@@ -155,7 +155,7 @@ class ack_export {
         }
         $pdf->writeHTML($html, true, false, true, false, '');
 
-        $pdf->writeHTML('<h2 style="font-size:11pt;">' . $e(get_string('ackr_detail', 'local_custompage')) . ' ('
+        $pdf->writeHTML('<h2 style="font-size:11pt;">' . $e(get_string('ackr_detail', 'local_lmslabspages')) . ' ('
             . count($rows) . ')</h2>', true, false, true, false, '');
         $columns = self::columns($view);
         $widths = $view === 'history' ? [10, 12, 14, 8, 10, 13, 9, 14, 5, 5] : [12, 14, 8, 10, 13, 9, 14, 5, 7, 8];
@@ -182,9 +182,9 @@ class ack_export {
                 . $body . '</tbody></table>', false, false, true, false, '');
         }
         if (!$rows) {
-            $pdf->writeHTML('<p>' . $e(get_string('ackr_norows', 'local_custompage')) . '</p>', true, false, true, false, '');
+            $pdf->writeHTML('<p>' . $e(get_string('ackr_norows', 'local_lmslabspages')) . '</p>', true, false, true, false, '');
         }
-        $filename = clean_filename(get_string('ackr_filename', 'local_custompage') . '_' . userdate(time(), '%Y-%m-%d_%H%M'))
+        $filename = clean_filename(get_string('ackr_filename', 'local_lmslabspages') . '_' . userdate(time(), '%Y-%m-%d_%H%M'))
             . '.pdf';
         $pdf->Output($filename, 'D');
     }

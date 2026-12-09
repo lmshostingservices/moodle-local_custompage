@@ -16,13 +16,13 @@
 
 declare(strict_types=1);
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use coding_exception;
 use core\invalid_persistent_exception;
 use dml_exception;
 use dml_missing_record_exception;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\models\page;
 use moodle_exception;
 use moodle_url;
 use stdClass;
@@ -30,7 +30,7 @@ use stdClass;
 /**
  * Custom page manager class
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -54,7 +54,7 @@ class manager {
         try {
             return new page($pageid);
         } catch (dml_missing_record_exception $e) {
-            throw new dml_missing_record_exception('local_custompages', 'id = ' . $pageid);
+            throw new dml_missing_record_exception('local_lmslabspages', 'id = ' . $pageid);
         }
     }
 
@@ -145,7 +145,7 @@ class manager {
             }
 
             $breadcrumbtitle = $breadcrumbitem->get_formatted_name();
-            $breadcrumburl = new moodle_url('/local/custompage/view.php', ['id' => $breadcrumbitem->get('id')]);
+            $breadcrumburl = new moodle_url('/local/lmslabspages/view.php', ['id' => $breadcrumbitem->get('id')]);
             $PAGE->navbar->add($breadcrumbtitle, $breadcrumburl);
         }
     }

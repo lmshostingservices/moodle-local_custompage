@@ -16,12 +16,12 @@
 
 declare(strict_types=1);
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 /**
- * Constants for local_custompage plugin.
+ * Constants for local_lmslabspages plugin.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,7 +48,7 @@ class constants {
     public const DEFAULT_PAGE_LAYOUT = 'report';
 
     /** @var string Page type for custom pages */
-    public const PAGE_TYPE = 'local-custompage-view';
+    public const PAGE_TYPE = 'local-lmslabspages-view';
 
     /** @var int Container page indicator */
     public const PAGE_IS_CONTAINER = 1;

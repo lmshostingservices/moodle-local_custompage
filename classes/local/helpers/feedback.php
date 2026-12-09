@@ -16,18 +16,18 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\helpers;
+namespace local_lmslabspages\local\helpers;
 
 /**
  * "Was this page helpful?" answers: one per person per page, with an optional comment.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class feedback {
     /** @var string Table name. */
-    public const TABLE = 'local_custompage_feedback';
+    public const TABLE = 'local_lmslabspages_feedback';
 
     /** @var int Longest comment kept. */
     public const MAX_COMMENT = 2000;

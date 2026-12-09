@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Hook callbacks registration for local_custompage.
+ * Hook callbacks registration for local_lmslabspages.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,13 +27,13 @@ defined('MOODLE_INTERNAL') || die();
 $callbacks = [
     [
         'hook' => \core\hook\navigation\primary_extend::class,
-        'callback' => \local_custompage\hook_callbacks::class . '::primary_extend',
+        'callback' => \local_lmslabspages\hook_callbacks::class . '::primary_extend',
         'priority' => 0,
     ],
-    // Moodle 4.5+ only. On Moodle 4.4 the legacy local_custompage_after_config() callback in lib.php is used.
+    // Moodle 4.5+ only. On Moodle 4.4 the legacy local_lmslabspages_after_config() callback in lib.php is used.
     [
         'hook' => 'core\\hook\\after_config',
-        'callback' => \local_custompage\hook_callbacks::class . '::after_config',
+        'callback' => \local_lmslabspages\hook_callbacks::class . '::after_config',
         'priority' => 0,
     ],
 ];

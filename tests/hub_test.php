@@ -14,21 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\hub;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\hub;
+use local_lmslabspages\local\models\page;
 
 /**
  * The resource hub wizard: details and audience, resources, and look.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\local\helpers\hub
+ * @covers     \local_lmslabspages\local\helpers\hub
  */
 final class hub_test extends advanced_testcase {
     /**
@@ -95,7 +95,7 @@ final class hub_test extends advanced_testcase {
             hub::save_settings((object) ['name' => 'Trainer Resources', 'audience' => $choice, 'roles' => [$roleid]], $hub);
             $this->assertEquals($choice, hub::get_audience_choice((int) $hub->get('id'))[0]);
         }
-        $this->assertEquals(1, $DB->count_records('local_custompages'));
+        $this->assertEquals(1, $DB->count_records('local_lmslabspages'));
     }
 
     /**
@@ -149,7 +149,7 @@ final class hub_test extends advanced_testcase {
         $this->assertEquals('custom', $hub->get('look'));
         $this->assertStringContainsString('Welcome', $hub->get('content'));
         $this->assertStringNotContainsString('script', $hub->get('content'));
-        $this->assertStringContainsString('.local-custompage-design-' . $id . ' .x', $hub->get('designcsscompiled'));
+        $this->assertStringContainsString('.local-lmslabspages-design-' . $id . ' .x', $hub->get('designcsscompiled'));
 
         // Keeping the custom look without a new file keeps the design.
         hub::save_look($hub, (object) ['look' => 'custom', 'designfile' => file_get_unused_draft_itemid()]);
@@ -184,7 +184,7 @@ final class hub_test extends advanced_testcase {
         $this->assertStringContainsString($hero, $resource->get('content'));
         $this->assertStringNotContainsString('Behaviour procedure text', $resource->get('content'));
         $this->assertStringNotContainsString('script', $resource->get('content'));
-        $this->assertStringContainsString('.local-custompage-design-' . $id . ' .tbp-hero', $resource->get('designcsscompiled'));
+        $this->assertStringContainsString('.local-lmslabspages-design-' . $id . ' .tbp-hero', $resource->get('designcsscompiled'));
         $this->assertStringContainsString('<section class="tbp-hero">', $resource->get_formatted_content());
 
         // Saving again without a new file keeps the design; removing it keeps the text but drops the styles.

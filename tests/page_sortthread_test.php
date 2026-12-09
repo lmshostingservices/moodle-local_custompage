@@ -17,25 +17,25 @@
 /**
  * Unit tests for page sortthread functionality
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
-use local_custompage\local\models\page;
-use local_custompage\local\helpers\vancode;
+use local_lmslabspages\local\models\page;
+use local_lmslabspages\local\helpers\vancode;
 
 /**
  * Test cases for page sortthread functionality
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_custompage\local\models\page
+ * @covers \local_lmslabspages\local\models\page
  */
 final class page_sortthread_test extends \advanced_testcase {
     /**
@@ -122,7 +122,7 @@ final class page_sortthread_test extends \advanced_testcase {
         $child1->create();
 
         // Get pages ordered by sortthread.
-        $pages = $DB->get_records('local_custompages', null, 'sortthread ASC');
+        $pages = $DB->get_records('local_lmslabspages', null, 'sortthread ASC');
         $sortthreads = array_column($pages, 'sortthread');
 
         // Should be in correct order given creation order (page2 root first).
@@ -200,7 +200,7 @@ final class page_sortthread_test extends \advanced_testcase {
         global $DB;
 
         // Create pages with manual sortthread values.
-        $page1id = $DB->insert_record('local_custompages', [
+        $page1id = $DB->insert_record('local_lmslabspages', [
             'name' => 'Page 1',
             'sortthread' => 'invalid',
             'depth' => 1,
@@ -209,7 +209,7 @@ final class page_sortthread_test extends \advanced_testcase {
             'timecreated' => time(),
         ]);
 
-        $page2id = $DB->insert_record('local_custompages', [
+        $page2id = $DB->insert_record('local_lmslabspages', [
             'name' => 'Page 2',
             'sortthread' => 'also_invalid',
             'depth' => 1,
@@ -256,7 +256,7 @@ final class page_sortthread_test extends \advanced_testcase {
 
         // Verify sortthreads are correct.
         global $DB;
-        $pages = $DB->get_records('local_custompages', null, 'sortthread ASC');
+        $pages = $DB->get_records('local_lmslabspages', null, 'sortthread ASC');
 
         $counter = 1;
         foreach ($pages as $page) {

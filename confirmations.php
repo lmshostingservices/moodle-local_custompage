@@ -19,22 +19,22 @@
  *
  * Evidence for an audit: who confirmed which version and when, with filters and CSV, Excel and PDF exports.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_custompage\local\helpers\ack_export;
-use local_custompage\local\helpers\acknowledge;
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\reader;
-use local_custompage\local\helpers\standards;
+use local_lmslabspages\local\helpers\ack_export;
+use local_lmslabspages\local\helpers\acknowledge;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\reader;
+use local_lmslabspages\local\helpers\standards;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 require_login();
-require_capability('local/custompage:viewconfirmations', \core\context\system::instance());
+require_capability('local/lmslabspages:viewconfirmations', \core\context\system::instance());
 
 $filters = [
     'page' => optional_param('doc', 0, PARAM_INT),
@@ -59,15 +59,15 @@ $params = array_filter([
     'standard' => $filters['standard'], 'role' => $filters['role'], 'status' => $filters['status'], 'q' => $filters['search'],
     'sort' => $filters['sort'] === 'staff' ? 'staff' : '', 'view' => $view === 'history' ? 'history' : '',
 ]);
-$baseurl = new moodle_url('/local/custompage/confirmations.php', $params);
-admin_externalpage_setup('local_custompage_confirmations', '', null, $baseurl);
+$baseurl = new moodle_url('/local/lmslabspages/confirmations.php', $params);
+admin_externalpage_setup('local_lmslabspages_confirmations', '', null, $baseurl);
 
 $rows = $view === 'history' ? acknowledge::history_rows($filters) : acknowledge::report_rows($filters);
 
 // Choices for the filters.
 $documents = acknowledge::required_pages();
-$docoptions = [0 => get_string('ackr_alldocuments', 'local_custompage')];
-$huboptions = [0 => get_string('ackr_allhubs', 'local_custompage')];
+$docoptions = [0 => get_string('ackr_alldocuments', 'local_lmslabspages')];
+$huboptions = [0 => get_string('ackr_allhubs', 'local_lmslabspages')];
 foreach ($documents as $doc) {
     $hub = $doc->hubname !== null ? format_string($doc->hubname) : '';
     $docoptions[$doc->id] = reader::plain_text(($hub !== '' ? $hub . ' › ' : '') . format_string($doc->name));
@@ -75,14 +75,14 @@ foreach ($documents as $doc) {
         $huboptions[(int) $doc->parent] = reader::plain_text($hub);
     }
 }
-$roleoptions = [0 => get_string('ackr_allroles', 'local_custompage')] + array_map('strval', audience::selectable_roles());
-$frameworkoptions = ['' => get_string('ackr_allframeworks', 'local_custompage')];
+$roleoptions = [0 => get_string('ackr_allroles', 'local_lmslabspages')] + array_map('strval', audience::selectable_roles());
+$frameworkoptions = ['' => get_string('ackr_allframeworks', 'local_lmslabspages')];
 foreach (standards::frameworks() as $framework) {
     $frameworkoptions[$framework] = $framework;
 }
-$standardoptions = ['' => get_string('ackr_allstandards', 'local_custompage')] + standards::options($filters['framework']);
+$standardoptions = ['' => get_string('ackr_allstandards', 'local_lmslabspages')] + standards::options($filters['framework']);
 $statusoptions = [
-    '' => get_string('ackr_allstatuses', 'local_custompage'),
+    '' => get_string('ackr_allstatuses', 'local_lmslabspages'),
     acknowledge::CURRENT => ack_export::state_label(acknowledge::CURRENT),
     acknowledge::OUTDATED => ack_export::state_label(acknowledge::OUTDATED),
     acknowledge::NONE => ack_export::state_label(acknowledge::NONE),
@@ -91,12 +91,12 @@ $statusoptions = [
 // Filters in use, in words (for the PDF and the page).
 $labels = [];
 $named = [
-    'doc' => [get_string('ackr_document', 'local_custompage'), $docoptions, $filters['page']],
-    'hub' => [get_string('ackr_hub', 'local_custompage'), $huboptions, $filters['hub']],
-    'framework' => [get_string('standard_framework', 'local_custompage'), $frameworkoptions, $filters['framework']],
-    'standard' => [get_string('standard', 'local_custompage'), $standardoptions, $filters['standard']],
-    'role' => [get_string('ackr_role', 'local_custompage'), $roleoptions, $filters['role']],
-    'status' => [get_string('ackr_status', 'local_custompage'), $statusoptions, $filters['status']],
+    'doc' => [get_string('ackr_document', 'local_lmslabspages'), $docoptions, $filters['page']],
+    'hub' => [get_string('ackr_hub', 'local_lmslabspages'), $huboptions, $filters['hub']],
+    'framework' => [get_string('standard_framework', 'local_lmslabspages'), $frameworkoptions, $filters['framework']],
+    'standard' => [get_string('standard', 'local_lmslabspages'), $standardoptions, $filters['standard']],
+    'role' => [get_string('ackr_role', 'local_lmslabspages'), $roleoptions, $filters['role']],
+    'status' => [get_string('ackr_status', 'local_lmslabspages'), $statusoptions, $filters['status']],
 ];
 foreach ($named as [$label, $options, $value]) {
     if ($value && isset($options[$value])) {
@@ -104,7 +104,7 @@ foreach ($named as [$label, $options, $value]) {
     }
 }
 if ($filters['search'] !== '') {
-    $labels[] = get_string('ackr_search', 'local_custompage') . ': ' . $filters['search'];
+    $labels[] = get_string('ackr_search', 'local_lmslabspages') . ': ' . $filters['search'];
 }
 
 if ($download === 'csv' || $download === 'excel') {
@@ -153,7 +153,7 @@ foreach (array_slice($rows, $pagenum * $perpage, $perpage) as $row) {
         'department' => (string) $row->user->department,
         'roles' => $row->roles,
         'document' => reader::plain_text($row->pagename),
-        'docurl' => (new moodle_url('/local/custompage/view.php', ['id' => $row->pageid]))->out(false),
+        'docurl' => (new moodle_url('/local/lmslabspages/view.php', ['id' => $row->pageid]))->out(false),
         'hub' => reader::plain_text($row->hubname),
         'standards' => $row->standards,
         'version' => $row->version,
@@ -167,31 +167,31 @@ $percent = $totals['total'] ? (int) floor(100 * $totals[acknowledge::CURRENT] / 
 $exports = [];
 foreach (['csv' => 'ackr_csv', 'excel' => 'ackr_excel', 'pdf' => 'ackr_pdf'] as $format => $string) {
     $exports[] = ['url' => (new moodle_url($baseurl, ['download' => $format]))->out(false),
-        'label' => get_string($string, 'local_custompage')];
+        'label' => get_string($string, 'local_lmslabspages')];
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('local_custompage/ack_report', [
-    'actionurl' => (new moodle_url('/local/custompage/confirmations.php'))->out(false),
+echo $OUTPUT->render_from_template('local_lmslabspages/ack_report', [
+    'actionurl' => (new moodle_url('/local/lmslabspages/confirmations.php'))->out(false),
     'ishistory' => $view === 'history',
     'statusurl' => (new moodle_url($baseurl, ['view' => null, 'pg' => 0]))->out(false),
     'historyurl' => (new moodle_url($baseurl, ['view' => 'history', 'pg' => 0, 'status' => null]))->out(false),
-    'resetaction' => (new moodle_url('/local/custompage/confirmations.php', $view === 'history' ? ['view' => 'history'] : []))
+    'resetaction' => (new moodle_url('/local/lmslabspages/confirmations.php', $view === 'history' ? ['view' => 'history'] : []))
         ->out(false),
     'view' => $view === 'history' ? 'history' : '',
     'selects' => [
-        ['label' => get_string('ackr_document', 'local_custompage')] + $select('doc', $docoptions, $filters['page']),
-        ['label' => get_string('ackr_hub', 'local_custompage')] + $select('hub', $huboptions, $filters['hub']),
-        ['label' => get_string('standard_framework', 'local_custompage')]
+        ['label' => get_string('ackr_document', 'local_lmslabspages')] + $select('doc', $docoptions, $filters['page']),
+        ['label' => get_string('ackr_hub', 'local_lmslabspages')] + $select('hub', $huboptions, $filters['hub']),
+        ['label' => get_string('standard_framework', 'local_lmslabspages')]
             + $select('framework', $frameworkoptions, $filters['framework']),
-        ['label' => get_string('standard', 'local_custompage')] + $select('standard', $standardoptions, $filters['standard']),
-        ['label' => get_string('ackr_role', 'local_custompage')] + $select('role', $roleoptions, $filters['role']),
+        ['label' => get_string('standard', 'local_lmslabspages')] + $select('standard', $standardoptions, $filters['standard']),
+        ['label' => get_string('ackr_role', 'local_lmslabspages')] + $select('role', $roleoptions, $filters['role']),
     ],
     'statusselect' => $view === 'history' ? null
-        : ['label' => get_string('ackr_status', 'local_custompage')] + $select('status', $statusoptions, $filters['status']),
-    'sortselect' => ['label' => get_string('ackr_sort', 'local_custompage')] + $select('sort', [
-        'document' => get_string('ackr_sort_document', 'local_custompage'),
-        'staff' => get_string('ackr_sort_staff', 'local_custompage'),
+        : ['label' => get_string('ackr_status', 'local_lmslabspages')] + $select('status', $statusoptions, $filters['status']),
+    'sortselect' => ['label' => get_string('ackr_sort', 'local_lmslabspages')] + $select('sort', [
+        'document' => get_string('ackr_sort_document', 'local_lmslabspages'),
+        'staff' => get_string('ackr_sort_staff', 'local_lmslabspages'),
     ], $filters['sort'] === 'staff' ? 'staff' : 'document'),
     'search' => $filters['search'],
     'filterlabels' => implode('; ', $labels),
@@ -207,8 +207,8 @@ echo $OUTPUT->render_from_template('local_custompage/ack_report', [
     'hasrows' => !empty($detail),
     'rows' => $detail,
     'nodocuments' => !$documents,
-    'manageurl' => (new moodle_url('/local/custompage/index.php'))->out(false),
-    'canmanage' => \local_custompage\permission::can_manage(),
+    'manageurl' => (new moodle_url('/local/lmslabspages/index.php'))->out(false),
+    'canmanage' => \local_lmslabspages\permission::can_manage(),
 ]);
 echo $OUTPUT->paging_bar(count($rows), $pagenum, $perpage, $baseurl, 'pg');
 echo $OUTPUT->footer();

@@ -16,17 +16,19 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\event;
+namespace local_lmslabspages\event;
 
 use coding_exception;
+use core\context;
+use core\context\system;
 use core\event\base;
-use local_custompage\local\models\page;
-use moodle_url;
+use Exception;
+use local_lmslabspages\local\models\page;
 
 /**
- * Custom page updated event class.
+ * Custom page deleted event class.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 David Matamoros <davidmc@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -38,13 +40,13 @@ use moodle_url;
  *      - string    source:    The report source class
  * }
  */
-class custompage_updated extends base {
+class lmslabspages_deleted extends base {
     /**
      * Initialise the event data.
      */
     protected function init() {
         $this->data['objecttable'] = page::TABLE;
-        $this->data['crud'] = 'u';
+        $this->data['crud'] = 'd';
         $this->data['edulevel'] = self::LEVEL_OTHER;
     }
 
@@ -55,8 +57,15 @@ class custompage_updated extends base {
      * @return self
      */
     public static function create_from_object(page $page): self {
+
+        try {
+            $context = $page->get_context();
+        } catch (Exception $e) {
+            // When page is being deleted this will be handled.
+            $context = \core\context\system::instance();
+        }
         $eventparams = [
-            'context'  => $page->get_context(),
+            'context'  => $context,
             'objectid' => $page->get('id'),
             'other' => [
                 'name'     => $page->get('name'),
@@ -74,7 +83,7 @@ class custompage_updated extends base {
      * @return string
      */
     public static function get_name() {
-        return get_string('pageupdated', 'local_custompage');
+        return get_string('pagedeleted', 'local_lmslabspages');
     }
 
     /**
@@ -83,7 +92,7 @@ class custompage_updated extends base {
      * @return string
      */
     public function get_description() {
-        return "The user with id '$this->userid' updated the custom page with id '$this->objectid'.";
+        return "The user with id '$this->userid' deleted the custom page with id '$this->objectid'.";
     }
 
     /**
@@ -96,14 +105,5 @@ class custompage_updated extends base {
         if (!isset($this->objectid)) {
             throw new coding_exception('The \'objectid\' must be set.');
         }
-    }
-
-    /**
-     * Returns relevant URL.
-     *
-     * @return moodle_url
-     */
-    public function get_url(): moodle_url {
-        return new moodle_url('/local/custompage/edit.php', ['id' => $this->objectid]);
     }
 }

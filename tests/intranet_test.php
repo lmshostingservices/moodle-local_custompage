@@ -14,26 +14,26 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 use advanced_testcase;
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\feedback;
-use local_custompage\local\helpers\hub;
-use local_custompage\local\helpers\reader;
-use local_custompage\local\models\page;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\feedback;
+use local_lmslabspages\local\helpers\hub;
+use local_lmslabspages\local\helpers\reader;
+use local_lmslabspages\local\models\page;
 
 /**
  * Intranet navigation, freshness, ownership and "Was this page helpful?".
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @category   test
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\local\helpers\reader
- * @covers     \local_custompage\local\helpers\feedback
- * @covers     \local_custompage\external\feedback\submit
- * @covers     \local_custompage\privacy\provider
+ * @covers     \local_lmslabspages\local\helpers\reader
+ * @covers     \local_lmslabspages\local\helpers\feedback
+ * @covers     \local_lmslabspages\external\feedback\submit
+ * @covers     \local_lmslabspages\privacy\provider
  */
 final class intranet_test extends advanced_testcase {
     /**
@@ -82,7 +82,7 @@ final class intranet_test extends advanced_testcase {
         $crumbs = reader::breadcrumb($pages[1]);
         $this->assertEquals(['Intranet', 'Procedures', 'Two'], array_column($crumbs, 'name'));
         $this->assertNull($crumbs[2]['url']);
-        set_config('homelabel', 'Staff hub', 'local_custompage');
+        set_config('homelabel', 'Staff hub', 'local_lmslabspages');
         $this->assertEquals('Staff hub', reader::breadcrumb($pages[1])[0]['name']);
     }
 
@@ -165,7 +165,7 @@ final class intranet_test extends advanced_testcase {
         $this->assertEquals([1, 2, 1], [$summary->helpful, $summary->total, $summary->comments]);
         $this->assertCount(2, feedback::get_entries($pageid));
 
-        \local_custompage\local\helpers\page::delete_page($pageid);
+        \local_lmslabspages\local\helpers\page::delete_page($pageid);
         $this->assertEmpty(feedback::get_entries($pageid));
     }
 
@@ -180,7 +180,7 @@ final class intranet_test extends advanced_testcase {
         $pageid = (int) $pages[0]->get('id');
         $student = $this->getDataGenerator()->create_user();
         $this->setUser($student);
-        $result = \local_custompage\external\feedback\submit::execute($pageid, true, 'Great');
+        $result = \local_lmslabspages\external\feedback\submit::execute($pageid, true, 'Great');
         $this->assertTrue($result['saved']);
         $this->assertEquals('Great', feedback::get_answer($pageid, (int) $student->id)->comment);
 
@@ -191,14 +191,14 @@ final class intranet_test extends advanced_testcase {
         audience::set_selection($pageid, (object) ['allusers' => false, 'guests' => false, 'roles' => [], 'users' => []]);
         $this->setUser($student);
         try {
-            \local_custompage\external\feedback\submit::execute($pageid, false);
+            \local_lmslabspages\external\feedback\submit::execute($pageid, false);
             $this->fail('Expected an exception');
         } catch (page_access_exception $e) {
             $this->assertEquals(1, $DB->get_field(feedback::TABLE, 'helpful', ['pageid' => $pageid, 'userid' => $student->id]));
         }
         $this->setGuestUser();
         $this->expectException(\require_login_exception::class);
-        \local_custompage\external\feedback\submit::execute($pageid, false);
+        \local_lmslabspages\external\feedback\submit::execute($pageid, false);
     }
 
     /**
@@ -215,19 +215,19 @@ final class intranet_test extends advanced_testcase {
         $two = (int) $pages[1]->get('id');
         feedback::save($one, (int) $u1->id, true, 'Thanks');
         feedback::save($one, (int) $u2->id, false);
-        $DB->set_field('local_custompages', 'ownerid', $u1->id, ['id' => $two]);
+        $DB->set_field('local_lmslabspages', 'ownerid', $u1->id, ['id' => $two]);
 
         $contexts = privacy\provider::get_contexts_for_userid((int) $u1->id)->get_contextids();
         $ctxone = $pages[0]->get_context();
         $ctxtwo = $pages[1]->get_context();
         $this->assertEqualsCanonicalizing([$ctxone->id, $ctxtwo->id], array_map('intval', $contexts));
 
-        $userlist = new \core_privacy\local\request\userlist($ctxone, 'local_custompage');
+        $userlist = new \core_privacy\local\request\userlist($ctxone, 'local_lmslabspages');
         privacy\provider::get_users_in_context($userlist);
         $this->assertContains((int) $u1->id, $userlist->get_userids());
         $this->assertContains((int) $u2->id, $userlist->get_userids());
 
-        $approved = new \core_privacy\local\request\approved_contextlist($u1, 'local_custompage', [$ctxone->id, $ctxtwo->id]);
+        $approved = new \core_privacy\local\request\approved_contextlist($u1, 'local_lmslabspages', [$ctxone->id, $ctxtwo->id]);
         privacy\provider::export_user_data($approved);
         $writer = \core_privacy\local\request\writer::with_context($ctxone);
         $this->assertTrue($writer->has_any_data());
@@ -235,11 +235,11 @@ final class intranet_test extends advanced_testcase {
         privacy\provider::delete_data_for_user($approved);
         $this->assertNull(feedback::get_answer($one, (int) $u1->id));
         $this->assertNotNull(feedback::get_answer($one, (int) $u2->id));
-        $this->assertNull($DB->get_field('local_custompages', 'ownerid', ['id' => $two]));
+        $this->assertNull($DB->get_field('local_lmslabspages', 'ownerid', ['id' => $two]));
 
         privacy\provider::delete_data_for_all_users_in_context($ctxone);
         $this->assertEmpty(feedback::get_entries($one));
-        $this->assertTrue($DB->record_exists('local_custompages', ['id' => $one]), 'Pages themselves are kept');
+        $this->assertTrue($DB->record_exists('local_lmslabspages', ['id' => $one]), 'Pages themselves are kept');
     }
 
     /**
@@ -291,7 +291,7 @@ final class intranet_test extends advanced_testcase {
         $this->setUser($student);
         $this->assertTrue(local\services\navigation::show_home_link(), 'No roles chosen: everyone');
 
-        set_config('homemenuroles', (string) $DB->get_field('role', 'id', ['shortname' => 'editingteacher']), 'local_custompage');
+        set_config('homemenuroles', (string) $DB->get_field('role', 'id', ['shortname' => 'editingteacher']), 'local_lmslabspages');
         $this->assertFalse(local\services\navigation::show_home_link());
         $this->setUser($teacher);
         $this->assertTrue(local\services\navigation::show_home_link());

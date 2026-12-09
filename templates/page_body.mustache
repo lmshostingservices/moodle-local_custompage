@@ -15,31 +15,31 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_custompage/page_body
+    @template local_lmslabspages/page_body
 
     A page's body and documents.
 
     Example context (json):
     {
-        "scopeclass": "local-custompage-design-2", "designcss": "",
+        "scopeclass": "local-lmslabspages-design-2", "designcss": "",
         "content": "<p>Welcome</p>", "hascontent": true, "hasdocuments": true, "embedurl": "#",
         "isempty": false, "canmanage": false,
         "documents": [{"name": "guide.pdf", "url": "#", "downloadurl": "#", "size": "120 KB", "icon": ""}]
     }
 }}
 {{#designcss}}<style>{{{designcss}}}</style>{{/designcss}}
-<div class="local-custompage-page {{scopeclass}}">
+<div class="local-lmslabspages-page {{scopeclass}}">
     {{#hascontent}}
-        <div class="local-custompage-content mb-4">{{{content}}}</div>
+        <div class="local-lmslabspages-content mb-4">{{{content}}}</div>
     {{/hascontent}}
     {{#hasdocuments}}
-        <section class="local-custompage-documents mb-4" aria-label="{{#str}}documents, local_custompage{{/str}}">
+        <section class="local-lmslabspages-documents mb-4" aria-label="{{#str}}documents, local_lmslabspages{{/str}}">
             {{#embedurl}}
-                <div class="local-custompage-document-viewer mb-3">
-                    <iframe src="{{embedurl}}" title="{{#str}}documentviewer, local_custompage{{/str}}" loading="lazy"></iframe>
+                <div class="local-lmslabspages-document-viewer mb-3">
+                    <iframe src="{{embedurl}}" title="{{#str}}documentviewer, local_lmslabspages{{/str}}" loading="lazy"></iframe>
                 </div>
             {{/embedurl}}
-            <ul class="list-group local-custompage-document-list">
+            <ul class="list-group local-lmslabspages-document-list">
                 {{#documents}}
                     <li class="list-group-item d-flex align-items-center">
                         <span class="mr-2 me-2">{{{icon}}}</span>
@@ -52,6 +52,6 @@
         </section>
     {{/hasdocuments}}
     {{#isempty}}{{#canmanage}}
-        <div class="alert alert-info">{{#str}}emptypage, local_custompage{{/str}}</div>
+        <div class="alert alert-info">{{#str}}emptypage, local_lmslabspages{{/str}}</div>
     {{/canmanage}}{{/isempty}}
 </div>

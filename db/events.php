@@ -17,7 +17,7 @@
 /**
  * Event observers: page access follows role and account changes straight away.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $observers = [
-    ['eventname' => '\core\event\role_assigned', 'callback' => '\local_custompage\observer::role_changed'],
-    ['eventname' => '\core\event\role_unassigned', 'callback' => '\local_custompage\observer::role_changed'],
-    ['eventname' => '\core\event\user_updated', 'callback' => '\local_custompage\observer::user_changed'],
-    ['eventname' => '\core\event\user_deleted', 'callback' => '\local_custompage\observer::user_changed'],
+    ['eventname' => '\core\event\role_assigned', 'callback' => '\local_lmslabspages\observer::role_changed'],
+    ['eventname' => '\core\event\role_unassigned', 'callback' => '\local_lmslabspages\observer::role_changed'],
+    ['eventname' => '\core\event\user_updated', 'callback' => '\local_lmslabspages\observer::user_changed'],
+    ['eventname' => '\core\event\user_deleted', 'callback' => '\local_lmslabspages\observer::user_changed'],
 ];

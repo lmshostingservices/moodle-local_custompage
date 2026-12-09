@@ -16,7 +16,7 @@
 /**
  * Create, edit, reorder and delete custom pages and sections (management list and page header buttons).
  *
- * @module      local_custompage/manage
+ * @module      local_lmslabspages/manage
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,7 +27,7 @@ import Notification from 'core/notification';
 import Pending from 'core/pending';
 import {getString} from 'core/str';
 
-const FORM = 'local_custompage\\form\\page';
+const FORM = 'local_lmslabspages\\form\\page';
 
 /**
  * Open the section/page form in a modal.
@@ -41,7 +41,7 @@ const openForm = (trigger, titleKey, args, onSaved) => {
     const modal = new ModalForm({
         formClass: FORM,
         args,
-        modalConfig: {title: getString(titleKey, 'local_custompage'), large: true},
+        modalConfig: {title: getString(titleKey, 'local_lmslabspages'), large: true},
         saveButtonText: getString('savechanges', 'moodle'),
         returnFocus: trigger,
     });
@@ -57,7 +57,7 @@ const openForm = (trigger, titleKey, args, onSaved) => {
  * @param {String|null} gotoUrl
  */
 const callAndReload = (methodname, args, gotoUrl = null) => {
-    const pending = new Pending('local_custompage/manage:' + methodname);
+    const pending = new Pending('local_lmslabspages/manage:' + methodname);
     Ajax.call([{methodname, args}])[0]
         .then(() => {
             window.location.href = gotoUrl || window.location.href;
@@ -83,8 +83,8 @@ const confirmDelete = async(button) => {
     const bodyKey = isSection && children > 0 ? 'deletesectionconfirm' : 'deleteconfirm';
     try {
         await Notification.deleteCancelPromise(
-            getString(isSection ? 'deletesection' : 'deletepage', 'local_custompage'),
-            getString(bodyKey, 'local_custompage', {name, count: children}),
+            getString(isSection ? 'deletesection' : 'deletepage', 'local_lmslabspages'),
+            getString(bodyKey, 'local_lmslabspages', {name, count: children}),
             getString('delete', 'core'),
             {triggerElement: button}
         );
@@ -93,8 +93,8 @@ const confirmDelete = async(button) => {
     }
     // A delete button on the page being deleted (data-onpage="1") leaves for the manage screen; elsewhere the list reloads.
     const onThisPage = button.dataset.onpage === '1';
-    callAndReload('local_custompage_page_delete', {pageid: parseInt(button.dataset.id, 10)},
-        onThisPage ? M.cfg.wwwroot + '/local/custompage/index.php' : null);
+    callAndReload('local_lmslabspages_page_delete', {pageid: parseInt(button.dataset.id, 10)},
+        onThisPage ? M.cfg.wwwroot + '/local/lmslabspages/index.php' : null);
 };
 
 let initialised = false;
@@ -109,12 +109,12 @@ export const init = () => {
     initialised = true;
 
     document.addEventListener('click', e => {
-        const trigger = e.target.closest('[data-action^="local_custompage-"]');
+        const trigger = e.target.closest('[data-action^="local_lmslabspages-"]');
         if (!trigger) {
             return;
         }
         e.preventDefault();
-        const action = trigger.dataset.action.replace('local_custompage-', '');
+        const action = trigger.dataset.action.replace('local_lmslabspages-', '');
 
         if (action === 'new-section') {
             openForm(trigger, 'newsection', {type: 'section'}, url => {
@@ -129,7 +129,8 @@ export const init = () => {
                 window.location.reload();
             });
         } else if (action === 'move') {
-            const method = trigger.dataset.direction === 'up' ? 'local_custompage_page_move_up' : 'local_custompage_page_move_down';
+            const method = trigger.dataset.direction === 'up'
+                ? 'local_lmslabspages_page_move_up' : 'local_lmslabspages_page_move_down';
             callAndReload(method, {pageid: parseInt(trigger.dataset.id, 10)});
         } else if (action === 'delete') {
             confirmDelete(trigger);

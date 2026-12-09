@@ -17,17 +17,17 @@
 /**
  * LMS Labs licence check: the plugin works once it is unlocked for this site.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 /**
  * Checks with lms-labs.com that this site has unlocked the plugin, and unlocks it with credits when it can.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2026 LMS Labs
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,7 +35,7 @@ class unlock_verifier {
     /** @var string Plugin id on lms-labs.com. */
     const PLUGIN_ID = 'custompage';
     /** @var string Frankenstyle component, used for config. */
-    const COMPONENT = 'local_custompage';
+    const COMPONENT = 'local_lmslabspages';
     /** @var int Credits the one-time unlock costs (store price). */
     const CREDITS_REQUIRED = 50;
     /** @var string Verify endpoint. */
@@ -43,7 +43,7 @@ class unlock_verifier {
     /** @var string Unlock endpoint. */
     const UNLOCK_URL = 'https://lms-labs.com/api/plugin-unlock';
     /** @var string Cache key. */
-    const CACHE_KEY = 'local_custompage_unlocked';
+    const CACHE_KEY = 'local_lmslabspages_unlocked';
     /** @var int How long an unlocked result is cached, in seconds. */
     const CACHE_DURATION = DAYSECS;
     /** @var int How long a locked result is cached, so pages do not wait on the API every time. */

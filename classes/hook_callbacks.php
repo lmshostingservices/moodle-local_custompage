@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_custompage;
+namespace local_lmslabspages;
 
 /**
- * Hook callbacks for local_custompage.
+ * Hook callbacks for local_lmslabspages.
  *
  * Adds custom pages to the primary navigation and registers the custom page context level.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,20 +44,20 @@ class hook_callbacks {
             if (empty($pageids)) {
                 return;
             }
-            $hierarchy = \local_custompage\local\services\navigation::build_page_hierarchy($pageids);
-            \local_custompage\local\services\navigation::add_to_primary_navigation(
+            $hierarchy = \local_lmslabspages\local\services\navigation::build_page_hierarchy($pageids);
+            \local_lmslabspages\local\services\navigation::add_to_primary_navigation(
                 $hook->get_primaryview(),
                 $hierarchy
             );
         } catch (\Throwable $e) {
-            debugging('local_custompage: error adding navigation items: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            debugging('local_lmslabspages: error adding navigation items: ' . $e->getMessage(), DEBUG_DEVELOPER);
         }
     }
 
     /**
      * Register custom context class after Moodle configuration is loaded (Moodle 4.5+ hook).
      *
-     * On Moodle 4.4 the same registration is done by the legacy local_custompage_after_config() callback in lib.php.
+     * On Moodle 4.4 the same registration is done by the legacy local_lmslabspages_after_config() callback in lib.php.
      *
      * @param \core\hook\after_config $hook
      */
@@ -66,7 +66,7 @@ class hook_callbacks {
     }
 
     /**
-     * Register CONTEXT_CUSTOMPAGE with core.
+     * Register CONTEXT_LMSLABSPAGES with core.
      *
      * Core builds its context level list (context_helper) early in lib/setup.php, before after_config runs,
      * so the cached list must be reset after adding our level or it will not be recognised.
@@ -74,8 +74,8 @@ class hook_callbacks {
     public static function register_context_level(): void {
         global $CFG;
 
-        if (!defined('CONTEXT_CUSTOMPAGE')) {
-            define('CONTEXT_CUSTOMPAGE', 75);
+        if (!defined('CONTEXT_LMSLABSPAGES')) {
+            define('CONTEXT_LMSLABSPAGES', 76);
         }
 
         $levels = [];
@@ -85,11 +85,11 @@ class hook_callbacks {
                 : (unserialize_array((string) $CFG->custom_context_classes) ?: []);
         }
 
-        if (($levels[\CONTEXT_CUSTOMPAGE] ?? null) === custom_context\context_custompage::class) {
+        if (($levels[\CONTEXT_LMSLABSPAGES] ?? null) === custom_context\context_lmslabspages::class) {
             return;
         }
 
-        $levels[\CONTEXT_CUSTOMPAGE] = custom_context\context_custompage::class;
+        $levels[\CONTEXT_LMSLABSPAGES] = custom_context\context_lmslabspages::class;
         $CFG->custom_context_classes = $levels;
         \core\context_helper::reset_levels();
     }

@@ -16,15 +16,15 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\audiences;
+namespace local_lmslabspages\local\audiences;
 
-use local_custompage\local\models\audience;
+use local_lmslabspages\local\models\audience;
 use stdClass;
 
 /**
  * Audience type base class: decides which users belong to one audience of a page.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 David Matamoros <davidmc@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

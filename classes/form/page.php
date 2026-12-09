@@ -16,14 +16,14 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\form;
+namespace local_lmslabspages\form;
 
 use core_form\dynamic_form;
-use local_custompage\constants;
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\page as pagehelper;
-use local_custompage\local\models\page as page_model;
-use local_custompage\permission;
+use local_lmslabspages\constants;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\page as pagehelper;
+use local_lmslabspages\local\models\page as page_model;
+use local_lmslabspages\permission;
 use moodle_url;
 
 defined('MOODLE_INTERNAL') || die();
@@ -37,13 +37,13 @@ require_once($CFG->libdir . '/formslib.php');
  * A section only has the fields a section uses; a page only the fields a page uses. The type is chosen when the
  * item is created and does not change.
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class page extends dynamic_form {
     /** @var page_model|null|false Cached page being edited (false = not loaded yet). */
-    private $custompage = false;
+    private $lmslabspages = false;
 
     /**
      * The page being edited, or null when creating.
@@ -51,11 +51,11 @@ class page extends dynamic_form {
      * @return page_model|null
      */
     protected function get_custom_page(): ?page_model {
-        if ($this->custompage === false) {
+        if ($this->lmslabspages === false) {
             $id = $this->optional_param('id', 0, PARAM_INT);
-            $this->custompage = $id ? new page_model($id) : null;
+            $this->lmslabspages = $id ? new page_model($id) : null;
         }
-        return $this->custompage;
+        return $this->lmslabspages;
     }
 
     /**
@@ -127,17 +127,17 @@ class page extends dynamic_form {
      * @param \MoodleQuickForm $mform
      */
     public static function add_ownership_fields(\MoodleQuickForm $mform): void {
-        $mform->addElement('autocomplete', 'ownerid', get_string('owner', 'local_custompage'), [], [
+        $mform->addElement('autocomplete', 'ownerid', get_string('owner', 'local_lmslabspages'), [], [
             'ajax' => 'core_user/form_user_selector',
             'multiple' => false,
-            'noselectionstring' => get_string('noowner', 'local_custompage'),
+            'noselectionstring' => get_string('noowner', 'local_lmslabspages'),
             // A named callable rather than a closure: forms with repeating rows are cloned, and closures can't be.
             'valuehtmlcallback' => [self::class, 'owner_label'],
         ]);
         $mform->setType('ownerid', PARAM_INT);
-        $mform->addHelpButton('ownerid', 'owner', 'local_custompage');
-        $mform->addElement('date_selector', 'reviewby', get_string('reviewby', 'local_custompage'), ['optional' => true]);
-        $mform->addHelpButton('reviewby', 'reviewby', 'local_custompage');
+        $mform->addHelpButton('ownerid', 'owner', 'local_lmslabspages');
+        $mform->addElement('date_selector', 'reviewby', get_string('reviewby', 'local_lmslabspages'), ['optional' => true]);
+        $mform->addHelpButton('reviewby', 'reviewby', 'local_lmslabspages');
     }
 
     /**
@@ -165,36 +165,36 @@ class page extends dynamic_form {
         bool $existing,
         bool $hubrequires = false
     ): void {
-        $mform->addElement('header', 'ackheader', get_string('ack_header', 'local_custompage'));
+        $mform->addElement('header', 'ackheader', get_string('ack_header', 'local_lmslabspages'));
         if ($kind === 'hub') {
             $mform->addElement(
                 'advcheckbox',
                 'requireack',
-                get_string('ack_require', 'local_custompage'),
-                get_string('ack_require_hub', 'local_custompage')
+                get_string('ack_require', 'local_lmslabspages'),
+                get_string('ack_require_hub', 'local_lmslabspages')
             );
-            $mform->addHelpButton('requireack', 'ack_require', 'local_custompage');
+            $mform->addHelpButton('requireack', 'ack_require', 'local_lmslabspages');
             return;
         }
         if ($hubrequires) {
             $mform->addElement(
                 'static',
                 'ackbyhub',
-                get_string('ack_require', 'local_custompage'),
-                get_string('ack_require_byhub', 'local_custompage')
+                get_string('ack_require', 'local_lmslabspages'),
+                get_string('ack_require_byhub', 'local_lmslabspages')
             );
         } else {
             $mform->addElement(
                 'advcheckbox',
                 'requireack',
-                get_string('ack_require', 'local_custompage'),
-                get_string('ack_require_page', 'local_custompage')
+                get_string('ack_require', 'local_lmslabspages'),
+                get_string('ack_require_page', 'local_lmslabspages')
             );
-            $mform->addHelpButton('requireack', 'ack_require', 'local_custompage');
+            $mform->addHelpButton('requireack', 'ack_require', 'local_lmslabspages');
         }
         if ($existing) {
-            $mform->addElement('advcheckbox', 'askagain', '', get_string('ack_askagain', 'local_custompage'));
-            $mform->addHelpButton('askagain', 'ack_askagain', 'local_custompage');
+            $mform->addElement('advcheckbox', 'askagain', '', get_string('ack_askagain', 'local_lmslabspages'));
+            $mform->addHelpButton('askagain', 'ack_askagain', 'local_lmslabspages');
             if (!$hubrequires) {
                 $mform->hideIf('askagain', 'requireack', 'notchecked');
             }
@@ -269,8 +269,8 @@ class page extends dynamic_form {
      */
     protected function section_options(): array {
         global $DB;
-        $options = [0 => get_string('nosection', 'local_custompage')];
-        foreach ($DB->get_records('local_custompages', ['iscontainer' => 1], 'sortthread') as $record) {
+        $options = [0 => get_string('nosection', 'local_lmslabspages')];
+        foreach ($DB->get_records('local_lmslabspages', ['iscontainer' => 1], 'sortthread') as $record) {
             $options[$record->id] = (new page_model(0, $record))->get_formatted_name();
         }
         return $options;
@@ -290,52 +290,52 @@ class page extends dynamic_form {
         $mform->setType('type', PARAM_ALPHA);
 
         // Design: start from an HTML file (for example one made with ChatGPT) and/or edit the page's own CSS.
-        $mform->addElement('header', 'designheader', get_string('design', 'local_custompage'));
+        $mform->addElement('header', 'designheader', get_string('design', 'local_lmslabspages'));
         $mform->setExpanded('designheader', !$this->get_custom_page());
-        $prompturl = new moodle_url('/local/custompage/prompt.php');
-        $mform->addElement('static', 'designintro', '', get_string('design_desc', 'local_custompage', $prompturl->out(false)));
+        $prompturl = new moodle_url('/local/lmslabspages/prompt.php');
+        $mform->addElement('static', 'designintro', '', get_string('design_desc', 'local_lmslabspages', $prompturl->out(false)));
         $mform->addElement(
             'filepicker',
             'designfile',
-            get_string('designfile', 'local_custompage'),
+            get_string('designfile', 'local_lmslabspages'),
             null,
             self::design_file_options()
         );
-        $mform->addHelpButton('designfile', 'designfile', 'local_custompage');
+        $mform->addHelpButton('designfile', 'designfile', 'local_lmslabspages');
         $mform->addElement(
             'textarea',
             'designcss',
-            get_string('designcss', 'local_custompage'),
+            get_string('designcss', 'local_lmslabspages'),
             ['rows' => 8, 'cols' => 60, 'class' => 'text-monospace', 'spellcheck' => 'false']
         );
         $mform->setType('designcss', PARAM_RAW); // Pipeline-ignore: PARAM_RAW — CSS, only used after scoping by the SCSS compiler.
-        $mform->addHelpButton('designcss', 'designcss', 'local_custompage');
+        $mform->addHelpButton('designcss', 'designcss', 'local_lmslabspages');
 
         // Basics.
-        $mform->addElement('header', 'basicsheader', get_string('pagesettings', 'local_custompage'));
+        $mform->addElement('header', 'basicsheader', get_string('pagesettings', 'local_lmslabspages'));
         $mform->setExpanded('basicsheader', true);
-        $mform->addElement('text', 'name', get_string('pagename', 'local_custompage'), ['size' => 50, 'maxlength' => 255]);
+        $mform->addElement('text', 'name', get_string('pagename', 'local_lmslabspages'), ['size' => 50, 'maxlength' => 255]);
         $mform->setType('name', PARAM_TEXT);
         $mform->addRule('name', null, 'required', null, 'client');
         $mform->addRule('name', get_string('maximumchars', '', 255), 'maxlength', 255, 'client');
 
         if (!$issection) {
-            $mform->addElement('select', 'parent', get_string('section', 'local_custompage'), $this->section_options());
+            $mform->addElement('select', 'parent', get_string('section', 'local_lmslabspages'), $this->section_options());
             $mform->setType('parent', PARAM_INT);
-            $mform->addHelpButton('parent', 'section', 'local_custompage');
+            $mform->addHelpButton('parent', 'section', 'local_lmslabspages');
             $mform->setDefault('parent', $this->optional_param('parent', 0, PARAM_INT));
         }
 
         $mform->addElement(
             'advcheckbox',
             'showinprimarynav',
-            get_string('showinprimarynav', 'local_custompage'),
-            get_string('showinprimarynav_desc', 'local_custompage')
+            get_string('showinprimarynav', 'local_lmslabspages'),
+            get_string('showinprimarynav_desc', 'local_lmslabspages')
         );
-        $mform->addHelpButton('showinprimarynav', 'showinprimarynav', 'local_custompage');
-        $mform->addElement('text', 'title', get_string('menulabel', 'local_custompage'), ['size' => 30, 'maxlength' => 255]);
+        $mform->addHelpButton('showinprimarynav', 'showinprimarynav', 'local_lmslabspages');
+        $mform->addElement('text', 'title', get_string('menulabel', 'local_lmslabspages'), ['size' => 30, 'maxlength' => 255]);
         $mform->setType('title', PARAM_TEXT);
-        $mform->addHelpButton('title', 'menulabel', 'local_custompage');
+        $mform->addHelpButton('title', 'menulabel', 'local_lmslabspages');
         $mform->hideIf('title', 'showinprimarynav', 'notchecked');
         if (!$issection) {
             // Pages inside a section appear in the section's dropdown, not directly in the menu.
@@ -344,89 +344,93 @@ class page extends dynamic_form {
         }
 
         // Content.
-        $mform->addElement('header', 'contentheader', get_string($issection ? 'sectionintro' : 'pagecontent', 'local_custompage'));
+        $mform->addElement(
+            'header',
+            'contentheader',
+            get_string($issection ? 'sectionintro' : 'pagecontent', 'local_lmslabspages')
+        );
         $mform->setExpanded('contentheader', true);
         $mform->addElement(
             'editor',
             'content_editor',
-            get_string($issection ? 'sectionintro' : 'pagecontent', 'local_custompage'),
+            get_string($issection ? 'sectionintro' : 'pagecontent', 'local_lmslabspages'),
             ['rows' => 12],
             self::content_editor_options($context)
         );
         $mform->setType('content_editor', PARAM_RAW); // Pipeline-ignore: PARAM_RAW — editor HTML, cleaned on save and output.
-        $mform->addHelpButton('content_editor', $issection ? 'sectionintro' : 'pagecontent', 'local_custompage');
+        $mform->addHelpButton('content_editor', $issection ? 'sectionintro' : 'pagecontent', 'local_lmslabspages');
 
         if (!$issection) {
             $mform->addElement(
                 'filemanager',
                 'documents',
-                get_string('documents', 'local_custompage'),
+                get_string('documents', 'local_lmslabspages'),
                 null,
                 self::documents_options()
             );
-            $mform->addHelpButton('documents', 'documents', 'local_custompage');
+            $mform->addHelpButton('documents', 'documents', 'local_lmslabspages');
 
             // Card shown in the section.
-            $mform->addElement('header', 'cardheader', get_string('cardsettings', 'local_custompage'));
-            $mform->addElement('static', 'cardnote', '', get_string('cardsettings_desc', 'local_custompage'));
+            $mform->addElement('header', 'cardheader', get_string('cardsettings', 'local_lmslabspages'));
+            $mform->addElement('static', 'cardnote', '', get_string('cardsettings_desc', 'local_lmslabspages'));
             $mform->addElement(
                 'textarea',
                 'cardsummary',
-                get_string('cardsummary', 'local_custompage'),
+                get_string('cardsummary', 'local_lmslabspages'),
                 ['rows' => 3, 'maxlength' => 400]
             );
             $mform->setType('cardsummary', PARAM_TEXT);
-            $mform->addHelpButton('cardsummary', 'cardsummary', 'local_custompage');
+            $mform->addHelpButton('cardsummary', 'cardsummary', 'local_lmslabspages');
             $mform->addElement(
                 'filemanager',
                 'cardimage',
-                get_string('cardimage', 'local_custompage'),
+                get_string('cardimage', 'local_lmslabspages'),
                 null,
                 self::card_image_options()
             );
-            $mform->addHelpButton('cardimage', 'cardimage', 'local_custompage');
+            $mform->addHelpButton('cardimage', 'cardimage', 'local_lmslabspages');
         }
 
         // Who can see it.
-        $mform->addElement('header', 'ownershipheader', get_string('ownership', 'local_custompage'));
+        $mform->addElement('header', 'ownershipheader', get_string('ownership', 'local_lmslabspages'));
         self::add_ownership_fields($mform);
 
         // Read confirmation and standards (pages only).
         if (!$issection) {
             $existing = $this->get_custom_page();
             $hubrequires = $existing && $existing->get('parent')
-                && (bool) $GLOBALS['DB']->get_field('local_custompages', 'requireack', ['id' => $existing->get('parent')]);
+                && (bool) $GLOBALS['DB']->get_field('local_lmslabspages', 'requireack', ['id' => $existing->get('parent')]);
             self::add_confirmation_fields($mform, 'page', (bool) $existing, $hubrequires);
-            \local_custompage\local\helpers\standards::add_form_fields(
+            \local_lmslabspages\local\helpers\standards::add_form_fields(
                 $this,
                 $mform,
-                $existing ? count(\local_custompage\local\helpers\standards::get_for_page((int) $existing->get('id'))) : 0
+                $existing ? count(\local_lmslabspages\local\helpers\standards::get_for_page((int) $existing->get('id'))) : 0
             );
         }
 
-        $mform->addElement('header', 'audienceheader', get_string('whocansee', 'local_custompage'));
+        $mform->addElement('header', 'audienceheader', get_string('whocansee', 'local_lmslabspages'));
         $mform->setExpanded('audienceheader', true);
-        $mform->addElement('static', 'managersnote', '', get_string('whocansee_desc', 'local_custompage'));
+        $mform->addElement('static', 'managersnote', '', get_string('whocansee_desc', 'local_lmslabspages'));
         if (!$issection) {
-            $mform->addElement('select', 'audiencemode', get_string('audiencemode', 'local_custompage'), [
-                constants::AUDIENCE_INHERIT => get_string('audiencemode_inherit', 'local_custompage'),
-                constants::AUDIENCE_OWN => get_string('audiencemode_own', 'local_custompage'),
+            $mform->addElement('select', 'audiencemode', get_string('audiencemode', 'local_lmslabspages'), [
+                constants::AUDIENCE_INHERIT => get_string('audiencemode_inherit', 'local_lmslabspages'),
+                constants::AUDIENCE_OWN => get_string('audiencemode_own', 'local_lmslabspages'),
             ]);
             $mform->setType('audiencemode', PARAM_INT);
             $mform->hideIf('audiencemode', 'parent', 'eq', 0);
         }
-        $mform->addElement('advcheckbox', 'aud_allusers', '', get_string('audience_allusers', 'local_custompage'));
-        $mform->addElement('advcheckbox', 'aud_guests', '', get_string('audience_guests_long', 'local_custompage'));
-        $roles = \local_custompage\local\helpers\audience::selectable_roles();
+        $mform->addElement('advcheckbox', 'aud_allusers', '', get_string('audience_allusers', 'local_lmslabspages'));
+        $mform->addElement('advcheckbox', 'aud_guests', '', get_string('audience_guests_long', 'local_lmslabspages'));
+        $roles = \local_lmslabspages\local\helpers\audience::selectable_roles();
         $mform->addElement(
             'autocomplete',
             'aud_roles',
-            get_string('audience_rolesname', 'local_custompage'),
+            get_string('audience_rolesname', 'local_lmslabspages'),
             $roles,
             ['multiple' => true, 'noselectionstring' => get_string('none')]
         );
-        $mform->addHelpButton('aud_roles', 'audience_rolesname', 'local_custompage');
-        $mform->addElement('autocomplete', 'aud_users', get_string('audience_usersname', 'local_custompage'), [], [
+        $mform->addHelpButton('aud_roles', 'audience_rolesname', 'local_lmslabspages');
+        $mform->addElement('autocomplete', 'aud_users', get_string('audience_usersname', 'local_lmslabspages'), [], [
             'ajax' => 'core_user/form_user_selector',
             'multiple' => true,
             'noselectionstring' => get_string('none'),
@@ -439,7 +443,7 @@ class page extends dynamic_form {
             }
             // A page outside a section always has its own audience: keep "Choose who can see this page" selected.
             global $PAGE;
-            $PAGE->requires->js_call_amd('local_custompage/pageform', 'init');
+            $PAGE->requires->js_call_amd('local_lmslabspages/pageform', 'init');
         }
     }
 
@@ -456,16 +460,16 @@ class page extends dynamic_form {
         if (trim((string) ($data['name'] ?? '')) === '') {
             $errors['name'] = get_string('required');
         }
-        if (!empty($data['parent']) && !$DB->record_exists('local_custompages', ['id' => $data['parent'], 'iscontainer' => 1])) {
-            $errors['parent'] = get_string('invalidsection', 'local_custompage');
+        if (!empty($data['parent']) && !$DB->record_exists('local_lmslabspages', ['id' => $data['parent'], 'iscontainer' => 1])) {
+            $errors['parent'] = get_string('invalidsection', 'local_lmslabspages');
         }
         // Check the design CSS (from the textarea, or the uploaded file which replaces it) can be used.
         $css = (string) ($data['designcss'] ?? '');
         if ($file = self::get_draft_file((int) ($data['designfile'] ?? 0))) {
-            [$css] = \local_custompage\local\helpers\design::import_html($file->get_content());
+            [$css] = \local_lmslabspages\local\helpers\design::import_html($file->get_content());
         }
         try {
-            \local_custompage\local\helpers\design::scope_css($css, 0);
+            \local_lmslabspages\local\helpers\design::scope_css($css, 0);
         } catch (\moodle_exception $e) {
             $errors[!empty($file) ? 'designfile' : 'designcss'] = $e->getMessage();
         }
@@ -502,7 +506,7 @@ class page extends dynamic_form {
             $data->aud_users = $selection->users;
             $data = (object) array_merge(
                 (array) $data,
-                \local_custompage\local\helpers\standards::form_data((int) $page->get('id'))
+                \local_lmslabspages\local\helpers\standards::form_data((int) $page->get('id'))
             );
         }
 
@@ -511,7 +515,7 @@ class page extends dynamic_form {
             'content',
             self::content_editor_options($context),
             $context,
-            'local_custompage',
+            'local_lmslabspages',
             'content',
             0
         );
@@ -519,7 +523,7 @@ class page extends dynamic_form {
         if (!$this->is_section()) {
             foreach (['documents' => self::documents_options(), 'cardimage' => self::card_image_options()] as $area => $options) {
                 $draftid = file_get_submitted_draft_itemid($area);
-                file_prepare_draft_area($draftid, $page ? $context->id : null, 'local_custompage', $area, 0, $options);
+                file_prepare_draft_area($draftid, $page ? $context->id : null, 'local_lmslabspages', $area, 0, $options);
                 $data->$area = $draftid;
             }
         }
@@ -546,7 +550,7 @@ class page extends dynamic_form {
      */
     protected function get_page_url_for_dynamic_submission(): moodle_url {
         $page = $this->get_custom_page();
-        return $page ? $page->get_url() : new moodle_url('/local/custompage/index.php');
+        return $page ? $page->get_url() : new moodle_url('/local/lmslabspages/index.php');
     }
 
     /**

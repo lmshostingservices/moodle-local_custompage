@@ -16,26 +16,26 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\models;
+namespace local_lmslabspages\local\models;
 
 use advanced_testcase;
 use coding_exception;
 use context_system;
-use local_custompage\constants;
-use local_custompage\event\custompage_created;
-use local_custompage\event\custompage_updated;
-use local_custompage\event\custompage_deleted;
-use local_custompage\local\helpers\page as page_helper;
+use local_lmslabspages\constants;
+use local_lmslabspages\event\lmslabspages_created;
+use local_lmslabspages\event\lmslabspages_updated;
+use local_lmslabspages\event\lmslabspages_deleted;
+use local_lmslabspages\local\helpers\page as page_helper;
 use stdClass;
 
 /**
  * Unit tests for page model.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_custompage\local\models\page
- * @group      local_custompage
+ * @covers     \local_lmslabspages\local\models\page
+ * @group      local_lmslabspages
  */
 final class page_test extends advanced_testcase {
     /**
@@ -253,7 +253,7 @@ final class page_test extends advanced_testcase {
         $page->create();
 
         $url = $page->get_url();
-        $expectedurl = new \moodle_url('/local/custompage/view.php', ['id' => $page->get('id')]);
+        $expectedurl = new \moodle_url('/local/lmslabspages/view.php', ['id' => $page->get('id')]);
 
         $this->assertEquals($expectedurl->out(), $url->out());
     }
@@ -322,7 +322,7 @@ final class page_test extends advanced_testcase {
         $sink->close();
 
         $this->assertCount(1, $events);
-        $this->assertInstanceOf(custompage_created::class, $events[0]);
+        $this->assertInstanceOf(lmslabspages_created::class, $events[0]);
     }
 
     /**
@@ -346,7 +346,7 @@ final class page_test extends advanced_testcase {
         $sink->close();
 
         $this->assertCount(1, $events);
-        $this->assertInstanceOf(custompage_updated::class, $events[0]);
+        $this->assertInstanceOf(lmslabspages_updated::class, $events[0]);
     }
 
     /**
@@ -369,7 +369,7 @@ final class page_test extends advanced_testcase {
         $sink->close();
 
         $this->assertCount(1, $events);
-        $this->assertInstanceOf(custompage_deleted::class, $events[0]);
+        $this->assertInstanceOf(lmslabspages_deleted::class, $events[0]);
     }
 
     /**

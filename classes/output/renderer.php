@@ -16,22 +16,22 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\output;
+namespace local_lmslabspages\output;
 
-use local_custompage\local\helpers\acknowledge;
-use local_custompage\local\helpers\audience;
-use local_custompage\local\helpers\feedback;
-use local_custompage\local\helpers\reader;
-use local_custompage\local\helpers\standards;
-use local_custompage\local\models\page;
-use local_custompage\permission;
+use local_lmslabspages\local\helpers\acknowledge;
+use local_lmslabspages\local\helpers\audience;
+use local_lmslabspages\local\helpers\feedback;
+use local_lmslabspages\local\helpers\reader;
+use local_lmslabspages\local\helpers\standards;
+use local_lmslabspages\local\models\page;
+use local_lmslabspages\permission;
 use moodle_url;
 use plugin_renderer_base;
 
 /**
  * Renderer for custom pages: the page itself, a section's cards, and the management list.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -47,14 +47,15 @@ class renderer extends plugin_renderer_base {
             return '';
         }
         $hubid = $page->is_container() ? (int) $page->get('id') : 0;
-        return $this->render_from_template('local_custompage/page_actions', [
+        return $this->render_from_template('local_lmslabspages/page_actions', [
             'id' => $page->get('id'),
             'issection' => (bool) $hubid,
-            'edithuburl' => $hubid ? (new moodle_url('/local/custompage/wizard.php', ['id' => $hubid, 'step' => 1]))->out(false)
+            'edithuburl' => $hubid ? (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hubid, 'step' => 1]))->out(false)
                 : null,
-            'addresourceurl' => $hubid ? (new moodle_url('/local/custompage/wizard.php', ['id' => $hubid, 'step' => 2]))->out(false)
+            'addresourceurl' => $hubid
+                ? (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hubid, 'step' => 2]))->out(false)
                 : null,
-            'manageurl' => (new moodle_url('/local/custompage/index.php'))->out(false),
+            'manageurl' => (new moodle_url('/local/lmslabspages/index.php'))->out(false),
         ]);
     }
 
@@ -96,7 +97,7 @@ class renderer extends plugin_renderer_base {
             ];
         }
         $content = $page->get_formatted_content();
-        return $this->render_from_template('local_custompage/page_body', $this->design_context($page) + [
+        return $this->render_from_template('local_lmslabspages/page_body', $this->design_context($page) + [
             'content' => $content,
             'hascontent' => $content !== '',
             'documents' => $documents,
@@ -115,7 +116,7 @@ class renderer extends plugin_renderer_base {
     public function home(): string {
         global $DB;
         $visible = permission::visible_page_ids();
-        $records = $visible ? $DB->get_records_list('local_custompages', 'id', $visible, 'sortthread') : [];
+        $records = $visible ? $DB->get_records_list('local_lmslabspages', 'id', $visible, 'sortthread') : [];
         $children = [];
         foreach ($records as $record) {
             if (!empty($record->parent)) {
@@ -169,17 +170,17 @@ class renderer extends plugin_renderer_base {
             ];
         }
 
-        $intro = (string) get_config('local_custompage', 'homeintro');
+        $intro = (string) get_config('local_lmslabspages', 'homeintro');
         global $USER;
         $todo = [];
         if (isloggedin() && !isguestuser()) {
             foreach (acknowledge::to_confirm((int) $USER->id) as $record) {
                 $todo[] = ['name' => format_string($record->name),
                     'hub' => $record->hubname !== null ? format_string($record->hubname) : '',
-                    'url' => (new moodle_url('/local/custompage/view.php', ['id' => $record->id]))->out(false)];
+                    'url' => (new moodle_url('/local/lmslabspages/view.php', ['id' => $record->id]))->out(false)];
             }
         }
-        return $this->render_from_template('local_custompage/home', [
+        return $this->render_from_template('local_lmslabspages/home', [
             'uniqid' => \html_writer::random_id('lcp'),
             'todo' => $todo,
             'hastodo' => !empty($todo),
@@ -194,7 +195,7 @@ class renderer extends plugin_renderer_base {
             'hasrecent' => count($leaves) > 1,
             'isempty' => !$hubs && !$pages,
             'canmanage' => permission::can_manage(),
-            'manageurl' => (new moodle_url('/local/custompage/index.php'))->out(false),
+            'manageurl' => (new moodle_url('/local/lmslabspages/index.php'))->out(false),
             'showfilter' => count($hubs) + count($pages) >= 4,
         ]);
     }
@@ -241,8 +242,8 @@ class renderer extends plugin_renderer_base {
                 'iscurrent' => $state === acknowledge::CURRENT,
                 'isoutdated' => $state === acknowledge::OUTDATED,
                 'isnone' => $state === acknowledge::NONE,
-                'confirmedtext' => $latest ? get_string('ack_done', 'local_custompage', $when) : '',
-                'outdatedtext' => $latest ? get_string('ack_outdated', 'local_custompage', $when) : '',
+                'confirmedtext' => $latest ? get_string('ack_done', 'local_lmslabspages', $when) : '',
+                'outdatedtext' => $latest ? get_string('ack_outdated', 'local_lmslabspages', $when) : '',
             ];
         }
         $standards = array_map(
@@ -250,7 +251,7 @@ class renderer extends plugin_renderer_base {
             standards::get_for_page((int) $page->get('id'))
         );
 
-        return $this->render_from_template('local_custompage/reader', [
+        return $this->render_from_template('local_lmslabspages/reader', [
             'uniqid' => \html_writer::random_id('lcp'),
             'look' => $hub ? ((string) $hub->get('look') ?: 'classic') : 'classic',
             'name' => $page->get_formatted_name(),
@@ -329,7 +330,7 @@ class renderer extends plugin_renderer_base {
         $intro = $section->get_formatted_content();
         $look = (string) ($section->get('look') ?: 'classic');
         $summary = $section->get_formatted_card_summary();
-        return $this->render_from_template('local_custompage/section_body', $this->design_context($section) + [
+        return $this->render_from_template('local_lmslabspages/section_body', $this->design_context($section) + [
             'intro' => $intro,
             'hasintro' => $intro !== '',
             'look' => $look,
@@ -357,7 +358,7 @@ class renderer extends plugin_renderer_base {
      */
     public function manage_list(): string {
         global $DB;
-        $records = $DB->get_records('local_custompages', null, 'sortthread');
+        $records = $DB->get_records('local_lmslabspages', null, 'sortthread');
         $byparent = [];
         foreach ($records as $record) {
             $byparent[(int) $record->parent][] = $record;
@@ -375,11 +376,11 @@ class renderer extends plugin_renderer_base {
                 'step' => $page->is_container() ? 1 : 2,
                 'resource' => $page->is_container() ? 0 : $record->id,
             ];
-            $wizard = $hubid ? new moodle_url('/local/custompage/wizard.php', $wizardparams) : null;
+            $wizard = $hubid ? new moodle_url('/local/lmslabspages/wizard.php', $wizardparams) : null;
             return [
                 'id' => $record->id,
                 'editurl' => $wizard ? $wizard->out(false) : null,
-                'addurl' => $page->is_container() ? (new moodle_url('/local/custompage/wizard.php', ['id' => $record->id,
+                'addurl' => $page->is_container() ? (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $record->id,
                     'step' => 2]))->out(false) : null,
                 'name' => $page->get_formatted_name(),
                 'plainname' => reader::plain_text($page->get_formatted_name()),
@@ -391,18 +392,18 @@ class renderer extends plugin_renderer_base {
                 'overdue' => reader::review_overdue($page),
                 'reviewdate' => $record->reviewby
                     ? userdate((int) $record->reviewby, get_string('strftimedate', 'langconfig')) : '',
-                'feedback' => $answers ? get_string('feedback_summary', 'local_custompage', $answers) : '',
+                'feedback' => $answers ? get_string('feedback_summary', 'local_lmslabspages', $answers) : '',
                 'acktext' => isset($acks[(int) $record->id]) ? get_string(
                     'ack_manage_summary',
-                    'local_custompage',
+                    'local_lmslabspages',
                     ['current' => $acks[(int) $record->id][acknowledge::CURRENT], 'total' => $acks[(int) $record->id]['total']]
                 ) : '',
                 'ackurl' => isset($acks[(int) $record->id]) ? (new moodle_url(
-                    '/local/custompage/confirmations.php',
+                    '/local/lmslabspages/confirmations.php',
                     ['doc' => $record->id]
                 ))->out(false) : null,
                 'ackhub' => $page->is_container() && !empty($record->requireack),
-                'feedbackurl' => $answers ? (new moodle_url('/local/custompage/feedback.php', ['id' => $record->id]))->out(false)
+                'feedbackurl' => $answers ? (new moodle_url('/local/lmslabspages/feedback.php', ['id' => $record->id]))->out(false)
                     : null,
                 'canmoveup' => !$first,
                 'canmovedown' => !$last,
@@ -434,14 +435,14 @@ class renderer extends plugin_renderer_base {
             }
         }
 
-        return $this->render_from_template('local_custompage/manage_list', [
-            'createhuburl' => (new moodle_url('/local/custompage/wizard.php'))->out(false),
-            'prompturl' => (new moodle_url('/local/custompage/prompt.php'))->out(false),
+        return $this->render_from_template('local_lmslabspages/manage_list', [
+            'createhuburl' => (new moodle_url('/local/lmslabspages/wizard.php'))->out(false),
+            'prompturl' => (new moodle_url('/local/lmslabspages/prompt.php'))->out(false),
             'settingsurl' => has_capability('moodle/site:config', \core\context\system::instance())
-                ? (new moodle_url('/admin/settings.php', ['section' => 'local_custompage']))->out(false) : null,
-            'homeurl' => (new moodle_url('/local/custompage/home.php'))->out(false),
-            'confirmationsurl' => has_capability('local/custompage:viewconfirmations', \core\context\system::instance())
-                ? (new moodle_url('/local/custompage/confirmations.php'))->out(false) : null,
+                ? (new moodle_url('/admin/settings.php', ['section' => 'local_lmslabspages']))->out(false) : null,
+            'homeurl' => (new moodle_url('/local/lmslabspages/home.php'))->out(false),
+            'confirmationsurl' => has_capability('local/lmslabspages:viewconfirmations', \core\context\system::instance())
+                ? (new moodle_url('/local/lmslabspages/confirmations.php'))->out(false) : null,
             'rows' => $rows,
             'hasitems' => !empty($items),
         ]);
@@ -455,7 +456,7 @@ class renderer extends plugin_renderer_base {
      */
     private function design_context(page $page): array {
         return [
-            'scopeclass' => \local_custompage\local\helpers\design::scope_class((int) $page->get('id')),
+            'scopeclass' => \local_lmslabspages\local\helpers\design::scope_class((int) $page->get('id')),
             'designcss' => (string) $page->get('designcsscompiled'),
         ];
     }
@@ -472,15 +473,15 @@ class renderer extends plugin_renderer_base {
         foreach ([1 => 'step_details', 2 => 'step_resources', 3 => 'step_look'] as $number => $key) {
             $steps[] = [
                 'number' => $number,
-                'label' => get_string($key, 'local_custompage'),
+                'label' => get_string($key, 'local_lmslabspages'),
                 'current' => $number === $current,
                 'done' => $number < $current,
                 'url' => $hub && $number !== $current
-                    ? (new moodle_url('/local/custompage/wizard.php', ['id' => $hub->get('id'), 'step' => $number]))->out(false)
+                    ? (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hub->get('id'), 'step' => $number]))->out(false)
                     : null,
             ];
         }
-        return $this->render_from_template('local_custompage/wizard_steps', ['steps' => $steps]);
+        return $this->render_from_template('local_lmslabspages/wizard_steps', ['steps' => $steps]);
     }
 
     /**
@@ -500,17 +501,17 @@ class renderer extends plugin_renderer_base {
                 'name' => $child->get_formatted_name(),
                 'plainname' => reader::plain_text($child->get_formatted_name()),
                 'summary' => $child->get_formatted_card_summary(),
-                'files' => $files ? get_string('nfiles', 'local_custompage', $files) : '',
+                'files' => $files ? get_string('nfiles', 'local_lmslabspages', $files) : '',
                 'viewurl' => $child->get_url()->out(false),
-                'editurl' => (new moodle_url('/local/custompage/wizard.php', ['id' => $hub->get('id'), 'step' => 2,
+                'editurl' => (new moodle_url('/local/lmslabspages/wizard.php', ['id' => $hub->get('id'), 'step' => 2,
                     'resource' => $child->get('id')]))->out(false),
                 'editing' => (int) $child->get('id') === $editingid,
                 'canmoveup' => $i > 0,
                 'canmovedown' => $i < count($children) - 1,
-                'audience' => $child->inherits_audience() ? '' : \local_custompage\local\helpers\audience::describe($child),
+                'audience' => $child->inherits_audience() ? '' : \local_lmslabspages\local\helpers\audience::describe($child),
             ];
         }
-        return $this->render_from_template('local_custompage/hub_resources', [
+        return $this->render_from_template('local_lmslabspages/hub_resources', [
             'rows' => $rows,
             'hasrows' => !empty($rows),
         ]);

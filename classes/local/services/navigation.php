@@ -16,16 +16,16 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\services;
+namespace local_lmslabspages\local\services;
 
 use coding_exception;
-use local_custompage\local\models\page as page_model;
+use local_lmslabspages\local\models\page as page_model;
 use stdClass;
 
 /**
- * Navigation-related helpers for local_custompage.
+ * Navigation-related helpers for local_lmslabspages.
  *
- * @package    local_custompage
+ * @package    local_lmslabspages
  * @copyright  2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -46,7 +46,7 @@ class navigation {
         [$insql, $params] = $DB->get_in_or_equal($pageids);
         // Runs on every Moodle page: leave out the page text and design columns.
         $fields = 'id, name, title, contextid, parent, depth, path, sortthread, iscontainer, showinprimarynav, audiencemode, look';
-        $pages = $DB->get_records_select('local_custompages', "id $insql", $params, 'parent ASC, sortthread ASC', $fields);
+        $pages = $DB->get_records_select('local_lmslabspages', "id $insql", $params, 'parent ASC, sortthread ASC', $fields);
 
         $hierarchy = [];
         $pagesbyparent = [];
@@ -100,12 +100,12 @@ class navigation {
      */
     public static function show_home_link(): bool {
         global $USER;
-        $roles = array_filter(array_map('intval', explode(',', (string) get_config('local_custompage', 'homemenuroles'))));
-        if (!$roles || is_siteadmin() || \local_custompage\permission::can_manage()) {
+        $roles = array_filter(array_map('intval', explode(',', (string) get_config('local_lmslabspages', 'homemenuroles'))));
+        if (!$roles || is_siteadmin() || \local_lmslabspages\permission::can_manage()) {
             return true;
         }
         return isloggedin() && !isguestuser()
-            && \local_custompage\local\helpers\audience::user_has_any_role((int) $USER->id, $roles);
+            && \local_lmslabspages\local\helpers\audience::user_has_any_role((int) $USER->id, $roles);
     }
 
     /**
@@ -118,14 +118,14 @@ class navigation {
      * @param array $hierarchy As returned by build_page_hierarchy()
      */
     public static function add_to_primary_navigation(\core\navigation\views\primary $primary, array $hierarchy): void {
-        if ($hierarchy && get_config('local_custompage', 'homeinmenu') && self::show_home_link()) {
+        if ($hierarchy && get_config('local_lmslabspages', 'homeinmenu') && self::show_home_link()) {
             // The intranet home, for anyone who can open at least one page.
             $primary->add(
-                \local_custompage\local\helpers\reader::home_label(),
-                new \moodle_url('/local/custompage/home.php'),
+                \local_lmslabspages\local\helpers\reader::home_label(),
+                new \moodle_url('/local/lmslabspages/home.php'),
                 \navigation_node::TYPE_CUSTOM,
                 null,
-                'local_custompage_home'
+                'local_lmslabspages_home'
             );
         }
         foreach ($hierarchy as $node) {
@@ -135,11 +135,11 @@ class navigation {
             }
 
             $page = new page_model(0, $record);
-            $url = new \moodle_url('/local/custompage/view.php', ['id' => $record->id]);
+            $url = new \moodle_url('/local/lmslabspages/view.php', ['id' => $record->id]);
             $text = self::nav_text($page);
 
             if (!$page->is_container()) {
-                $primary->add($text, $url, \navigation_node::TYPE_CUSTOM, null, 'local_custompage_' . $record->id);
+                $primary->add($text, $url, \navigation_node::TYPE_CUSTOM, null, 'local_lmslabspages_' . $record->id);
                 continue;
             }
 
@@ -147,22 +147,22 @@ class navigation {
                 continue;
             }
 
-            $parentnode = $primary->add($text, $url, \navigation_node::TYPE_CUSTOM, null, 'local_custompage_' . $record->id);
+            $parentnode = $primary->add($text, $url, \navigation_node::TYPE_CUSTOM, null, 'local_lmslabspages_' . $record->id);
             $parentnode->add(
-                get_string('overview', 'local_custompage'),
+                get_string('overview', 'local_lmslabspages'),
                 $url,
                 \navigation_node::TYPE_CUSTOM,
                 null,
-                'local_custompage_' . $record->id . '_overview'
+                'local_lmslabspages_' . $record->id . '_overview'
             );
             foreach ($node['children'] as $childnode) {
                 $child = new page_model(0, $childnode['page']);
                 $parentnode->add(
                     self::nav_text($child),
-                    new \moodle_url('/local/custompage/view.php', ['id' => $childnode['page']->id]),
+                    new \moodle_url('/local/lmslabspages/view.php', ['id' => $childnode['page']->id]),
                     \navigation_node::TYPE_CUSTOM,
                     null,
-                    'local_custompage_' . $childnode['page']->id
+                    'local_lmslabspages_' . $childnode['page']->id
                 );
             }
         }

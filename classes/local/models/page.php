@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\models;
+namespace local_lmslabspages\local\models;
 
 use coding_exception;
 use core\context;
@@ -26,12 +26,12 @@ use core\persistent;
 use dml_exception;
 use Exception;
 use lang_string;
-use local_custompage\constants;
-use local_custompage\event\custompage_created;
-use local_custompage\event\custompage_deleted;
-use local_custompage\event\custompage_updated;
-use local_custompage\local\helpers\vancode;
-use local_custompage\manager;
+use local_lmslabspages\constants;
+use local_lmslabspages\event\lmslabspages_created;
+use local_lmslabspages\event\lmslabspages_deleted;
+use local_lmslabspages\event\lmslabspages_updated;
+use local_lmslabspages\local\helpers\vancode;
+use local_lmslabspages\manager;
 use moodle_exception;
 use moodle_url;
 use stdClass;
@@ -39,7 +39,7 @@ use stdClass;
 /**
  * Page persistent model.
  *
- * This class represents a custom page stored in the local_custompages table.
+ * This class represents a custom page stored in the local_lmslabspages table.
  *
  * LIFECYCLE HOOKS:
  * - after_create: Computes hierarchy (depth, path) and generates sortthread (atomic transaction)
@@ -48,17 +48,17 @@ use stdClass;
  * - before_delete: Empty (cascade cleanup handled by page helper)
  * - after_delete: Triggers deletion event
  *
- * IMPORTANT: For page deletion, use \local_custompage\local\helpers\page::delete_page()
+ * IMPORTANT: For page deletion, use \local_lmslabspages\local\helpers\page::delete_page()
  * to ensure proper cleanup of audiences, child pages, and context (blocks).
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2018 Alberto Lara Hernández <albertolara@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class page extends persistent {
     /** @var string The table name. */
-    public const TABLE = 'local_custompages';
+    public const TABLE = 'local_lmslabspages';
     /** @var int Maximum supported hierarchy depth for custom pages. */
     public const MAX_DEPTH = constants::PAGE_MAX_DEPTH;
     /** @var stdClass Original database row values captured before an update. */
@@ -198,7 +198,7 @@ class page extends persistent {
     public function get_documents(): array {
         return get_file_storage()->get_area_files(
             $this->get_context()->id,
-            'local_custompage',
+            'local_lmslabspages',
             'documents',
             0,
             'sortorder, filename',
@@ -213,7 +213,7 @@ class page extends persistent {
      */
     public function get_card_image_url(): ?moodle_url {
         $fs = get_file_storage();
-        $files = $fs->get_area_files($this->get_context()->id, 'local_custompage', 'cardimage', 0, 'filename', false);
+        $files = $fs->get_area_files($this->get_context()->id, 'local_lmslabspages', 'cardimage', 0, 'filename', false);
         if (!$files) {
             return null;
         }
@@ -258,10 +258,10 @@ class page extends persistent {
             return '';
         }
         $context = $this->get_context();
-        $content = file_rewrite_pluginfile_urls($content, 'pluginfile.php', $context->id, 'local_custompage', 'content', null);
+        $content = file_rewrite_pluginfile_urls($content, 'pluginfile.php', $context->id, 'local_lmslabspages', 'content', null);
         // Only page managers can write page content (a RISK_XSS capability). Keep its structure so designs work, and
         // remove anything that could run code instead of applying Moodle's general HTML cleaning.
-        $content = \local_custompage\local\helpers\design::sanitise_html($content);
+        $content = \local_lmslabspages\local\helpers\design::sanitise_html($content);
         return format_text($content, (int) $this->raw_get('contentformat'), ['context' => $context, 'noclean' => true]);
     }
 
@@ -320,7 +320,7 @@ class page extends persistent {
 
         // Get the item details.
         [$insql, $inparams] = $DB->get_in_or_equal([$itemid1, $itemid2]);
-        $items = $DB->get_records_select('local_custompages', "id $insql", $inparams);
+        $items = $DB->get_records_select('local_lmslabspages', "id $insql", $inparams);
 
         // Both items must exist.
         if (!isset($items[$itemid1]) || !isset($items[$itemid2])) {
@@ -336,7 +336,7 @@ class page extends persistent {
         $sortthread2 = $items[$itemid2]->sortthread;
 
         // Check for existing temp sortthread.
-        if ($DB->record_exists_select('local_custompages', $DB->sql_like('sortthread', '?'), ['%swaptemp%'])) {
+        if ($DB->record_exists_select('local_lmslabspages', $DB->sql_like('sortthread', '?'), ['%swaptemp%'])) {
             return false;
         }
 
@@ -372,7 +372,7 @@ class page extends persistent {
         $sortthread = $DB->sql_concat(":newsortthread", $substrsql);
         $params = ['newsortthread' => $newsortthread, 'oldsortthread' => $oldsortthread,
             'oldsortthreadmatch' => "{$oldsortthread}%"];
-        $sql = "UPDATE {local_custompages}
+        $sql = "UPDATE {local_lmslabspages}
             SET sortthread = $sortthread
             WHERE (sortthread = :oldsortthread OR
             " . $DB->sql_like('sortthread', ':oldsortthreadmatch') . ')';
@@ -398,7 +398,7 @@ class page extends persistent {
      * @throws coding_exception
      */
     public function get_url(): moodle_url {
-        return new moodle_url('/local/custompage/view.php', ['id' => $this->get('id')]);
+        return new moodle_url('/local/lmslabspages/view.php', ['id' => $this->get('id')]);
     }
 
     /**
@@ -424,9 +424,9 @@ class page extends persistent {
             throw $e;
         }
 
-        \local_custompage\local\helpers\audience::purge_caches();
+        \local_lmslabspages\local\helpers\audience::purge_caches();
         // Event triggered outside transaction (events shouldn't be transactional).
-        custompage_created::create_from_object($this)->trigger();
+        lmslabspages_created::create_from_object($this)->trigger();
     }
 
     /**
@@ -452,15 +452,15 @@ class page extends persistent {
             // Perform an efficient, targeted move operation.
             $this->move_to_parent($this->get('parent'));
         }
-        \local_custompage\local\helpers\audience::purge_caches();
-        custompage_updated::create_from_object($this)->trigger();
+        \local_lmslabspages\local\helpers\audience::purge_caches();
+        lmslabspages_updated::create_from_object($this)->trigger();
     }
 
 
     /**
      * Hook executed before page deletion.
      * Cascade cleanup (audiences, children, context) is handled by
-     * \local_custompage\local\helpers\page::delete_page() for explicit control.
+     * \local_lmslabspages\local\helpers\page::delete_page() for explicit control.
      * This hook is intentionally minimal.
      */
     protected function before_delete(): void {
@@ -479,8 +479,8 @@ class page extends persistent {
     protected function after_delete($result): void {
         // No need to update sortthreads - remaining pages maintain their positions.
         // New pages will get the next available sortthread automatically.
-        \local_custompage\local\helpers\audience::purge_caches();
-        custompage_deleted::create_from_object($this)->trigger();
+        \local_lmslabspages\local\helpers\audience::purge_caches();
+        lmslabspages_deleted::create_from_object($this)->trigger();
     }
 
     /**
@@ -561,8 +561,8 @@ class page extends persistent {
         $this->raw_set('path', $path);
 
         // Save without triggering events to avoid recursion.
-        $DB->set_field('local_custompages', 'path', $path, ['id' => $this->get('id')]);
-        $DB->set_field('local_custompages', 'depth', $this->raw_get('depth'), ['id' => $this->get('id')]);
+        $DB->set_field('local_lmslabspages', 'path', $path, ['id' => $this->get('id')]);
+        $DB->set_field('local_lmslabspages', 'depth', $this->raw_get('depth'), ['id' => $this->get('id')]);
     }
 
     /**
@@ -612,7 +612,7 @@ class page extends persistent {
     public function get_children(): array {
         global $DB;
 
-        $records = $DB->get_records('local_custompages', ['parent' => $this->get('id')], 'sortthread ASC');
+        $records = $DB->get_records('local_lmslabspages', ['parent' => $this->get('id')], 'sortthread ASC');
         $children = [];
 
         foreach ($records as $record) {
@@ -643,7 +643,7 @@ class page extends persistent {
         $existingsortthreads = [];
         if ($parentid) {
             $siblings = $DB->get_records_select(
-                'local_custompages',
+                'local_lmslabspages',
                 'parent = ? AND id != ?',
                 [$parentid, $this->get('id')],
                 '',
@@ -652,7 +652,7 @@ class page extends persistent {
         } else {
             $siblings =
                 $DB->get_records_select(
-                    'local_custompages',
+                    'local_lmslabspages',
                     '(parent IS NULL OR parent = 0) AND id != ?',
                     [$this->get('id')],
                     '',
@@ -670,7 +670,7 @@ class page extends persistent {
 
         $this->raw_set('sortthread', $newsortthread);
         // Save directly to avoid triggering events.
-        $DB->set_field('local_custompages', 'sortthread', $newsortthread, ['id' => $this->get('id')]);
+        $DB->set_field('local_lmslabspages', 'sortthread', $newsortthread, ['id' => $this->get('id')]);
     }
 
     /**
@@ -682,7 +682,7 @@ class page extends persistent {
     private function preserve_fields_before_update(): void {
         global $DB;
         $sql = "SELECT *
-              FROM {local_custompages}
+              FROM {local_lmslabspages}
               WHERE id = ?";
         $data = $DB->get_record_sql($sql, [$this->get('id')]);
         $this->fieldsbeforeupdate = $data;
@@ -754,7 +754,7 @@ class page extends persistent {
             return;
         }
         $parentid = (int) $this->get('parent');
-        $newparent = $parentid ? \local_custompage\custom_context\context_custompage::instance($parentid) : system::instance();
+        $newparent = $parentid ? \local_lmslabspages\custom_context\context_lmslabspages::instance($parentid) : system::instance();
         $current = $context->get_parent_context();
         if (!$current || (int) $current->id !== (int) $newparent->id) {
             $context->update_moved($newparent);
@@ -783,9 +783,9 @@ class page extends persistent {
         // Must fetch id field to exclude current page from siblings.
         $existingsortthreads = [];
         if ($parentid) {
-            $siblings = $DB->get_records('local_custompages', ['parent' => $parentid], '', 'id, sortthread');
+            $siblings = $DB->get_records('local_lmslabspages', ['parent' => $parentid], '', 'id, sortthread');
         } else {
-            $siblings = $DB->get_records_select('local_custompages', 'parent IS NULL OR parent = 0', [], '', 'id, sortthread');
+            $siblings = $DB->get_records_select('local_lmslabspages', 'parent IS NULL OR parent = 0', [], '', 'id, sortthread');
         }
 
         foreach ($siblings as $sibling) {
@@ -800,7 +800,7 @@ class page extends persistent {
 
         // Update this page's sortthread.
         $this->raw_set('sortthread', $newsortthread);
-        $DB->set_field('local_custompages', 'sortthread', $newsortthread, ['id' => $this->get('id')]);
+        $DB->set_field('local_lmslabspages', 'sortthread', $newsortthread, ['id' => $this->get('id')]);
 
         // Update all descendants with new sortthread prefix.
         $this->update_children_sortthreads($this->get('id'), $newsortthread);
@@ -860,8 +860,8 @@ class page extends persistent {
             // Persist current node updates without triggering further hooks.
             $this->raw_set('depth', $newdepth);
             $this->raw_set('path', $newpath);
-            $DB->set_field('local_custompages', 'depth', $newdepth, ['id' => $id]);
-            $DB->set_field('local_custompages', 'path', $newpath, ['id' => $id]);
+            $DB->set_field('local_lmslabspages', 'depth', $newdepth, ['id' => $id]);
+            $DB->set_field('local_lmslabspages', 'path', $newpath, ['id' => $id]);
 
             // Update descendants: adjust depth by delta and replace path prefix.
             $deltadepth = $newdepth - $olddepth;
@@ -873,7 +873,7 @@ class page extends persistent {
                 ? '/' . $id . '/%'
                 : $oldpath . '/%';
             $sql = 'path IS NOT NULL AND ' . $DB->sql_like('path', ':like');
-            $descendants = $DB->get_records_select('local_custompages', $sql, ['like' => $likeparam], '', 'id, path, depth');
+            $descendants = $DB->get_records_select('local_lmslabspages', $sql, ['like' => $likeparam], '', 'id, path, depth');
 
             foreach ($descendants as $desc) {
                 $oldchildpath = (string)$desc->path;
@@ -884,8 +884,8 @@ class page extends persistent {
                     // Fallback: if not matched, keep original.
                     $newchildpath = $oldchildpath;
                 }
-                $DB->set_field('local_custompages', 'path', $newchildpath, ['id' => $desc->id]);
-                $DB->set_field('local_custompages', 'depth', ((int)$desc->depth) + $deltadepth, ['id' => $desc->id]);
+                $DB->set_field('local_lmslabspages', 'path', $newchildpath, ['id' => $desc->id]);
+                $DB->set_field('local_lmslabspages', 'depth', ((int)$desc->depth) + $deltadepth, ['id' => $desc->id]);
             }
 
             // Update sortthread for the moved page and its descendants only.
@@ -911,12 +911,12 @@ class page extends persistent {
     private function update_children_sortthreads(int $parentid, string $parentsortthread): void {
         global $DB;
 
-        $children = $DB->get_records('local_custompages', ['parent' => $parentid], 'sortthread ASC');
+        $children = $DB->get_records('local_lmslabspages', ['parent' => $parentid], 'sortthread ASC');
         $childcounter = 1;
 
         foreach ($children as $child) {
             $childsortthread = $parentsortthread . '.' . vancode::int2vancode($childcounter);
-            $DB->set_field('local_custompages', 'sortthread', $childsortthread, ['id' => $child->id]);
+            $DB->set_field('local_lmslabspages', 'sortthread', $childsortthread, ['id' => $child->id]);
 
             // Recursively update grandchildren.
             $this->update_children_sortthreads($child->id, $childsortthread);
@@ -947,25 +947,25 @@ class page extends persistent {
         }
 
         if ($parentid == $this->get('id')) {
-            return new lang_string('cannotbeselfparent', 'local_custompage');
+            return new lang_string('cannotbeselfparent', 'local_lmslabspages');
         }
 
         try {
             $parent = new page($parentid);
 
             if (!$parent->is_container()) {
-                return new lang_string('parentmustbecontainer', 'local_custompage');
+                return new lang_string('parentmustbecontainer', 'local_lmslabspages');
             }
 
             if ($parent->get('depth') >= constants::PAGE_MAX_DEPTH) {
-                return new lang_string('maxdepthreached', 'local_custompage');
+                return new lang_string('maxdepthreached', 'local_lmslabspages');
             }
 
             if ($this->get('id') && $parent->is_descendant_of($this)) {
-                return new lang_string('circularreference', 'local_custompage');
+                return new lang_string('circularreference', 'local_lmslabspages');
             }
         } catch (Exception $e) {
-            return new lang_string('invalidparent', 'local_custompage');
+            return new lang_string('invalidparent', 'local_lmslabspages');
         }
 
         return true;
@@ -1014,13 +1014,13 @@ class page extends persistent {
         // If changing from container to content page, check if it has children.
         if ($this->get('id') > 0 && $value == 0) {
             if ($this->has_children()) {
-                return new lang_string('containerhaschildren', 'local_custompage');
+                return new lang_string('containerhaschildren', 'local_lmslabspages');
             }
         }
 
         // If setting as container and has parent, container pages must be root level.
         if ($value == 1 && $this->get('parent')) {
-            return new lang_string('containermustberoot', 'local_custompage');
+            return new lang_string('containermustberoot', 'local_lmslabspages');
         }
 
         return true;
@@ -1035,7 +1035,7 @@ class page extends persistent {
      */
     public function has_children(): bool {
         global $DB;
-        return $DB->record_exists('local_custompages', ['parent' => $this->get('id')]);
+        return $DB->record_exists('local_lmslabspages', ['parent' => $this->get('id')]);
     }
 
     /**
@@ -1047,11 +1047,11 @@ class page extends persistent {
         global $DB;
 
         // Get all existing sortthreads to avoid conflicts.
-        $existingsortthreads = $DB->get_fieldset_select('local_custompages', 'sortthread', 'sortthread IS NOT NULL');
+        $existingsortthreads = $DB->get_fieldset_select('local_lmslabspages', 'sortthread', 'sortthread IS NOT NULL');
 
         // Get all root pages (parent IS NULL) ordered by current sortthread.
         $rootpagessql = "SELECT *
-                      FROM {local_custompages}
+                      FROM {local_lmslabspages}
                       WHERE parent IS NULL OR parent = 0
                       ORDER BY id ASC";
         $rootpages = $DB->get_records_sql($rootpagessql);
@@ -1059,7 +1059,7 @@ class page extends persistent {
         $counter = 1;
         foreach ($rootpages as $rootpage) {
             $newsortthread = vancode::int2vancode($counter);
-            $DB->set_field('local_custompages', 'sortthread', $newsortthread, ['id' => $rootpage->id]);
+            $DB->set_field('local_lmslabspages', 'sortthread', $newsortthread, ['id' => $rootpage->id]);
 
             // Update children of this root page recursively.
             $this->update_children_sortthreads((int)$rootpage->id, $newsortthread);

@@ -16,28 +16,28 @@
 
 declare(strict_types=1);
 
-namespace local_custompage\local\models;
+namespace local_lmslabspages\local\models;
 
 use core\context;
-use local_custompage\event\audience_created;
-use local_custompage\event\audience_deleted;
-use local_custompage\event\audience_updated;
+use local_lmslabspages\event\audience_created;
+use local_lmslabspages\event\audience_deleted;
+use local_lmslabspages\event\audience_updated;
 use lang_string;
 use core\persistent;
-use local_custompage\local\models\page;
-use local_custompage\local\helpers\audience as helper;
+use local_lmslabspages\local\models\page;
+use local_lmslabspages\local\helpers\audience as helper;
 
 /**
  * Persistent class to represent a report audience
  *
- * @package     local_custompage
+ * @package     local_lmslabspages
  * @copyright   2021 David Matamoros <davidmc@moodle.com>
  * @copyright   2024 BitAscii Solutions <bitascii.dev@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class audience extends persistent {
     /** @var string Table name */
-    public const TABLE = 'local_custompage_audience';
+    public const TABLE = 'local_lmslabspages_audience';
 
     /**
      * Return the definition of the properties of this model.
